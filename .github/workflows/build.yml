@@ -1,0 +1,63 @@
+name: Build und Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Plugin bauen
+        run: dotnet publish Jellyfin.Plugin.YtDlpDownloader.csproj -c Release -o publish
+
+      - name: ZIP, Release und Manifest erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(jq -r .version meta.json)
+          ABI=$(jq -r .targetAbi meta.json)
+          ZIP="yt-dlp-downloader_${VERSION}.zip"
+
+          mkdir pkg
+          cp publish/Jellyfin.Plugin.YtDlpDownloader.dll meta.json pkg/
+          (cd pkg && zip -q "../$ZIP" ./*)
+
+          MD5=$(md5sum "$ZIP" | cut -d' ' -f1)
+          TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/${ZIP}"
+
+          gh release create "v${VERSION}" "$ZIP" --title "v${VERSION}" --notes "Build ${VERSION} für Jellyfin ${ABI}" \
+            || gh release upload "v${VERSION}" "$ZIP" --clobber
+
+          jq -n --arg v "$VERSION" --arg abi "$ABI" --arg url "$URL" --arg md5 "$MD5" --arg ts "$TS" \
+            --slurpfile m meta.json '[{
+              guid: $m[0].guid,
+              name: $m[0].name,
+              description: $m[0].description,
+              overview: $m[0].overview,
+              owner: $m[0].owner,
+              category: $m[0].category,
+              versions: [{
+                version: $v,
+                changelog: "Automatischer Build",
+                targetAbi: $abi,
+                sourceUrl: $url,
+                checksum: $md5,
+                timestamp: $ts
+              }]
+            }]' > manifest.json
+
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Manifest ${VERSION}" || echo "Keine Änderung am Manifest"
+          git push
