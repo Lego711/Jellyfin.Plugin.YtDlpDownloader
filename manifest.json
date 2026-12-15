@@ -8,12 +8,12 @@
     "category": "General",
     "versions": [
       {
-        "version": "0.2.0.0",
+        "version": "0.4.0.0",
         "changelog": "Automatischer Build",
         "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader/releases/download/v0.2.0.0/yt-dlp-downloader_0.2.0.0.zip",
-        "checksum": "088d8f7535c2a54b3e905056f050eb4c",
-        "timestamp": "2026-12-15T16:22:19Z"
+        "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader/releases/download/v0.4.0.0/yt-dlp-downloader_0.4.0.0.zip",
+        "checksum": "71152aea451f6e39bec6175a27f762ad",
+        "timestamp": "2026-12-15T16:41:37Z"
       }
     ]
   }
