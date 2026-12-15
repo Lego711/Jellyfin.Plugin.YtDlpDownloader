@@ -7,9 +7,9 @@
 
 ## Installieren (LXC)
     systemctl stop jellyfin
-    mkdir -p /var/lib/jellyfin/plugins/YtDlpDownloader_0.2.0.0
-    cp Jellyfin.Plugin.YtDlpDownloader.dll meta.json /var/lib/jellyfin/plugins/YtDlpDownloader_0.2.0.0/
-    chown -R jellyfin:jellyfin /var/lib/jellyfin/plugins/YtDlpDownloader_0.2.0.0
+    mkdir -p /var/lib/jellyfin/plugins/YtDlpDownloader_0.4.0.0
+    cp Jellyfin.Plugin.YtDlpDownloader.dll meta.json /var/lib/jellyfin/plugins/YtDlpDownloader_0.4.0.0/
+    chown -R jellyfin:jellyfin /var/lib/jellyfin/plugins/YtDlpDownloader_0.4.0.0
     systemctl start jellyfin
 
 ## Tools (yt-dlp, deno, ffmpeg)
