@@ -2,18 +2,18 @@
   {
     "guid": "b7a1f3c2-5d4e-4c8a-9e61-3f2a7d9c1e55",
     "name": "yt-dlp Downloader",
-    "description": "Videos und Audio per URL mit yt-dlp und ffmpeg in Jellyfin-Bibliotheken herunterladen.",
+    "description": "Videos und Audio per URL mit yt-dlp und ffmpeg in Jellyfin-Bibliotheken herunterladen. Vibe-Coded mit Claude (Sonnet 5.5), nicht für den Produktiveinsatz gedacht.",
     "overview": "Download per URL",
     "owner": "Micha",
     "category": "General",
     "versions": [
       {
-        "version": "0.4.0.0",
+        "version": "0.5.0.0",
         "changelog": "Automatischer Build",
         "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader/releases/download/v0.4.0.0/yt-dlp-downloader_0.4.0.0.zip",
-        "checksum": "71152aea451f6e39bec6175a27f762ad",
-        "timestamp": "2026-12-15T16:41:37Z"
+        "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader/releases/download/v0.5.0.0/yt-dlp-downloader_0.5.0.0.zip",
+        "checksum": "179b088ceb92929b9a54b65819576eab",
+        "timestamp": "2026-12-16T13:46:34Z"
       }
     ]
   }
