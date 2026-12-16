@@ -23,13 +23,22 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
     public IEnumerable<PluginPageInfo> GetPages()
     {
+        var ns = GetType().Namespace;
+
+        // Oberfläche (Vue): Seite plus zugehöriges JavaScript-Modul
         yield return new PluginPageInfo
         {
             Name = Name,
-            EmbeddedResourcePath = string.Format(CultureInfo.InvariantCulture, "{0}.Configuration.configPage.html", GetType().Namespace),
+            EmbeddedResourcePath = string.Format(CultureInfo.InvariantCulture, "{0}.Configuration.Web.configPageVue.html", ns),
             EnableInMainMenu = true,
             MenuSection = "server",
             MenuIcon = "download"
+        };
+
+        yield return new PluginPageInfo
+        {
+            Name = "YtDlpDownloaderVue.js",
+            EmbeddedResourcePath = string.Format(CultureInfo.InvariantCulture, "{0}.Configuration.Web.YtDlpDownloaderVue.js", ns)
         };
     }
 }

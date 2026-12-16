@@ -9,6 +9,7 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
 {
     public void RegisterServices(IServiceCollection serviceCollection, IServerApplicationHost applicationHost)
     {
+        serviceCollection.AddSingleton<HistoryStore>();
         serviceCollection.AddSingleton<ToolManager>();
         serviceCollection.AddSingleton<DownloadService>();
         serviceCollection.AddHostedService(sp => sp.GetRequiredService<DownloadService>());

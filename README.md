@@ -1,37 +1,47 @@
-# Jellyfin yt-dlp Downloader (Grundgerüst)
+> **Hinweis:** Dieses Projekt ist "vibe-coded": Der gesamte Code stammt von Claude (Sonnet 5.5, Anthropic) und wurde nicht ausführlich getestet oder geprüft. Es ist **nicht für den Produktiveinsatz gedacht**. Nutzung auf eigene Gefahr.
 
-## Bauen (Rechner mit .NET 10 SDK, nicht zwingend der Jellyfin-Server)
-1. In der .csproj die Versionen von Jellyfin.Controller und Jellyfin.Model auf die installierte Jellyfin-Version setzen (Dashboard -> Info).
-2. `dotnet publish -c Release -o publish`
-3. Nur `publish/Jellyfin.Plugin.YtDlpDownloader.dll` und `meta.json` verwenden.
+# Jellyfin yt-dlp Downloader
 
-## Installieren (LXC)
-    systemctl stop jellyfin
-    mkdir -p /var/lib/jellyfin/plugins/YtDlpDownloader_0.4.0.0
-    cp Jellyfin.Plugin.YtDlpDownloader.dll meta.json /var/lib/jellyfin/plugins/YtDlpDownloader_0.4.0.0/
-    chown -R jellyfin:jellyfin /var/lib/jellyfin/plugins/YtDlpDownloader_0.4.0.0
-    systemctl start jellyfin
+Jellyfin-Plugin, das Videos und Audio per Suche oder URL mit **yt-dlp** herunterlädt und direkt in deine Bibliotheken legt. Läuft unter Linux (x64/arm64), getestet nur im Zusammenspiel mit Jellyfin 12.4 im LXC.
 
-## Tools (yt-dlp, deno, ffmpeg)
-Alles wird über die Plugin-Seite installiert und aktualisiert (Ablage: `<Jellyfin-Datenordner>/ytdlp-tools/`).
-- yt-dlp: Standalone-Binary von GitHub, mit SHA-256-Prüfung
-- deno: nötig, damit yt-dlp YouTube-Abfragen lösen kann (wird per `--js-runtimes` übergeben)
-- ffmpeg: optional; ohne eigenes ffmpeg wird das von Jellyfin benutzt. Der Download (BtbN-Build) braucht `xz-utils` im LXC (`apt install xz-utils`)
-- Geplante Aufgabe "yt-dlp und deno aktualisieren" läuft täglich um 04:00 (Dashboard -> Geplante Aufgaben)
-- Nur Linux x64/arm64, der Container braucht ausgehenden Zugriff auf github.com
+## Funktionen
 
-## Zielordner
-Muss in einer Jellyfin-Bibliothek liegen und für den Benutzer `jellyfin` beschreibbar sein
-(bei Bind-Mounts in LXC: Rechte/UID-Mapping prüfen).
+- **Suche:** YouTube-Suche oder URL (Video, Playlist, andere Seiten) mit Trefferliste, Thumbnails, Mehrfachauswahl und "bereits geladen"-Markierung.
+- **Medientypen:** Film, Serie, Konzert, Musik … legen beim Download automatisch passende Unterordner an (frei konfigurierbar, plus optionaler Unterordner wie `Serienname/Staffel 01`).
+- **Zielordner:** Standardordner in den Einstellungen, pro Download wählbar aus deinen Bibliotheken oder als eigener Pfad.
+- **Downloads:** Warteschlange mit Fortschritt, Geschwindigkeit, Restzeit, Abbrechen, parallelen Downloads und Verlauf (erneut laden, entfernen).
+- **Tools:** yt-dlp, deno und ffmpeg lassen sich im Plugin installieren und aktualisieren, yt-dlp und deno auch täglich automatisch (geplante Aufgabe).
+- **Einstellungen:** Qualität, Untertitel, Geschwindigkeitslimit, Playlists, Bibliotheksscan nach dem Download.
+- **Logs:** Plugin-Meldungen direkt im Dashboard.
+- **Einrichtungs-Assistent:** führt beim ersten Start durch Tools, Zielordner und Medientypen.
 
-## Installation ohne Konsole (GitHub + Jellyfin-Weboberfläche)
-1. Neues **öffentliches** GitHub-Repository anlegen, Inhalt dieses Ordners hochladen
-   (Add file -> Upload files; der Ordner `.github/workflows/` mit `build.yml` muss mit hoch,
-   sonst unter Add file -> Create new file den Pfad `.github/workflows/build.yml` eintippen und den Inhalt einfügen).
-2. Repository -> Actions -> "Build und Release" -> Run workflow. Danach liegen ein Release mit der Plugin-ZIP
-   und eine `manifest.json` im Repository.
-3. In Jellyfin: Dashboard -> Plugins -> Repositories -> Hinzufügen
-   - Name: yt-dlp Downloader
-   - URL: https://raw.githubusercontent.com/<BENUTZER>/<REPO>/main/manifest.json
-4. Dashboard -> Plugins -> Katalog -> "yt-dlp Downloader" installieren, Jellyfin neu starten.
+## Installation (ohne Konsole, über GitHub und die Jellyfin-Weboberfläche)
+
+1. Öffentliches GitHub-Repository anlegen und den Inhalt dieses Ordners hochladen. Der versteckte Ordner `.github/workflows/` muss mit hoch.
+2. Unter *Actions → Build und Release → Run workflow* starten. Der Workflow baut das Plugin, legt ein Release an und schreibt eine `manifest.json` ins Repository.
+3. In Jellyfin: *Dashboard → Plugins → Repositories → Hinzufügen*
+   - URL: `https://raw.githubusercontent.com/<BENUTZER>/<REPO>/main/manifest.json`
+4. *Plugins → Katalog* → "yt-dlp Downloader" installieren, Jellyfin neu starten.
+5. Der Assistent startet beim ersten Öffnen automatisch.
+
 Bei Änderungen: `version` in `meta.json` erhöhen und den Workflow erneut starten.
+
+## Rechte im LXC
+
+Jellyfin muss in den Zielordnern schreiben dürfen. Bei Bind-Mounts in unprivilegierten Containern sind die UIDs verschoben: UID/GID von `jellyfin` im Container mit `id jellyfin` ermitteln und auf dem Proxmox-Host `chown -R <100000+UID>:<100000+GID> /pfad` setzen. Im Plugin prüft "Schreibrechte prüfen" den Pfad.
+
+## Entwicklung
+
+Die Oberfläche ist eine Vue-3-App in `Configuration/Web/VueJS/`. Das fertig gebaute Bundle `Configuration/Web/YtDlpDownloaderVue.js` liegt im Repository und wird in die DLL eingebettet, der GitHub-Build braucht also kein Node.
+
+    cd Configuration/Web/VueJS
+    npm install
+    npm test                # Oberflächen-Tests (Vitest)
+    npm run build           # erzeugt dist/YtDlpDownloaderVue.js
+    cp dist/YtDlpDownloaderVue.js ../YtDlpDownloaderVue.js
+
+Das Plugin selbst (C#, .NET 10) wird mit `dotnet publish -c Release` gebaut. Die Paketversionen von `Jellyfin.Controller` und `Jellyfin.Model` in der `.csproj` müssen zur Jellyfin-Version passen.
+
+## Danksagung
+
+Aufbau und Bedienkonzept der Oberfläche (Tabs, einklappbare Einstellungen, Einrichtungs-Assistent) sind angelehnt an [jellyfin-plugin-MediathekViewDL](https://github.com/CatNoir2006/jellyfin-plugin-MediathekViewDL) von CatNoir2006 (GPL-3.0). Der Code dieses Projekts wurde eigenständig geschrieben, es wurde kein Quelltext von dort übernommen.

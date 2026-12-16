@@ -191,13 +191,16 @@ public class ToolManager
                 {
                     if (onlyOutdated && !await NeedsUpdateAsync(t, ct).ConfigureAwait(false)) continue;
                     Message = $"{t}: wird heruntergeladen …";
+                    PluginLog.Info($"{t}: Download startet");
                     await InstallAsync(t, ct).ConfigureAwait(false);
                     _installed.TryRemove(t, out _);
+                    PluginLog.Info($"{t}: installiert");
                 }
                 catch (Exception ex)
                 {
                     _log.LogError(ex, "Installation von {Tool} fehlgeschlagen.", t);
                     errors.Add($"{t}: {ex.Message}");
+                    PluginLog.Error($"{t}: {ex.Message}");
                 }
             }
 
@@ -334,10 +337,13 @@ public class ToolManager
 
     private static void MakeExecutableAndMove(string tmp, string dest)
     {
-        File.SetUnixFileMode(tmp,
-            UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute |
-            UnixFileMode.GroupRead | UnixFileMode.GroupExecute |
-            UnixFileMode.OtherRead | UnixFileMode.OtherExecute);
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(tmp,
+                UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute |
+                UnixFileMode.GroupRead | UnixFileMode.GroupExecute |
+                UnixFileMode.OtherRead | UnixFileMode.OtherExecute);
+        }
         File.Move(tmp, dest, true);
     }
 
