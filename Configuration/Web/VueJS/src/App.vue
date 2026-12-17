@@ -5,6 +5,8 @@ import SearchTab from './components/SearchTab.vue'
 import DownloadsTab from './components/DownloadsTab.vue'
 import SettingsTab from './components/SettingsTab.vue'
 import LogsTab from './components/LogsTab.vue'
+import AbosTab from './components/AbosTab.vue'
+import AboutTab from './components/AboutTab.vue'
 import SetupWizard from './components/SetupWizard.vue'
 
 const tab = ref('search')
@@ -53,20 +55,23 @@ onMounted(init)
       <h1>yt-dlp Downloader</h1>
       <button class="btn sm" data-testid="wizard-btn" @click="wizard = true">🧙 Einrichtungs-Assistent</button>
     </div>
-    <div class="banner">Vibe-coded mit Claude (Sonnet 5.5) – nicht für den Produktiveinsatz gedacht.</div>
     <p v-if="error" class="msg err">{{ error }}</p>
 
     <div class="tabs">
       <button class="tab" :class="{ on: tab === 'search' }" @click="tab = 'search'">Suche</button>
+      <button class="tab" :class="{ on: tab === 'abos' }" data-testid="tab-abos" @click="tab = 'abos'">Abos</button>
       <button class="tab" :class="{ on: tab === 'downloads' }" data-testid="tab-downloads" @click="tab = 'downloads'">Downloads</button>
       <button class="tab" :class="{ on: tab === 'settings' }" data-testid="tab-settings" @click="tab = 'settings'">Einstellungen</button>
       <button class="tab" :class="{ on: tab === 'logs' }" data-testid="tab-logs" @click="tab = 'logs'">Logs</button>
+      <button class="tab" :class="{ on: tab === 'about' }" data-testid="tab-about" @click="tab = 'about'">About</button>
     </div>
 
     <SearchTab v-if="tab === 'search'" :types="types" :libraries="libraries" @go="tab = $event" />
+    <AbosTab v-else-if="tab === 'abos'" :types="types" :libraries="libraries" />
     <DownloadsTab v-else-if="tab === 'downloads'" />
     <SettingsTab v-else-if="tab === 'settings'" :libraries="libraries" @saved="onSaved" />
-    <LogsTab v-else />
+    <LogsTab v-else-if="tab === 'logs'" />
+    <AboutTab v-else />
 
     <SetupWizard :open="wizard" :config="config" :libraries="libraries" @close="onWizardClose" />
   </div>

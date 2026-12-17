@@ -13,6 +13,9 @@ const rows = ref([])
 const error = ref('')
 const savedMsg = ref(false)
 const saving = ref(false)
+const sample = ref('Die große Reise | Ganzer Film 🎬 (HD) ★ - Abenteuer ｜ Doku')
+const sampleResult = ref('')
+const sampleError = ref('')
 
 async function load() {
   try {
@@ -30,11 +33,30 @@ async function load() {
       SubtitleLangs: c.SubtitleLangs || 'de,en',
       LimitRateMBps: c.LimitRateMBps || 0,
       MaxParallel: c.MaxParallel || 1,
-      ScanAfterDownload: c.ScanAfterDownload !== false
+      ScanAfterDownload: c.ScanAfterDownload !== false,
+      CleanFilenames: c.CleanFilenames !== false,
+      CleanEmojis: c.CleanEmojis !== false,
+      CleanPipes: c.CleanPipes !== false,
+      RemovePhrases: c.RemovePhrases || ''
     }
     rows.value = parseTypes(c.MediaTypes)
   } catch (e) {
     error.value = e.message
+  }
+}
+
+async function preview() {
+  sampleError.value = ''
+  try {
+    const r = await api.cleanPreview({
+      title: sample.value,
+      cleanEmojis: form.value.CleanEmojis,
+      cleanPipes: form.value.CleanPipes,
+      removePhrases: form.value.RemovePhrases
+    })
+    sampleResult.value = r?.result ?? ''
+  } catch (e) {
+    sampleError.value = e.message
   }
 }
 
@@ -112,6 +134,28 @@ onMounted(load)
             </tbody>
           </table>
           <button class="btn sm" style="margin-top:.6rem" @click="addRow">+ Typ hinzufügen</button>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Dateinamen</summary>
+        <div class="inner">
+          <label class="chk"><input v-model="form.CleanFilenames" type="checkbox" data-testid="clean-master" /><span>Dateinamen bereinigen<small>Entfernt störende Teile aus Titeln, bevor die Datei angelegt wird. Gilt auch für den Titel in den Metadaten.</small></span></label>
+          <template v-if="form.CleanFilenames">
+            <label class="chk"><input v-model="form.CleanEmojis" type="checkbox" /><span>Emojis und Sonderzeichen entfernen<small>Zum Beispiel 🎬 ★ ™ ® ©.</small></span></label>
+            <label class="chk"><input v-model="form.CleanPipes" type="checkbox" /><span>Senkrechte Striche (|) ersetzen<small>„Titel | Kanal“ wird zu „Titel - Kanal“.</small></span></label>
+            <div class="field">
+              <label>Zu entfernende Wörter und Phrasen (eine pro Zeile)</label>
+              <textarea v-model="form.RemovePhrases" rows="8" data-testid="phrases"></textarea>
+              <p class="muted">Groß-/Kleinschreibung ist egal, es werden nur ganze Wörter entfernt („HD“ trifft nicht „HDR“). Leere Klammern und doppelte Trennstriche räumt das Plugin selbst auf.</p>
+            </div>
+            <h3>Vorschau</h3>
+            <div class="field"><input v-model="sample" type="text" data-testid="sample" /></div>
+            <button class="btn sm" data-testid="preview-btn" @click="preview">Vorschau anzeigen</button>
+            <p v-if="sampleResult" class="msg okm" data-testid="preview-result">{{ sampleResult }}</p>
+            <p v-if="sampleError" class="msg err">{{ sampleError }}</p>
+            <p class="muted">Die Vorschau nutzt die Einstellungen aus diesem Formular, auch wenn sie noch nicht gespeichert sind.</p>
+          </template>
         </div>
       </details>
 

@@ -81,5 +81,11 @@ export const api = {
   clearLog: () => request('DELETE', 'YtDlp/Log', { json: false }),
   tools: refresh => request('GET', 'YtDlp/Tools', { params: { refresh: refresh ? 'true' : '' } }),
   updateTools: (tools, onlyOutdated) => request('POST', 'YtDlp/Tools/Update', { body: { tools, onlyOutdated }, json: false }),
-  checkPath: path => request('POST', 'YtDlp/CheckPath', { body: { path } })
+  checkPath: path => request('POST', 'YtDlp/CheckPath', { body: { path } }),
+  cleanPreview: payload => request('POST', 'YtDlp/CleanPreview', { body: payload }),
+  about: () => request('GET', 'YtDlp/About'),
+  subscriptions: () => request('GET', 'YtDlp/Subscriptions'),
+  saveSubscription: payload => request('POST', 'YtDlp/Subscriptions', { body: payload }),
+  deleteSubscription: id => request('DELETE', `YtDlp/Subscriptions/${id}`, { json: false }),
+  checkSubscriptions: id => request('POST', 'YtDlp/Subscriptions/Check', { params: { id }, json: false })
 }

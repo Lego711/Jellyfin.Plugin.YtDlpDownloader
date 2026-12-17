@@ -1,4 +1,4 @@
-(function(){try{if(typeof document<`u`){var e=document.createElement(`style`);e.appendChild(document.createTextNode(`.ytd{--card:#1f1f23;--card2:#27272a;--line:#35353c;--text:#e4e4e7;--muted:#a1a1aa;--accent:#00a4dc;--accent-d:#0087b8;--ok:#10b981;--bad:#ef4444;--warn:#f59e0b;width:100%;color:var(--text);padding:1rem;font-size:15px}.ytd,.ytd *,.ytd :before,.ytd :after{box-sizing:border-box}.ytd h1{margin:0;font-size:1.9rem;font-weight:500}.ytd h2{margin:0 0 .8rem;font-size:1.25rem;font-weight:500}.ytd h3{margin:0 0 .5rem;font-size:1rem}.ytd p{margin:.3rem 0}.ytd .muted{color:var(--muted);font-size:.85rem}.ytd .head{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem;display:flex}.ytd .banner{color:#f3d28b;background:#2a2417;border:1px solid #5c4a1a;border-radius:6px;margin-bottom:1rem;padding:.55rem .8rem;font-size:.85rem}.ytd .tabs{border-bottom:1px solid var(--line);gap:.4rem;margin-bottom:1.2rem;display:flex;overflow-x:auto}.ytd .tab{color:var(--muted);cursor:pointer;font:inherit;white-space:nowrap;background:0 0;border:none;border-bottom:2px solid #0000;padding:.7rem .9rem;font-weight:600}.ytd .tab.on{color:var(--accent);border-bottom-color:var(--accent)}.ytd .card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1rem;padding:1.1rem}.ytd .btn{cursor:pointer;font:inherit;color:#fff;background:#3f3f46;border:none;border-radius:5px;align-items:center;gap:.4rem;padding:.55rem 1rem;font-weight:600;display:inline-flex}.ytd .btn:hover:not(:disabled){background:#52525b}.ytd .btn:disabled{opacity:.5;cursor:not-allowed}.ytd .btn.primary{background:var(--accent)}.ytd .btn.primary:hover:not(:disabled){background:var(--accent-d)}.ytd .btn.save{background:var(--ok)}.ytd .btn.save:hover:not(:disabled){background:#059669}.ytd .btn.danger{background:var(--bad)}.ytd .btn.danger:hover:not(:disabled){background:#dc2626}.ytd .btn.sm{padding:.3rem .65rem;font-size:.82rem}.ytd .btn.icon{color:var(--muted);background:0 0;padding:.3rem .5rem;font-size:1.05rem}.ytd .btn.icon:hover:not(:disabled){color:#fff;background:#3f3f46}.ytd .row{flex-wrap:wrap;align-items:flex-end;gap:.7rem;display:flex}.ytd .row>.field{flex:180px;margin-bottom:.6rem}.ytd .field{margin-bottom:.8rem}.ytd .field>label,.ytd .lbl{color:var(--muted);margin-bottom:.25rem;font-size:.85rem;display:block}.ytd input[type=text],.ytd input[type=number],.ytd input[type=url],.ytd select{background:var(--card2);border:1px solid var(--line);color:#fff;width:100%;font:inherit;border-radius:5px;padding:.55rem .6rem}.ytd input:focus,.ytd select:focus{border-color:var(--accent);outline:none}.ytd .chk{cursor:pointer;align-items:flex-start;gap:.55rem;margin-bottom:.7rem;display:flex}.ytd .chk input{accent-color:var(--accent);width:1rem;height:1rem;margin-top:.25rem}.ytd .chk small{color:var(--muted);font-weight:400;display:block}.ytd .badge{background:#3f3f46;border-radius:4px;padding:.1rem .45rem;font-size:.75rem;font-weight:700;display:inline-block}.ytd .badge.ok{background:var(--ok)}.ytd .badge.bad{background:var(--bad)}.ytd .badge.warn{background:var(--warn);color:#222}.ytd .badge.run{background:var(--accent)}.ytd .msg{border-radius:5px;margin:.6rem 0;padding:.5rem .7rem;font-size:.9rem}.ytd .msg.err{color:#fca5a5;background:#3b1b1b}.ytd .msg.okm{color:#86efac;background:#10291f}.ytd .msg.info{color:#93c5fd;background:#16232e}.ytd .empty{text-align:center;color:var(--muted);padding:2rem 1rem}.ytd .spin{border:2px solid #555;border-top-color:var(--accent);vertical-align:middle;border-radius:50%;width:1rem;height:1rem;animation:.8s linear infinite ytdspin;display:inline-block}@keyframes ytdspin{to{transform:rotate(360deg)}}.ytd .res{border-bottom:1px solid var(--line);align-items:center;gap:.8rem;padding:.7rem .3rem;display:flex}.ytd .res:last-child{border-bottom:none}.ytd .thumb{object-fit:cover;background:#111;border-radius:5px;flex:none;width:128px;height:72px}.ytd .res .body{flex:1;min-width:0}.ytd .res .title{text-overflow:ellipsis;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;display:-webkit-box;overflow:hidden}.ytd .res .acts{flex:none;gap:.2rem;display:flex}.ytd .bar{background:#3f3f46;border-radius:4px;height:7px;margin-top:.4rem;overflow:hidden}.ytd .bar>div{background:var(--accent);height:100%;transition:width .4s}.ytd .job{border-bottom:1px solid var(--line);padding:.7rem .2rem}.ytd .job:last-child{border-bottom:none}.ytd .job .top{justify-content:space-between;align-items:center;gap:.7rem;display:flex}.ytd .job .name{overflow-wrap:anywhere;font-weight:600}.ytd details.acc{border-top:1px solid var(--line)}.ytd details.acc>summary{cursor:pointer;align-items:center;gap:.6rem;padding:.9rem .3rem;font-weight:700;list-style:none;display:flex}.ytd details.acc>summary::-webkit-details-marker{display:none}.ytd details.acc>summary:before{content:"▸";color:var(--accent);transition:transform .15s}.ytd details.acc[open]>summary:before{transform:rotate(90deg)}.ytd details.acc>.inner{padding:.2rem .3rem 1rem}.ytd table.tbl{border-collapse:collapse;width:100%;font-size:.9rem}.ytd table.tbl td,.ytd table.tbl th{border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;padding:.4rem}.ytd table.tbl th{color:var(--muted);font-size:.8rem;font-weight:600}.ytd .logbox{border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;background:#111114;border-radius:6px;max-height:60vh;padding:.6rem;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto}.ytd .logbox .ERROR{color:#fca5a5}.ytd .logbox .WARN{color:#fcd34d}.ytd .logbox .INFO{color:#d4d4d8}.ytd .foot{border-top:1px solid var(--line);justify-content:flex-end;align-items:center;gap:.6rem;margin-top:.6rem;padding-top:1rem;display:flex}.ytd-modal{z-index:10000;background:#000000e0;justify-content:center;align-items:center;padding:1rem;display:flex;position:fixed;inset:0}.ytd-modal .win{color:#e4e4e7;background:#1f1f23;border:1px solid #35353c;border-radius:10px;flex-direction:column;width:100%;max-width:680px;max-height:92vh;display:flex}.ytd-modal .win>header{border-bottom:1px solid #35353c;justify-content:space-between;align-items:center;padding:1rem 1.2rem;font-size:1.15rem;display:flex}.ytd-modal .win>.content{flex:1;padding:1.2rem;overflow:auto}.ytd-modal .win>footer{border-top:1px solid #35353c;justify-content:space-between;gap:.6rem;padding:.9rem 1.2rem;display:flex}.ytd-modal .dots{justify-content:center;gap:.4rem;margin-bottom:1rem;display:flex}.ytd-modal .dots i{background:#3f3f46;border-radius:50%;width:9px;height:9px}.ytd-modal .dots i.on{background:#00a4dc}.ytd-modal .btn{cursor:pointer;font:inherit;color:#fff;background:#3f3f46;border:none;border-radius:5px;padding:.55rem 1rem;font-weight:600}.ytd-modal .btn.primary{background:#00a4dc}.ytd-modal .btn.save{background:#10b981}.ytd-modal .btn:disabled{opacity:.5;cursor:not-allowed}.ytd-modal .btn.sm{padding:.3rem .65rem;font-size:.82rem}.ytd-modal .btn.icon{color:#a1a1aa;background:0 0;padding:.3rem .5rem}.ytd-modal h3{margin:0 0 .6rem}.ytd-modal .lbl,.ytd-modal label{color:#a1a1aa;font-size:.85rem}.ytd-modal input[type=text],.ytd-modal select{color:#fff;width:100%;font:inherit;box-sizing:border-box;background:#27272a;border:1px solid #35353c;border-radius:5px;padding:.55rem .6rem}.ytd-modal .field{margin-bottom:.8rem}.ytd-modal .chk{cursor:pointer;align-items:flex-start;gap:.55rem;margin-bottom:.7rem;display:flex}.ytd-modal .chk input{margin-top:.25rem}.ytd-modal .muted{color:#a1a1aa;font-size:.85rem}.ytd-modal .msg{border-radius:5px;margin:.6rem 0;padding:.5rem .7rem;font-size:.9rem}.ytd-modal .msg.err{color:#fca5a5;background:#3b1b1b}.ytd-modal .msg.okm{color:#86efac;background:#10291f}.ytd-modal .msg.info{color:#93c5fd;background:#16232e}.ytd-modal table{border-collapse:collapse;width:100%;font-size:.9rem}.ytd-modal td{border-bottom:1px solid #35353c;padding:.35rem .3rem}.ytd-modal .badge{background:#3f3f46;border-radius:4px;padding:.1rem .45rem;font-size:.75rem;font-weight:700;display:inline-block}.ytd-modal .badge.warn{color:#222;background:#f59e0b}.ytd-modal .badge.ok{background:#10b981}@media (width<=640px){.ytd .thumb{width:96px;height:54px}.ytd .res{align-items:flex-start}}.ytd-modal .row{flex-wrap:wrap;align-items:flex-end;gap:.7rem;display:flex}.ytd-modal .spin{vertical-align:middle;border:2px solid #555;border-top-color:#00a4dc;border-radius:50%;width:1rem;height:1rem;animation:.8s linear infinite ytdspin;display:inline-block}.ytd-modal th{color:#a1a1aa;text-align:left;border-bottom:1px solid #35353c;padding:.35rem .3rem;font-size:.8rem;font-weight:600}.ytd-modal code{background:#27272a;border-radius:3px;padding:.05rem .3rem}.ytd-modal .btn.danger,.ytd-modal .badge.bad{background:#ef4444}.ytd-modal p{margin:.3rem 0}/*$vite$:1*/`)),document.head.appendChild(e)}}catch(e){console.error(`vite-plugin-css-injected-by-js`,e)}})();
+(function(){try{if(typeof document<`u`){var e=document.createElement(`style`);e.appendChild(document.createTextNode(`.ytd{--card:#1f1f23;--card2:#27272a;--line:#35353c;--text:#e4e4e7;--muted:#a1a1aa;--accent:#00a4dc;--accent-d:#0087b8;--ok:#10b981;--bad:#ef4444;--warn:#f59e0b;width:100%;color:var(--text);padding:1rem;font-size:15px}.ytd,.ytd *,.ytd :before,.ytd :after{box-sizing:border-box}.ytd h1{margin:0;font-size:1.9rem;font-weight:500}.ytd h2{margin:0 0 .8rem;font-size:1.25rem;font-weight:500}.ytd h3{margin:0 0 .5rem;font-size:1rem}.ytd p{margin:.3rem 0}.ytd .muted{color:var(--muted);font-size:.85rem}.ytd .head{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem;display:flex}.ytd .banner{color:#f3d28b;background:#2a2417;border:1px solid #5c4a1a;border-radius:6px;margin-bottom:1rem;padding:.55rem .8rem;font-size:.85rem}.ytd .tabs{border-bottom:1px solid var(--line);gap:.4rem;margin-bottom:1.2rem;display:flex;overflow-x:auto}.ytd .tab{color:var(--muted);cursor:pointer;font:inherit;white-space:nowrap;background:0 0;border:none;border-bottom:2px solid #0000;padding:.7rem .9rem;font-weight:600}.ytd .tab.on{color:var(--accent);border-bottom-color:var(--accent)}.ytd .card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1rem;padding:1.1rem}.ytd .btn{cursor:pointer;font:inherit;color:#fff;background:#3f3f46;border:none;border-radius:5px;align-items:center;gap:.4rem;padding:.55rem 1rem;font-weight:600;display:inline-flex}.ytd .btn:hover:not(:disabled){background:#52525b}.ytd .btn:disabled{opacity:.5;cursor:not-allowed}.ytd .btn.primary{background:var(--accent)}.ytd .btn.primary:hover:not(:disabled){background:var(--accent-d)}.ytd .btn.save{background:var(--ok)}.ytd .btn.save:hover:not(:disabled){background:#059669}.ytd .btn.danger{background:var(--bad)}.ytd .btn.danger:hover:not(:disabled){background:#dc2626}.ytd .btn.sm{padding:.3rem .65rem;font-size:.82rem}.ytd .btn.icon{color:var(--muted);background:0 0;padding:.3rem .5rem;font-size:1.05rem}.ytd .btn.icon:hover:not(:disabled){color:#fff;background:#3f3f46}.ytd .row{flex-wrap:wrap;align-items:flex-end;gap:.7rem;display:flex}.ytd .row>.field{flex:180px;margin-bottom:.6rem}.ytd .field{margin-bottom:.8rem}.ytd .field>label,.ytd .lbl{color:var(--muted);margin-bottom:.25rem;font-size:.85rem;display:block}.ytd input[type=text],.ytd input[type=number],.ytd input[type=url],.ytd select{background:var(--card2);border:1px solid var(--line);color:#fff;width:100%;font:inherit;border-radius:5px;padding:.55rem .6rem}.ytd input:focus,.ytd select:focus{border-color:var(--accent);outline:none}.ytd .chk{cursor:pointer;align-items:flex-start;gap:.55rem;margin-bottom:.7rem;display:flex}.ytd .chk input{accent-color:var(--accent);width:1rem;height:1rem;margin-top:.25rem}.ytd .chk small{color:var(--muted);font-weight:400;display:block}.ytd .badge{background:#3f3f46;border-radius:4px;padding:.1rem .45rem;font-size:.75rem;font-weight:700;display:inline-block}.ytd .badge.ok{background:var(--ok)}.ytd .badge.bad{background:var(--bad)}.ytd .badge.warn{background:var(--warn);color:#222}.ytd .badge.run{background:var(--accent)}.ytd .msg{border-radius:5px;margin:.6rem 0;padding:.5rem .7rem;font-size:.9rem}.ytd .msg.err{color:#fca5a5;background:#3b1b1b}.ytd .msg.okm{color:#86efac;background:#10291f}.ytd .msg.info{color:#93c5fd;background:#16232e}.ytd .empty{text-align:center;color:var(--muted);padding:2rem 1rem}.ytd .spin{border:2px solid #555;border-top-color:var(--accent);vertical-align:middle;border-radius:50%;width:1rem;height:1rem;animation:.8s linear infinite ytdspin;display:inline-block}@keyframes ytdspin{to{transform:rotate(360deg)}}.ytd .res{border-bottom:1px solid var(--line);align-items:center;gap:.8rem;padding:.7rem .3rem;display:flex}.ytd .res:last-child{border-bottom:none}.ytd .thumb{object-fit:cover;background:#111;border-radius:5px;flex:none;width:128px;height:72px}.ytd .res .body{flex:1;min-width:0}.ytd .res .title{text-overflow:ellipsis;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;display:-webkit-box;overflow:hidden}.ytd .res .acts{flex:none;gap:.2rem;display:flex}.ytd .bar{background:#3f3f46;border-radius:4px;height:7px;margin-top:.4rem;overflow:hidden}.ytd .bar>div{background:var(--accent);height:100%;transition:width .4s}.ytd .job{border-bottom:1px solid var(--line);padding:.7rem .2rem}.ytd .job:last-child{border-bottom:none}.ytd .job .top{justify-content:space-between;align-items:center;gap:.7rem;display:flex}.ytd .job .name{overflow-wrap:anywhere;font-weight:600}.ytd details.acc{border-top:1px solid var(--line)}.ytd details.acc>summary{cursor:pointer;align-items:center;gap:.6rem;padding:.9rem .3rem;font-weight:700;list-style:none;display:flex}.ytd details.acc>summary::-webkit-details-marker{display:none}.ytd details.acc>summary:before{content:"▸";color:var(--accent);transition:transform .15s}.ytd details.acc[open]>summary:before{transform:rotate(90deg)}.ytd details.acc>.inner{padding:.2rem .3rem 1rem}.ytd table.tbl{border-collapse:collapse;width:100%;font-size:.9rem}.ytd table.tbl td,.ytd table.tbl th{border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;padding:.4rem}.ytd table.tbl th{color:var(--muted);font-size:.8rem;font-weight:600}.ytd .logbox{border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;background:#111114;border-radius:6px;max-height:60vh;padding:.6rem;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto}.ytd .logbox .ERROR{color:#fca5a5}.ytd .logbox .WARN{color:#fcd34d}.ytd .logbox .INFO{color:#d4d4d8}.ytd .foot{border-top:1px solid var(--line);justify-content:flex-end;align-items:center;gap:.6rem;margin-top:.6rem;padding-top:1rem;display:flex}.ytd-modal{z-index:10000;background:#000000e0;justify-content:center;align-items:center;padding:1rem;display:flex;position:fixed;inset:0}.ytd-modal .win{color:#e4e4e7;background:#1f1f23;border:1px solid #35353c;border-radius:10px;flex-direction:column;width:100%;max-width:680px;max-height:92vh;display:flex}.ytd-modal .win>header{border-bottom:1px solid #35353c;justify-content:space-between;align-items:center;padding:1rem 1.2rem;font-size:1.15rem;display:flex}.ytd-modal .win>.content{flex:1;padding:1.2rem;overflow:auto}.ytd-modal .win>footer{border-top:1px solid #35353c;justify-content:space-between;gap:.6rem;padding:.9rem 1.2rem;display:flex}.ytd-modal .dots{justify-content:center;gap:.4rem;margin-bottom:1rem;display:flex}.ytd-modal .dots i{background:#3f3f46;border-radius:50%;width:9px;height:9px}.ytd-modal .dots i.on{background:#00a4dc}.ytd-modal .btn{cursor:pointer;font:inherit;color:#fff;background:#3f3f46;border:none;border-radius:5px;padding:.55rem 1rem;font-weight:600}.ytd-modal .btn.primary{background:#00a4dc}.ytd-modal .btn.save{background:#10b981}.ytd-modal .btn:disabled{opacity:.5;cursor:not-allowed}.ytd-modal .btn.sm{padding:.3rem .65rem;font-size:.82rem}.ytd-modal .btn.icon{color:#a1a1aa;background:0 0;padding:.3rem .5rem}.ytd-modal .lbl,.ytd-modal label{color:#a1a1aa;font-size:.85rem}.ytd-modal input[type=text],.ytd-modal select{color:#fff;width:100%;font:inherit;box-sizing:border-box;background:#27272a;border:1px solid #35353c;border-radius:5px;padding:.55rem .6rem}.ytd-modal .field{margin-bottom:.8rem}.ytd-modal .chk{cursor:pointer;align-items:flex-start;gap:.55rem;margin-bottom:.7rem;display:flex}.ytd-modal .chk input{margin-top:.25rem}.ytd-modal .muted{color:#a1a1aa;font-size:.85rem}.ytd-modal .msg{border-radius:5px;margin:.6rem 0;padding:.5rem .7rem;font-size:.9rem}.ytd-modal .msg.err{color:#fca5a5;background:#3b1b1b}.ytd-modal .msg.okm{color:#86efac;background:#10291f}.ytd-modal .msg.info{color:#93c5fd;background:#16232e}.ytd-modal table{border-collapse:collapse;width:100%;font-size:.9rem}.ytd-modal td{border-bottom:1px solid #35353c;padding:.35rem .3rem}.ytd-modal .badge{background:#3f3f46;border-radius:4px;padding:.1rem .45rem;font-size:.75rem;font-weight:700;display:inline-block}.ytd-modal .badge.warn{color:#222;background:#f59e0b}.ytd-modal .badge.ok{background:#10b981}@media (width<=640px){.ytd .thumb{width:96px;height:54px}.ytd .res{align-items:flex-start}}.ytd-modal .row{flex-wrap:wrap;align-items:flex-end;gap:.7rem;display:flex}.ytd-modal .spin{vertical-align:middle;border:2px solid #555;border-top-color:#00a4dc;border-radius:50%;width:1rem;height:1rem;animation:.8s linear infinite ytdspin;display:inline-block}.ytd-modal th{color:#a1a1aa;text-align:left;border-bottom:1px solid #35353c;padding:.35rem .3rem;font-size:.8rem;font-weight:600}.ytd-modal code{background:#27272a;border-radius:3px;padding:.05rem .3rem}.ytd-modal .btn.danger,.ytd-modal .badge.bad{background:#ef4444}.ytd-modal p{margin:.3rem 0}.ytd-modal .row>.field{flex:180px;margin-bottom:.6rem}.ytd-modal input[type=number],.ytd-modal input[type=url]{color:#fff;width:100%;font:inherit;box-sizing:border-box;background:#27272a;border:1px solid #35353c;border-radius:5px;padding:.55rem .6rem}.ytd-modal h3{margin:1rem 0 .5rem}.ytd-modal .win{max-width:760px}.ytd .card a{text-decoration:underline}.ytd textarea{background:var(--card2);border:1px solid var(--line);color:#fff;width:100%;font:inherit;resize:vertical;border-radius:5px;padding:.55rem .6rem}.ytd textarea:focus{border-color:var(--accent);outline:none}/*$vite$:1*/`)),document.head.appendChild(e)}}catch(e){console.error(`vite-plugin-css-injected-by-js`,e)}})();
 // node_modules/@vue/shared/dist/shared.esm-bundler.js
 // @__NO_SIDE_EFFECTS__
 function e(e) {
@@ -1111,7 +1111,7 @@ function Ln(e, t = Pn, n) {
 }
 function z(e, n) {
 	if (Pn === null) return e;
-	let r = La(Pn), i = e.dirs ||= [];
+	let r = Ra(Pn), i = e.dirs ||= [];
 	for (let e = 0; e < n.length; e++) {
 		let [a, o, s, c = t] = n[e];
 		a && (h(a) && (a = {
@@ -1158,7 +1158,7 @@ function zn(e, t) {
 	}
 }
 function Bn(e, t, n = !1) {
-	let r = Ca();
+	let r = wa();
 	if (r || oi) {
 		let i = oi ? oi._context.provides : r ? r.parent == null || r.ce ? r.vnode.appContext && r.vnode.appContext.provides : r.parent.provides : void 0;
 		if (i && e in i) return i[e];
@@ -1174,7 +1174,7 @@ function Wn(e, t, n) {
 }
 function Gn(e, n, i = t) {
 	let { immediate: a, deep: o, flush: c, once: l } = i, u = s({}, i), d = n && a || !n && c !== "post", f;
-	if (ka) {
+	if (Aa) {
 		if (c === "sync") {
 			let e = Hn();
 			f = e.__watcherHandles ||= [];
@@ -1202,12 +1202,12 @@ function Gn(e, n, i = t) {
 		m = e, n && (e.flags |= 4), h && (e.flags |= 2, p && (e.id = p.uid, e.i = p));
 	};
 	let g = dn(e, n, u);
-	return ka && (f ? f.push(g) : d && g()), g;
+	return Aa && (f ? f.push(g) : d && g()), g;
 }
 function Kn(e, t, n) {
 	let r = this.proxy, i = g(e) ? e.includes(".") ? qn(r, e) : () => r[e] : e.bind(r, r), a;
 	h(t) ? a = t : (a = t.handler, n = t);
-	let o = Ea(this), s = Gn(i, a.bind(r), n);
+	let o = Da(this), s = Gn(i, a.bind(r), n);
 	return o(), s;
 }
 function qn(e, t) {
@@ -1388,7 +1388,7 @@ function hr(e, n, r, a, o = !1) {
 		a.shapeFlag & 512 && a.type.__asyncResolved && a.component.subTree.component && hr(e, n, r, a.component.subTree);
 		return;
 	}
-	let s = a.shapeFlag & 4 ? La(a.component) : a.el, l = o ? null : s, { i: f, r: p } = e, m = n && n.r, _ = f.refs === t ? f.refs = {} : f.refs, v = f.setupState, y = /* @__PURE__ */ P(v), b = v === t ? i : (e) => !pr(_, e) && u(y, e), x = (e, t) => !(t && pr(_, t));
+	let s = a.shapeFlag & 4 ? Ra(a.component) : a.el, l = o ? null : s, { i: f, r: p } = e, m = n && n.r, _ = f.refs === t ? f.refs = {} : f.refs, v = f.setupState, y = /* @__PURE__ */ P(v), b = v === t ? i : (e) => !pr(_, e) && u(y, e), x = (e, t) => !(t && pr(_, t));
 	if (m != null && m !== p) {
 		if (gr(n), g(m)) _[m] = null, b(m) && (v[m] = null);
 		else if (/* @__PURE__ */ I(m)) {
@@ -1455,14 +1455,14 @@ function Cr(e, t, n = X, r = !1) {
 	if (n) {
 		let i = n[e] || (n[e] = []), a = t.__weh ||= (...r) => {
 			Ye();
-			let i = Ea(n), a = mn(t, n, e, r);
+			let i = Da(n), a = mn(t, n, e, r);
 			return i(), Xe(), a;
 		};
 		return r ? i.unshift(a) : i.push(a), a;
 	}
 }
 var wr = (e) => (t, n = X) => {
-	ka && e !== "sp" || Cr(e, (...e) => t(...e), n);
+	Aa && e !== "sp" || Cr(e, (...e) => t(...e), n);
 }, Tr = wr("bm"), Er = wr("m"), Dr = wr("bu"), Or = wr("u"), kr = wr("bum"), Ar = wr("um"), jr = wr("sp"), Mr = wr("rtg"), Nr = wr("rtc");
 function Pr(e, t = X) {
 	Cr("ec", e, t);
@@ -1493,7 +1493,7 @@ function Ir(e, t, n, r) {
 	} else i = [];
 	return n && (n[r] = i), i;
 }
-var Lr = (e) => e ? Oa(e) ? La(e) : Lr(e.parent) : null, Rr = /* @__PURE__ */ s(/* @__PURE__ */ Object.create(null), {
+var Lr = (e) => e ? ka(e) ? Ra(e) : Lr(e.parent) : null, Rr = /* @__PURE__ */ s(/* @__PURE__ */ Object.create(null), {
 	$: (e) => e,
 	$el: (e) => e.vnode.el,
 	$data: (e) => e.data,
@@ -1567,7 +1567,7 @@ function Wr(e) {
 		v(t) && (e.data = /* @__PURE__ */ Ht(t));
 	}
 	if (Ur = !0, o) for (let e in o) {
-		let t = o[e], a = za({
+		let t = o[e], a = Ba({
 			get: h(t) ? t.bind(n, n) : h(t.get) ? t.get.bind(n, n) : r,
 			set: !h(t) && h(t.set) ? t.set.bind(n) : r
 		});
@@ -1735,7 +1735,7 @@ function ai(e, t) {
 			_container: null,
 			_context: i,
 			_instance: null,
-			version: Ba,
+			version: Va,
 			get config() {
 				return i.config;
 			},
@@ -1755,7 +1755,7 @@ function ai(e, t) {
 			mount(a, o, s) {
 				if (!c) {
 					let u = l._ceVNode || q(n, r);
-					return u.appContext = i, s === !0 ? s = "svg" : s === !1 && (s = void 0), o && t ? t(u, a) : e(u, a, s), c = !0, l._container = a, a.__vue_app__ = l, La(u.component);
+					return u.appContext = i, s === !0 ? s = "svg" : s === !1 && (s = void 0), o && t ? t(u, a) : e(u, a, s), c = !0, l._container = a, a.__vue_app__ = l, Ra(u.component);
 				}
 			},
 			onUnmount(e) {
@@ -1782,7 +1782,7 @@ function ai(e, t) {
 }
 var oi = null;
 function si(e, n, r = t) {
-	let i = Ca(), a = w(n), o = T(n), s = ci(e, a), c = rn((s, c) => {
+	let i = wa(), a = w(n), o = T(n), s = ci(e, a), c = rn((s, c) => {
 		let l, u = t, d;
 		return Un(() => {
 			let t = e[a];
@@ -1845,10 +1845,10 @@ function pi(e) {
 	try {
 		if (n.shapeFlag & 4) {
 			let e = i || r, t = e;
-			v = ma(u.call(t, e, d, f, m, p, h)), y = c;
+			v = ha(u.call(t, e, d, f, m, p, h)), y = c;
 		} else {
 			let e = t;
-			v = ma(e.length > 1 ? e(f, {
+			v = ha(e.length > 1 ? e(f, {
 				attrs: c,
 				slots: s,
 				emit: l
@@ -1982,7 +1982,7 @@ function Di(e, t, n, r, i, a) {
 				let { propsDefaults: a } = i;
 				if (n in a) r = a[n];
 				else {
-					let o = Ea(i);
+					let o = Da(i);
 					r = a[n] = e.call(null, t), o();
 				}
 			} else r = e;
@@ -2032,7 +2032,7 @@ function ki(e, r, i = !1) {
 function Ai(e) {
 	return e[0] !== "$" && !C(e);
 }
-var ji = (e) => e === "_" || e === "_ctx" || e === "$stable", Mi = (e) => d(e) ? e.map(ma) : [ma(e)], Ni = (e, t, n) => {
+var ji = (e) => e === "_" || e === "_ctx" || e === "$stable", Mi = (e) => d(e) ? e.map(ha) : [ha(e)], Ni = (e, t, n) => {
 	if (t._n) return t;
 	let r = Ln((...e) => Mi(t(...e)), n);
 	return r._c = !1, r;
@@ -2124,13 +2124,13 @@ function Bi(e, i) {
 		let d, f, { props: m, shapeFlag: h, transition: g, dirs: _ } = e;
 		if (d = e.el = l(e.type, a, m && m.is, m), h & 8 ? p(d, e.children) : h & 16 && ie(e.children, d, null, r, i, Vi(e, a), s, u), _ && Rn(e, null, r, "created"), re(d, e, e.scopeId, s, r), m) {
 			for (let e in m) e !== "value" && !C(e) && c(d, e, null, m[e], a, r);
-			"value" in m && c(d, "value", null, m.value, a), (f = m.onVnodeBeforeMount) && va(f, r, e);
+			"value" in m && c(d, "value", null, m.value, a), (f = m.onVnodeBeforeMount) && ya(f, r, e);
 		}
 		_ && Rn(e, null, r, "beforeMount");
 		let v = Ui(i, g);
 		v ? g.beforeEnter(d) : g && !g.persisted && (d[Xi] = !0), o(d, t, n), ((f = m && m.onVnodeMounted) || v || _) && V(() => {
 			try {
-				f && va(f, r, e), v && g.enter(d), _ && Rn(e, null, r, "mounted");
+				f && ya(f, r, e), v && g.enter(d), _ && Rn(e, null, r, "mounted");
 			} finally {}
 		}, i);
 	}, re = (e, t, n, r, i) => {
@@ -2144,14 +2144,14 @@ function Bi(e, i) {
 		}
 	}, ie = (e, t, n, r, i, a, o, s, c = 0) => {
 		for (let l = c; l < e.length; l++) {
-			let c = e[l] = s ? ha(e[l]) : ma(e[l]);
+			let c = e[l] = s ? ga(e[l]) : ha(e[l]);
 			v(null, c, t, n, r, i, a, o, s);
 		}
 	}, w = (e, n, r, i, a, o, s) => {
 		let l = n.el = e.el, { patchFlag: u, dynamicChildren: d, dirs: f } = n;
 		u |= e.patchFlag & 16;
 		let m = e.props || t, h = n.props || t, g;
-		if (r && Hi(r, !1), (g = h.onVnodeBeforeUpdate) && va(g, r, n, e), f && Rn(n, e, r, "beforeUpdate"), r && Hi(r, !0), d && (!e.dynamicChildren || e.dynamicChildren.length !== d.length) && (u = 0, s = !1, d = null), (m.innerHTML && h.innerHTML == null || m.textContent && h.textContent == null) && p(l, ""), d ? ae(e.dynamicChildren, d, l, r, i, Vi(n, a), o) : s || fe(e, n, l, null, r, i, Vi(n, a), o, !1), u > 0) {
+		if (r && Hi(r, !1), (g = h.onVnodeBeforeUpdate) && ya(g, r, n, e), f && Rn(n, e, r, "beforeUpdate"), r && Hi(r, !0), d && (!e.dynamicChildren || e.dynamicChildren.length !== d.length) && (u = 0, s = !1, d = null), (m.innerHTML && h.innerHTML == null || m.textContent && h.textContent == null) && p(l, ""), d ? ae(e.dynamicChildren, d, l, r, i, Vi(n, a), o) : s || fe(e, n, l, null, r, i, Vi(n, a), o, !1), u > 0) {
 			if (u & 16) T(l, m, h, r, a);
 			else if (u & 2 && m.class !== h.class && c(l, "class", null, h.class, a), u & 4 && c(l, "style", m.style, h.style, a), u & 8) {
 				let e = n.dynamicProps;
@@ -2163,7 +2163,7 @@ function Bi(e, i) {
 			u & 1 && e.children !== n.children && p(l, n.children);
 		} else !s && d == null && T(l, m, h, r, a);
 		((g = h.onVnodeUpdated) || f) && V(() => {
-			g && va(g, r, n, e), f && Rn(n, e, r, "updated");
+			g && ya(g, r, n, e), f && Rn(n, e, r, "updated");
 		}, i);
 	}, ae = (e, t, n, r, i, a, o) => {
 		for (let s = 0; s < t.length; s++) {
@@ -2186,8 +2186,8 @@ function Bi(e, i) {
 	}, se = (e, t, n, r, i, a, o, s, c) => {
 		t.slotScopeIds = s, e == null ? t.shapeFlag & 512 ? i.ctx.activate(t, n, r, o, c) : E(t, n, r, i, a, o, c) : ce(e, t, c);
 	}, E = (e, t, n, r, i, a, o) => {
-		let s = e.component = Sa(e, r, i);
-		if (vr(e) && (s.ctx.renderer = Se), Aa(s, !1, o), s.asyncDep) {
+		let s = e.component = Ca(e, r, i);
+		if (vr(e) && (s.ctx.renderer = Se), ja(s, !1, o), s.asyncDep) {
 			if (i && i.registerDep(s, le, o, a), !e.el) {
 				let r = s.subTree = q($i);
 				b(null, r, t, n), e.placeholder = r.el;
@@ -2219,12 +2219,12 @@ function Bi(e, i) {
 					}
 				}
 				let u = t, d;
-				Hi(e, !1), t ? (t.el = c.el, ue(e, t, o)) : t = c, n && D(n), (d = t.props && t.props.onVnodeBeforeUpdate) && va(d, s, t, c), Hi(e, !0);
+				Hi(e, !1), t ? (t.el = c.el, ue(e, t, o)) : t = c, n && D(n), (d = t.props && t.props.onVnodeBeforeUpdate) && ya(d, s, t, c), Hi(e, !0);
 				let f = pi(e), p = e.subTree;
-				e.subTree = f, v(p, f, m(p.el || Ji(p)), be(p), e, i, a), t.el = f.el, u === null && bi(e, f.el), r && V(r, i), (d = t.props && t.props.onVnodeUpdated) && V(() => va(d, s, t, c), i);
+				e.subTree = f, v(p, f, m(p.el || Ji(p)), be(p), e, i, a), t.el = f.el, u === null && bi(e, f.el), r && V(r, i), (d = t.props && t.props.onVnodeUpdated) && V(() => ya(d, s, t, c), i);
 			} else {
 				let o, { el: s, props: c } = t, { bm: l, m: u, parent: d, root: f, type: p } = e, m = _r(t);
-				if (Hi(e, !1), l && D(l), !m && (o = c && c.onVnodeBeforeMount) && va(o, d, t), Hi(e, !0), s && we) {
+				if (Hi(e, !1), l && D(l), !m && (o = c && c.onVnodeBeforeMount) && ya(o, d, t), Hi(e, !0), s && we) {
 					let t = () => {
 						e.subTree = pi(e), we(s, e.subTree, e, i, null);
 					};
@@ -2236,7 +2236,7 @@ function Bi(e, i) {
 				}
 				if (u && V(u, i), !m && (o = c && c.onVnodeMounted)) {
 					let e = t;
-					V(() => va(o, d, e), i);
+					V(() => ya(o, d, e), i);
 				}
 				(t.shapeFlag & 256 || d && _r(d.vnode) && d.vnode.shapeFlag & 256) && e.a && V(e.a, i), e.isMounted = !0, t = n = r = null;
 			}
@@ -2267,20 +2267,20 @@ function Bi(e, i) {
 		e ||= n, t ||= n;
 		let u = e.length, d = t.length, f = Math.min(u, d), p = 0;
 		for (; p < f; p++) {
-			let n = t[p] = l ? ha(t[p]) : ma(t[p]);
+			let n = t[p] = l ? ga(t[p]) : ha(t[p]);
 			v(e[p], n, r, null, a, o, s, c, l);
 		}
 		u > d ? ye(e, a, o, !0, !1, f) : ie(t, r, i, a, o, s, c, l, f);
 	}, me = (e, t, r, i, a, o, s, c, l) => {
 		let u = 0, d = t.length, f = e.length - 1, p = d - 1;
 		for (; u <= f && u <= p;) {
-			let n = e[u], i = t[u] = l ? ha(t[u]) : ma(t[u]);
+			let n = e[u], i = t[u] = l ? ga(t[u]) : ha(t[u]);
 			if (ca(n, i)) v(n, i, r, null, a, o, s, c, l);
 			else break;
 			u++;
 		}
 		for (; u <= f && u <= p;) {
-			let n = e[f], i = t[p] = l ? ha(t[p]) : ma(t[p]);
+			let n = e[f], i = t[p] = l ? ga(t[p]) : ha(t[p]);
 			if (ca(n, i)) v(n, i, r, null, a, o, s, c, l);
 			else break;
 			f--, p--;
@@ -2288,13 +2288,13 @@ function Bi(e, i) {
 		if (u > f) {
 			if (u <= p) {
 				let e = p + 1, n = e < d ? t[e].el : i;
-				for (; u <= p;) v(null, t[u] = l ? ha(t[u]) : ma(t[u]), r, n, a, o, s, c, l), u++;
+				for (; u <= p;) v(null, t[u] = l ? ga(t[u]) : ha(t[u]), r, n, a, o, s, c, l), u++;
 			}
 		} else if (u > p) for (; u <= f;) ge(e[u], a, o, !0), u++;
 		else {
 			let m = u, h = u, g = /* @__PURE__ */ new Map();
 			for (u = h; u <= p; u++) {
-				let e = t[u] = l ? ha(t[u]) : ma(t[u]);
+				let e = t[u] = l ? ga(t[u]) : ha(t[u]);
 				e.key != null && g.set(e.key, u);
 			}
 			let _, y = 0, b = p - h + 1, x = !1, ee = 0, S = Array(b);
@@ -2347,7 +2347,7 @@ function Bi(e, i) {
 		let { type: a, props: o, ref: s, children: c, dynamicChildren: l, shapeFlag: u, patchFlag: d, dirs: f, cacheIndex: p, memo: m } = e;
 		if ((d === -2 || l && l.hasOnce) && (i = !1), s != null && (Ye(), hr(s, null, n, e, !0), Xe()), p == null || e.ctx && e.ctx !== t || (t.renderCache[p] = void 0), u & 256 && t.ctx.deactivate(e)) return;
 		let h = u & 1 && f, g = !_r(e), _;
-		if (g && (_ = o && o.onVnodeBeforeUnmount) && va(_, t, e), u & 6) ve(e.component, n, r);
+		if (g && (_ = o && o.onVnodeBeforeUnmount) && ya(_, t, e), u & 6) ve(e.component, n, r);
 		else {
 			if (u & 128) {
 				e.suspense.unmount(n, r);
@@ -2357,7 +2357,7 @@ function Bi(e, i) {
 		}
 		let v = m != null && p == null;
 		(g && (_ = o && o.onVnodeUnmounted) || h || v) && V(() => {
-			_ && va(_, t, e), h && Rn(e, null, t, "unmounted"), v && (e.el = null);
+			_ && ya(_, t, e), h && Rn(e, null, t, "unmounted"), v && (e.el = null);
 		}, n);
 	}, O = (e) => {
 		let { type: t, el: n, anchor: r, transition: i } = e, a = t === H;
@@ -2397,7 +2397,7 @@ function Bi(e, i) {
 	}, xe = (e, t, n) => {
 		jn(() => {
 			e == null ? t._vnode && ge(t._vnode, null, null, !0) : v(t._vnode || null, e, t, null, null, null, n), t._vnode = e;
-		}, e && t._vnode ? void 0 : e && e.component ? e.component.uid : xa());
+		}, e && t._vnode ? void 0 : e && e.component ? e.component.uid : Sa());
 	}, Se = {
 		p: v,
 		um: ge,
@@ -2429,7 +2429,7 @@ function Wi(e, t, n = !1) {
 	let r = e.children, i = t.children;
 	if (d(r) && d(i)) for (let e = 0; e < r.length; e++) {
 		let t = r[e], a = i[e];
-		a.shapeFlag & 1 && !a.dynamicChildren && ((a.patchFlag <= 0 || a.patchFlag === 32) && (a = i[e] = ha(i[e]), a.el = t.el), !n && a.patchFlag !== -2 && Wi(t, a)), a.type === Qi && (a.patchFlag === -1 && (a = i[e] = ha(a)), a.el = t.el), a.type === $i && !a.el && (a.el = t.el);
+		a.shapeFlag & 1 && !a.dynamicChildren && ((a.patchFlag <= 0 || a.patchFlag === 32) && (a = i[e] = ga(i[e]), a.el = t.el), !n && a.patchFlag !== -2 && Wi(t, a)), a.type === Qi && (a.patchFlag === -1 && (a = i[e] = ga(a)), a.el = t.el), a.type === $i && !a.el && (a.el = t.el);
 	}
 }
 function Gi(e) {
@@ -2528,15 +2528,15 @@ function K(e, t = null, n = null, r = 0, i = null, a = e === H ? 0 : 1, o = !1, 
 		appContext: null,
 		ctx: Pn
 	};
-	return s ? (ga(c, n), a & 128 && e.normalize(c)) : n && (c.shapeFlag |= g(n) ? 8 : 16), ra > 0 && !o && U && (c.patchFlag > 0 || a & 6) && c.patchFlag !== 32 && U.push(c), c;
+	return s ? (_a(c, n), a & 128 && e.normalize(c)) : n && (c.shapeFlag |= g(n) ? 8 : 16), ra > 0 && !o && U && (c.patchFlag > 0 || a & 6) && c.patchFlag !== 32 && U.push(c), c;
 }
 var q = da;
 function da(e, t = null, n = null, r = 0, i = null, a = !1) {
 	if (e && e !== Fr || (e = $i), sa(e)) {
 		let r = pa(e, t, !0);
-		return n && ga(r, n), ra > 0 && !a && U && (r.shapeFlag & 6 ? U[U.indexOf(e)] = r : U.push(r)), r.patchFlag = -2, r;
+		return n && _a(r, n), ra > 0 && !a && U && (r.shapeFlag & 6 ? U[U.indexOf(e)] = r : U.push(r)), r.patchFlag = -2, r;
 	}
-	if (Ra(e) && (e = e.__vccOpts), t) {
+	if (za(e) && (e = e.__vccOpts), t) {
 		t = fa(t);
 		let { class: e, style: n } = t;
 		e && !g(e) && (t.class = O(e)), v(n) && (/* @__PURE__ */ Jt(n) && !d(n) && (n = s({}, n)), t.style = fe(n));
@@ -2545,10 +2545,10 @@ function da(e, t = null, n = null, r = 0, i = null, a = !1) {
 	return K(e, t, n, r, i, o, a, !0);
 }
 function fa(e) {
-	return e ? /* @__PURE__ */ Jt(e) ? s({}, e) : Ci(e) ? s({}, e[Pa] || e) : e : null;
+	return e ? /* @__PURE__ */ Jt(e) ? s({}, e) : Ci(e) ? s({}, e[Fa] || e) : e : null;
 }
 function pa(e, t, n = !1, r = !1) {
-	let { props: i, ref: a, patchFlag: o, children: s, transition: c } = e, l = t ? _a(i || {}, t) : i, u = {
+	let { props: i, ref: a, patchFlag: o, children: s, transition: c } = e, l = t ? va(i || {}, t) : i, u = {
 		__v_isVNode: !0,
 		__v_skip: !0,
 		type: e.type,
@@ -2585,23 +2585,27 @@ function pa(e, t, n = !1, r = !1) {
 function J(e = " ", t = 0) {
 	return q(Qi, null, e, t);
 }
+function ma(e, t) {
+	let n = q(ea, null, e);
+	return n.staticCount = t, n;
+}
 function Y(e = "", t = !1) {
 	return t ? (W(), oa($i, null, e)) : q($i, null, e);
 }
-function ma(e) {
-	return e == null || typeof e == "boolean" ? q($i) : d(e) ? q(H, null, e.slice()) : sa(e) ? ha(e) : q(Qi, null, String(e));
-}
 function ha(e) {
+	return e == null || typeof e == "boolean" ? q($i) : d(e) ? q(H, null, e.slice()) : sa(e) ? ga(e) : q(Qi, null, String(e));
+}
+function ga(e) {
 	return e.el === null && e.patchFlag !== -1 || e.memo ? e : pa(e);
 }
-function ga(e, t) {
+function _a(e, t) {
 	let n = 0, { shapeFlag: r } = e;
 	if (t == null) t = null;
 	else if (d(t)) n = 16;
 	else if (typeof t == "object") {
 		if (r & 65) {
 			let n = t.default;
-			n && (n._c && (n._d = !1), ga(e, n()), n._c && (n._d = !0));
+			n && (n._c && (n._d = !1), _a(e, n()), n._c && (n._d = !0));
 			return;
 		}
 		{
@@ -2611,7 +2615,7 @@ function ga(e, t) {
 		}
 	} else if (h(t)) {
 		if (r & 65) {
-			ga(e, { default: t });
+			_a(e, { default: t });
 			return;
 		}
 		t = {
@@ -2621,7 +2625,7 @@ function ga(e, t) {
 	} else t = String(t), r & 64 ? (n = 16, t = [J(t)]) : n = 8;
 	e.children = t, e.shapeFlag |= n;
 }
-function _a(...e) {
+function va(...e) {
 	let t = {};
 	for (let n = 0; n < e.length; n++) {
 		let r = e[n];
@@ -2634,16 +2638,16 @@ function _a(...e) {
 	}
 	return t;
 }
-function va(e, t, n, r = null) {
+function ya(e, t, n, r = null) {
 	mn(e, t, 7, [n, r]);
 }
-var ya = /* @__PURE__ */ ri(), ba = 0;
-function xa() {
-	return ba;
+var ba = /* @__PURE__ */ ri(), xa = 0;
+function Sa() {
+	return xa;
 }
-function Sa(e, n, r) {
-	let i = e.type, a = (n ? n.appContext : e.appContext) || ya, o = {
-		uid: ba++,
+function Ca(e, n, r) {
+	let i = e.type, a = (n ? n.appContext : e.appContext) || ba, o = {
+		uid: xa++,
 		vnode: e,
 		type: i,
 		parent: n,
@@ -2708,7 +2712,7 @@ function Sa(e, n, r) {
 	};
 	return o.ctx = { _: o }, o.root = n ? n.root : o, o.emit = li.bind(null, o), e.ce && e.ce(o), o;
 }
-var X = null, Ca = () => X || Pn, wa, Ta;
+var X = null, wa = () => X || Pn, Ta, Ea;
 {
 	let e = de(), t = (t, n) => {
 		let r;
@@ -2716,57 +2720,57 @@ var X = null, Ca = () => X || Pn, wa, Ta;
 			r.length > 1 ? r.forEach((t) => t(e)) : r[0](e);
 		};
 	};
-	wa = t("__VUE_INSTANCE_SETTERS__", (e) => X = e), Ta = t("__VUE_SSR_SETTERS__", (e) => ka = e);
+	Ta = t("__VUE_INSTANCE_SETTERS__", (e) => X = e), Ea = t("__VUE_SSR_SETTERS__", (e) => Aa = e);
 }
-var Ea = (e) => {
+var Da = (e) => {
 	let t = X;
-	return wa(e), e.scope.on(), () => {
-		e.scope.off(), wa(t);
+	return Ta(e), e.scope.on(), () => {
+		e.scope.off(), Ta(t);
 	};
-}, Da = () => {
-	X && X.scope.off(), wa(null);
+}, Oa = () => {
+	X && X.scope.off(), Ta(null);
 };
-function Oa(e) {
+function ka(e) {
 	return e.vnode.shapeFlag & 4;
 }
-var ka = !1;
-function Aa(e, t = !1, n = !1) {
-	t && Ta(t);
-	let { props: r, children: i } = e.vnode, a = Oa(e);
+var Aa = !1;
+function ja(e, t = !1, n = !1) {
+	t && Ea(t);
+	let { props: r, children: i } = e.vnode, a = ka(e);
 	wi(e, r, a, t), Li(e, i, n || t);
-	let o = a ? ja(e, t) : void 0;
-	return t && Ta(!1), o;
+	let o = a ? Ma(e, t) : void 0;
+	return t && Ea(!1), o;
 }
-function ja(e, t) {
+function Ma(e, t) {
 	let n = e.type;
 	e.accessCache = /* @__PURE__ */ Object.create(null), e.proxy = new Proxy(e.ctx, Br);
 	let { setup: r } = n;
 	if (r) {
 		Ye();
-		let n = e.setupContext = r.length > 1 ? Ia(e) : null, i = Ea(e), a = pn(r, e, 0, [e.props, n]), o = y(a);
+		let n = e.setupContext = r.length > 1 ? La(e) : null, i = Da(e), a = pn(r, e, 0, [e.props, n]), o = y(a);
 		if (Xe(), i(), (o || e.sp) && !_r(e) && fr(e), o) {
-			if (a.then(Da, Da), t) return a.then((n) => {
-				Ta(!0);
+			if (a.then(Oa, Oa), t) return a.then((n) => {
+				Ea(!0);
 				try {
-					Ma(e, n, t);
+					Na(e, n, t);
 				} finally {
-					Ta(!1);
+					Ea(!1);
 				}
 			}).catch((t) => {
 				hn(t, e, 0, void 0, !0), e.ssrRender = (e, t) => t("<!---->");
 			});
 			e.asyncDep = a;
-		} else Ma(e, a, t);
-	} else Na(e, t);
-}
-function Ma(e, t, n) {
-	h(t) ? e.type.__ssrInlineRender ? e.ssrRender = t : e.render = t : v(t) && (e.setupState = tn(t)), Na(e, n);
+		} else Na(e, a, t);
+	} else Pa(e, t);
 }
 function Na(e, t, n) {
+	h(t) ? e.type.__ssrInlineRender ? e.ssrRender = t : e.render = t : v(t) && (e.setupState = tn(t)), Pa(e, n);
+}
+function Pa(e, t, n) {
 	let i = e.type;
 	e.render ||= i.render || r;
 	{
-		let t = Ea(e);
+		let t = Da(e);
 		Ye();
 		try {
 			Wr(e);
@@ -2775,12 +2779,12 @@ function Na(e, t, n) {
 		}
 	}
 }
-var Pa = /* @__PURE__ */ Symbol(), Fa = { get(e, t) {
-	return M(e, "get", ""), t === Pa ? e : e[t];
+var Fa = /* @__PURE__ */ Symbol(), Ia = { get(e, t) {
+	return M(e, "get", ""), t === Fa ? e : e[t];
 } };
-function Ia(e) {
+function La(e) {
 	return {
-		attrs: new Proxy(e.attrs, Fa),
+		attrs: new Proxy(e.attrs, Ia),
 		slots: e.slots,
 		emit: e.emit,
 		expose: (t) => {
@@ -2788,7 +2792,7 @@ function Ia(e) {
 		}
 	};
 }
-function La(e) {
+function Ra(e) {
 	return e.exposed ? e.exposeProxy ||= new Proxy(tn(Yt(e.exposed)), {
 		get(t, n) {
 			if (n in t) return t[n];
@@ -2799,14 +2803,14 @@ function La(e) {
 		}
 	}) : e.proxy;
 }
-function Ra(e) {
+function za(e) {
 	return h(e) && "__vccOpts" in e;
 }
-var za = (e, t) => /* @__PURE__ */ on(e, t, ka), Ba = "3.5.47", Va = void 0, Ha = typeof window < "u" && window.trustedTypes;
-if (Ha) try {
-	Va = /* @__PURE__ */ Ha.createPolicy("vue", { createHTML: (e) => e });
+var Ba = (e, t) => /* @__PURE__ */ on(e, t, Aa), Va = "3.5.47", Ha = void 0, Ua = typeof window < "u" && window.trustedTypes;
+if (Ua) try {
+	Ha = /* @__PURE__ */ Ua.createPolicy("vue", { createHTML: (e) => e });
 } catch {}
-var Ua = Va ? (e) => Va.createHTML(e) : (e) => e, Wa = "http://www.w3.org/2000/svg", Ga = "http://www.w3.org/1998/Math/MathML", Ka = typeof document < "u" ? document : null, qa = Ka && /* @__PURE__ */ Ka.createElement("template"), Ja = {
+var Wa = Ha ? (e) => Ha.createHTML(e) : (e) => e, Ga = "http://www.w3.org/2000/svg", Ka = "http://www.w3.org/1998/Math/MathML", qa = typeof document < "u" ? document : null, Ja = qa && /* @__PURE__ */ qa.createElement("template"), Ya = {
 	insert: (e, t, n) => {
 		t.insertBefore(e, n || null);
 	},
@@ -2815,11 +2819,11 @@ var Ua = Va ? (e) => Va.createHTML(e) : (e) => e, Wa = "http://www.w3.org/2000/s
 		t && t.removeChild(e);
 	},
 	createElement: (e, t, n, r) => {
-		let i = t === "svg" ? Ka.createElementNS(Wa, e) : t === "mathml" ? Ka.createElementNS(Ga, e) : n ? Ka.createElement(e, { is: n }) : Ka.createElement(e);
+		let i = t === "svg" ? qa.createElementNS(Ga, e) : t === "mathml" ? qa.createElementNS(Ka, e) : n ? qa.createElement(e, { is: n }) : qa.createElement(e);
 		return e === "select" && r && r.multiple != null && i.setAttribute("multiple", r.multiple), i;
 	},
-	createText: (e) => Ka.createTextNode(e),
-	createComment: (e) => Ka.createComment(e),
+	createText: (e) => qa.createTextNode(e),
+	createComment: (e) => qa.createComment(e),
 	setText: (e, t) => {
 		e.nodeValue = t;
 	},
@@ -2828,7 +2832,7 @@ var Ua = Va ? (e) => Va.createHTML(e) : (e) => e, Wa = "http://www.w3.org/2000/s
 	},
 	parentNode: (e) => e.parentNode,
 	nextSibling: (e) => e.nextSibling,
-	querySelector: (e) => Ka.querySelector(e),
+	querySelector: (e) => qa.querySelector(e),
 	setScopeId(e, t) {
 		e.setAttribute(t, "");
 	},
@@ -2836,8 +2840,8 @@ var Ua = Va ? (e) => Va.createHTML(e) : (e) => e, Wa = "http://www.w3.org/2000/s
 		let o = n ? n.previousSibling : t.lastChild;
 		if (i && (i === a || i.nextSibling)) for (; t.insertBefore(i.cloneNode(!0), n), i !== a && (i = i.nextSibling););
 		else {
-			qa.innerHTML = Ua(r === "svg" ? `<svg>${e}</svg>` : r === "mathml" ? `<math>${e}</math>` : e);
-			let i = qa.content;
+			Ja.innerHTML = Wa(r === "svg" ? `<svg>${e}</svg>` : r === "mathml" ? `<math>${e}</math>` : e);
+			let i = Ja.content;
 			if (r === "svg" || r === "mathml") {
 				let e = i.firstChild;
 				for (; e.firstChild;) i.appendChild(e.firstChild);
@@ -2847,71 +2851,71 @@ var Ua = Va ? (e) => Va.createHTML(e) : (e) => e, Wa = "http://www.w3.org/2000/s
 		}
 		return [o ? o.nextSibling : t.firstChild, n ? n.previousSibling : t.lastChild];
 	}
-}, Ya = /* @__PURE__ */ Symbol("_vtc");
-function Xa(e, t, n) {
-	let r = e[Ya];
+}, Xa = /* @__PURE__ */ Symbol("_vtc");
+function Za(e, t, n) {
+	let r = e[Xa];
 	r && (t = (t ? [t, ...r] : [...r]).join(" ")), t == null ? e.removeAttribute("class") : n ? e.setAttribute("class", t) : e.className = t;
 }
-var Za = /* @__PURE__ */ Symbol("_vod"), Qa = /* @__PURE__ */ Symbol("_vsh"), $a = /* @__PURE__ */ Symbol(""), eo = /(?:^|;)\s*display\s*:/;
-function to(e, t, n) {
+var Qa = /* @__PURE__ */ Symbol("_vod"), $a = /* @__PURE__ */ Symbol("_vsh"), eo = /* @__PURE__ */ Symbol(""), to = /(?:^|;)\s*display\s*:/;
+function no(e, t, n) {
 	let r = e.style, i = g(n), a = !1;
 	if (n && !i) {
 		if (t) {
 			if (g(t)) for (let e of t.split(";")) {
 				let t = e.slice(0, e.indexOf(":")).trim();
-				n[t] ?? ro(r, t, "");
+				n[t] ?? io(r, t, "");
 			}
-			else for (let e in t) n[e] ?? ro(r, e, "");
+			else for (let e in t) n[e] ?? io(r, e, "");
 		}
 		for (let i in n) {
 			i === "display" && (a = !0);
 			let o = n[i];
-			o == null ? ro(r, i, "") : so(e, i, !g(t) && t ? t[i] : void 0, o) || ro(r, i, o);
+			o == null ? io(r, i, "") : co(e, i, !g(t) && t ? t[i] : void 0, o) || io(r, i, o);
 		}
 	} else if (i) {
 		if (t !== n) {
-			let e = r[$a];
-			e && (n += ";" + e), r.cssText = n, a = eo.test(n);
+			let e = r[eo];
+			e && (n += ";" + e), r.cssText = n, a = to.test(n);
 		}
 	} else t && e.removeAttribute("style");
-	Za in e && (i && t === n || (e[Za] = a ? r.display : ""), e[Qa] && (r.display = "none"));
+	Qa in e && (i && t === n || (e[Qa] = a ? r.display : ""), e[$a] && (r.display = "none"));
 }
-var no = /\s*!important$/;
-function ro(e, t, n) {
-	if (d(n)) n.forEach((n) => ro(e, t, n));
-	else if (n ??= "", t.startsWith("--")) no.test(n) ? e.setProperty(t, n.replace(no, ""), "important") : e.setProperty(t, n);
+var ro = /\s*!important$/;
+function io(e, t, n) {
+	if (d(n)) n.forEach((n) => io(e, t, n));
+	else if (n ??= "", t.startsWith("--")) ro.test(n) ? e.setProperty(t, n.replace(ro, ""), "important") : e.setProperty(t, n);
 	else {
-		let r = oo(e, t);
-		no.test(n) ? e.setProperty(T(r), n.replace(no, ""), "important") : e[r] = n;
+		let r = so(e, t);
+		ro.test(n) ? e.setProperty(T(r), n.replace(ro, ""), "important") : e[r] = n;
 	}
 }
-var io = [
+var ao = [
 	"Webkit",
 	"Moz",
 	"ms"
-], ao = {};
-function oo(e, t) {
-	let n = ao[t];
+], oo = {};
+function so(e, t) {
+	let n = oo[t];
 	if (n) return n;
 	let r = w(t);
-	if (r !== "filter" && r in e) return ao[t] = r;
+	if (r !== "filter" && r in e) return oo[t] = r;
 	r = oe(r);
-	for (let n = 0; n < io.length; n++) {
-		let i = io[n] + r;
-		if (i in e) return ao[t] = i;
+	for (let n = 0; n < ao.length; n++) {
+		let i = ao[n] + r;
+		if (i in e) return oo[t] = i;
 	}
 	return t;
 }
-function so(e, t, n, r) {
+function co(e, t, n, r) {
 	return e.tagName === "TEXTAREA" && (t === "width" || t === "height") && g(r) && n === r;
 }
-var co = "http://www.w3.org/1999/xlink";
-function lo(e, t, n, r, i, a = ve(t)) {
-	r && t.startsWith("xlink:") ? n == null ? e.removeAttributeNS(co, t.slice(6, t.length)) : e.setAttributeNS(co, t, n) : n == null || a && !ye(n) ? e.removeAttribute(t) : e.setAttribute(t, a ? "" : _(n) ? String(n) : n);
+var lo = "http://www.w3.org/1999/xlink";
+function uo(e, t, n, r, i, a = ve(t)) {
+	r && t.startsWith("xlink:") ? n == null ? e.removeAttributeNS(lo, t.slice(6, t.length)) : e.setAttributeNS(lo, t, n) : n == null || a && !ye(n) ? e.removeAttribute(t) : e.setAttribute(t, a ? "" : _(n) ? String(n) : n);
 }
-function uo(e, t, n, r, i) {
+function fo(e, t, n, r, i) {
 	if (t === "innerHTML" || t === "textContent") {
-		n != null && (e[t] = t === "innerHTML" ? Ua(n) : n);
+		n != null && (e[t] = t === "innerHTML" ? Wa(n) : n);
 		return;
 	}
 	let a = e.tagName;
@@ -2930,29 +2934,29 @@ function uo(e, t, n, r, i) {
 	} catch {}
 	o && e.removeAttribute(i || t);
 }
-function fo(e, t, n, r) {
+function po(e, t, n, r) {
 	e.addEventListener(t, n, r);
 }
-function po(e, t, n, r) {
+function mo(e, t, n, r) {
 	e.removeEventListener(t, n, r);
 }
-var mo = /* @__PURE__ */ Symbol("_vei");
-function ho(e, t, n, r, i = null) {
-	let a = e[mo] || (e[mo] = {}), o = a[t];
+var ho = /* @__PURE__ */ Symbol("_vei");
+function go(e, t, n, r, i = null) {
+	let a = e[ho] || (e[ho] = {}), o = a[t];
 	if (r && o) o.value = r;
 	else {
-		let [n, s] = vo(t);
-		r ? fo(e, n, a[t] = So(r, i), s) : o && (po(e, n, o, s), a[t] = void 0);
+		let [n, s] = yo(t);
+		r ? po(e, n, a[t] = Co(r, i), s) : o && (mo(e, n, o, s), a[t] = void 0);
 	}
 }
-var go = /(Once|Passive|Capture)$/, _o = /^on:?(?:Once|Passive|Capture)$/;
-function vo(e) {
+var _o = /(Once|Passive|Capture)$/, vo = /^on:?(?:Once|Passive|Capture)$/;
+function yo(e) {
 	let t, n;
-	for (; (n = e.match(go)) && !_o.test(e);) t ||= {}, e = e.slice(0, e.length - n[1].length), t[n[1].toLowerCase()] = !0;
+	for (; (n = e.match(_o)) && !vo.test(e);) t ||= {}, e = e.slice(0, e.length - n[1].length), t[n[1].toLowerCase()] = !0;
 	return [e[2] === ":" ? e.slice(3) : T(e.slice(2)), t];
 }
-var yo = 0, bo = /* @__PURE__ */ Promise.resolve(), xo = () => yo ||= (bo.then(() => yo = 0), Date.now());
-function So(e, t) {
+var bo = 0, xo = /* @__PURE__ */ Promise.resolve(), So = () => bo ||= (xo.then(() => bo = 0), Date.now());
+function Co(e, t) {
 	let n = (e) => {
 		if (!e._vts) e._vts = Date.now();
 		else if (e._vts <= n.attached) return;
@@ -2969,68 +2973,68 @@ function So(e, t) {
 			}
 		} else mn(r, t, 5, [e]);
 	};
-	return n.value = e, n.attached = xo(), n;
+	return n.value = e, n.attached = So(), n;
 }
-var Co = (e) => e.charCodeAt(0) === 111 && e.charCodeAt(1) === 110 && e.charCodeAt(2) > 96 && e.charCodeAt(2) < 123, wo = (e, t, n, r, i, s) => {
+var wo = (e) => e.charCodeAt(0) === 111 && e.charCodeAt(1) === 110 && e.charCodeAt(2) > 96 && e.charCodeAt(2) < 123, To = (e, t, n, r, i, s) => {
 	let c = i === "svg";
-	t === "class" ? Xa(e, r, c) : t === "style" ? to(e, n, r) : a(t) ? o(t) || ho(e, t, n, r, s) : (t[0] === "." ? (t = t.slice(1), 1) : t[0] === "^" ? (t = t.slice(1), 0) : To(e, t, r, c)) ? (uo(e, t, r), e.tagName.includes("-") || t !== "value" && t !== "checked" && t !== "selected" || lo(e, t, r, c, s, t !== "value")) : e._isVueCE && (Eo(e, t) || e._def.__asyncLoader && (/[A-Z]/.test(t) || !g(r))) ? uo(e, w(t), r, s, t) : (t === "true-value" ? e._trueValue = r : t === "false-value" && (e._falseValue = r), lo(e, t, r, c));
+	t === "class" ? Za(e, r, c) : t === "style" ? no(e, n, r) : a(t) ? o(t) || go(e, t, n, r, s) : (t[0] === "." ? (t = t.slice(1), 1) : t[0] === "^" ? (t = t.slice(1), 0) : Eo(e, t, r, c)) ? (fo(e, t, r), e.tagName.includes("-") || t !== "value" && t !== "checked" && t !== "selected" || uo(e, t, r, c, s, t !== "value")) : e._isVueCE && (Do(e, t) || e._def.__asyncLoader && (/[A-Z]/.test(t) || !g(r))) ? fo(e, w(t), r, s, t) : (t === "true-value" ? e._trueValue = r : t === "false-value" && (e._falseValue = r), uo(e, t, r, c));
 };
-function To(e, t, n, r) {
-	if (r) return !!(t === "innerHTML" || t === "textContent" || t in e && Co(t) && h(n));
+function Eo(e, t, n, r) {
+	if (r) return !!(t === "innerHTML" || t === "textContent" || t in e && wo(t) && h(n));
 	if (t === "spellcheck" || t === "draggable" || t === "translate" || t === "autocorrect" || t === "sandbox" && e.tagName === "IFRAME" || t === "form" || t === "list" && e.tagName === "INPUT" || t === "type" && e.tagName === "TEXTAREA") return !1;
 	if (t === "width" || t === "height") {
 		let t = e.tagName;
 		if (t === "IMG" || t === "VIDEO" || t === "CANVAS" || t === "SOURCE") return !1;
 	}
-	return Co(t) && g(n) ? !1 : t in e;
+	return wo(t) && g(n) ? !1 : t in e;
 }
-function Eo(e, t) {
+function Do(e, t) {
 	let n = e._def.props;
 	if (!n) return !1;
 	let r = w(t);
 	return Array.isArray(n) ? n.some((e) => w(e) === r) : Object.keys(n).some((e) => w(e) === r);
 }
-var Do = (e) => {
+var Oo = (e) => {
 	let t = e.props["onUpdate:modelValue"] || !1;
 	return d(t) ? (e) => D(t, e) : t;
 };
-function Oo(e) {
+function ko(e) {
 	e.target.composing = !0;
 }
-function ko(e) {
+function Ao(e) {
 	let t = e.target;
 	t.composing && (t.composing = !1, t.dispatchEvent(new Event("input")));
 }
-var Ao = /* @__PURE__ */ Symbol("_assign"), jo = /* @__PURE__ */ Symbol("_initialValue");
-function Mo(e, t, n) {
+var jo = /* @__PURE__ */ Symbol("_assign"), Mo = /* @__PURE__ */ Symbol("_initialValue");
+function No(e, t, n) {
 	return t && (e = e.trim()), n && (e = le(e)), e;
 }
 var Z = {
 	created(e, { modifiers: { lazy: t, trim: n, number: r } }, i) {
-		e.parentNode && (e.type === "text" ? e[jo] = e.defaultValue.replace(/[\r\n]/g, "") : e.type === "textarea" && (e[jo] = e.defaultValue.replace(/\r\n?/g, "\n"))), e[Ao] = Do(i);
+		e.parentNode && (e.type === "text" ? e[Mo] = e.defaultValue.replace(/[\r\n]/g, "") : e.type === "textarea" && (e[Mo] = e.defaultValue.replace(/\r\n?/g, "\n"))), e[jo] = Oo(i);
 		let a = r || i.props && i.props.type === "number";
-		fo(e, t ? "change" : "input", (t) => {
-			t.target.composing || e[Ao](Mo(e.value, n, a));
-		}), (n || a) && fo(e, "change", () => {
-			e.value = Mo(e.value, n, a);
-		}), t || (fo(e, "compositionstart", Oo), fo(e, "compositionend", ko), fo(e, "change", ko));
+		po(e, t ? "change" : "input", (t) => {
+			t.target.composing || e[jo](No(e.value, n, a));
+		}), (n || a) && po(e, "change", () => {
+			e.value = No(e.value, n, a);
+		}), t || (po(e, "compositionstart", ko), po(e, "compositionend", Ao), po(e, "change", Ao));
 	},
 	mounted(e, { value: t, modifiers: { trim: n, number: r } }) {
-		let i = t ?? "", a = e[jo];
-		delete e[jo], a !== void 0 && (e.type === "text" || e.type === "textarea") && e.value !== a ? e[Ao](Mo(e.value, n, r)) : e.value = i;
+		let i = t ?? "", a = e[Mo];
+		delete e[Mo], a !== void 0 && (e.type === "text" || e.type === "textarea") && e.value !== a ? e[jo](No(e.value, n, r)) : e.value = i;
 	},
 	beforeUpdate(e, { value: t, oldValue: n, modifiers: { lazy: r, trim: i, number: a } }, o) {
-		if (e[Ao] = Do(o), e.composing) return;
+		if (e[jo] = Oo(o), e.composing) return;
 		let s = (a || e.type === "number") && !/^0\d/.test(e.value) ? le(e.value) : e.value, c = t ?? "";
 		if (s === c) return;
 		let l = e.getRootNode();
 		(l instanceof Document || l instanceof ShadowRoot) && l.activeElement === e && e.type !== "range" && (r && t === n || i && e.value.trim() === c) || (e.value = c);
 	}
-}, No = {
+}, Po = {
 	deep: !0,
 	created(e, t, n) {
-		e[Ao] = Do(n), fo(e, "change", () => {
-			let t = e._modelValue, n = Ro(e), r = e.checked, i = e[Ao];
+		e[jo] = Oo(n), po(e, "change", () => {
+			let t = e._modelValue, n = zo(e), r = e.checked, i = e[jo];
 			if (d(t)) {
 				let e = Te(t, n), a = e !== -1;
 				if (r && !a) i(t.concat(n));
@@ -3041,51 +3045,51 @@ var Z = {
 			} else if (p(t)) {
 				let e = new Set(t);
 				r ? e.add(n) : e.delete(n), i(e);
-			} else i(zo(e, r));
+			} else i(Bo(e, r));
 		});
 	},
-	mounted: Po,
+	mounted: Fo,
 	beforeUpdate(e, t, n) {
-		e[Ao] = Do(n), Po(e, t, n);
+		e[jo] = Oo(n), Fo(e, t, n);
 	}
 };
-function Po(e, { value: t, oldValue: n }, r) {
+function Fo(e, { value: t, oldValue: n }, r) {
 	e._modelValue = t;
 	let i;
 	if (d(t)) i = Te(t, r.props.value) > -1;
 	else if (p(t)) i = t.has(r.props.value);
 	else {
 		if (t === n) return;
-		i = we(t, zo(e, !0));
+		i = we(t, Bo(e, !0));
 	}
 	e.checked !== i && (e.checked = i);
 }
-var Fo = {
+var Io = {
 	deep: !0,
 	created(e, { value: t, modifiers: { number: n } }, r) {
-		e._modelValue = t, fo(e, "change", () => {
-			let t = Array.prototype.filter.call(e.options, (e) => e.selected).map((e) => n ? le(Ro(e)) : Ro(e)), r = e.multiple, i = r ? p(e._modelValue) ? new Set(t) : t : t[0], a = e._pendingValue = [r, r ? d(i) ? t.slice() : t : i];
+		e._modelValue = t, po(e, "change", () => {
+			let t = Array.prototype.filter.call(e.options, (e) => e.selected).map((e) => n ? le(zo(e)) : zo(e)), r = e.multiple, i = r ? p(e._modelValue) ? new Set(t) : t : t[0], a = e._pendingValue = [r, r ? d(i) ? t.slice() : t : i];
 			try {
-				e[Ao](i);
+				e[jo](i);
 			} finally {
 				Cn(() => {
 					e._pendingValue === a && (e._pendingValue = void 0);
 				});
 			}
-		}), e[Ao] = Do(r);
+		}), e[jo] = Oo(r);
 	},
 	mounted(e, { value: t, modifiers: { number: n } }) {
-		Lo(e, t, n);
+		Ro(e, t, n);
 	},
 	beforeUpdate(e, { value: t }, n) {
-		e._modelValue = t, e[Ao] = Do(n);
+		e._modelValue = t, e[jo] = Oo(n);
 	},
 	updated(e, { value: t, modifiers: { number: n } }) {
 		let r = e._pendingValue;
-		e._pendingValue = void 0, r && r[0] === e.multiple && Io(t, r[1], r[0]) || Lo(e, t, n);
+		e._pendingValue = void 0, r && r[0] === e.multiple && Lo(t, r[1], r[0]) || Ro(e, t, n);
 	}
 };
-function Io(e, t, n) {
+function Lo(e, t, n) {
 	if (!n || d(e)) return we(e, t);
 	if (p(e)) {
 		if (e.size !== t.length) return !1;
@@ -3094,17 +3098,17 @@ function Io(e, t, n) {
 	}
 	return !1;
 }
-function Lo(e, t, n = !1) {
+function Ro(e, t, n = !1) {
 	let r = e.multiple, i = d(t);
 	if (!r || i || p(t)) {
 		for (let a = 0, o = e.options.length; a < o; a++) {
-			let o = e.options[a], s = Ro(o);
+			let o = e.options[a], s = zo(o);
 			if (r) {
 				if (i) {
 					let e = typeof s;
 					o.selected = e === "string" || e === "number" ? t.some((e) => String(e) === String(s)) : Te(t, s) > -1;
 				} else o.selected = t.has(s) || n && typeof s == "string" && t.has(le(s));
-			} else if (we(Ro(o), t)) {
+			} else if (we(zo(o), t)) {
 				e.selectedIndex !== a && (e.selectedIndex = a);
 				return;
 			}
@@ -3112,19 +3116,19 @@ function Lo(e, t, n = !1) {
 		!r && e.selectedIndex !== -1 && (e.selectedIndex = -1);
 	}
 }
-function Ro(e) {
+function zo(e) {
 	return "_value" in e ? e._value : e.value;
 }
-function zo(e, t) {
+function Bo(e, t) {
 	let n = t ? "_trueValue" : "_falseValue";
 	return n in e ? e[n] : t;
 }
-var Bo = [
+var Vo = [
 	"ctrl",
 	"shift",
 	"alt",
 	"meta"
-], Vo = {
+], Ho = {
 	stop: (e) => e.stopPropagation(),
 	prevent: (e) => e.preventDefault(),
 	self: (e) => e.target !== e.currentTarget,
@@ -3135,18 +3139,18 @@ var Bo = [
 	left: (e) => "button" in e && e.button !== 0,
 	middle: (e) => "button" in e && e.button !== 1,
 	right: (e) => "button" in e && e.button !== 2,
-	exact: (e, t) => Bo.some((n) => e[`${n}Key`] && !t.includes(n))
-}, Ho = (e, t) => {
+	exact: (e, t) => Vo.some((n) => e[`${n}Key`] && !t.includes(n))
+}, Uo = (e, t) => {
 	if (!e) return e;
 	let n = e._withMods ||= {}, r = t.join(".");
 	return n[r] || (n[r] = ((n, ...r) => {
 		for (let e = 0; e < t.length; e++) {
-			let r = Vo[t[e]];
+			let r = Ho[t[e]];
 			if (r && r(n, t)) return;
 		}
 		return e(n, ...r);
 	}));
-}, Uo = {
+}, Wo = {
 	esc: "escape",
 	space: " ",
 	up: "arrow-up",
@@ -3154,45 +3158,45 @@ var Bo = [
 	right: "arrow-right",
 	down: "arrow-down",
 	delete: "backspace"
-}, Wo = (e, t) => {
+}, Go = (e, t) => {
 	let n = e._withKeys ||= {}, r = t.join("."), i = n[r];
 	if (i) return i;
 	let a = t.some((e) => e === "left" || e === "right");
 	return n[r] = ((n) => {
 		if (!("key" in n)) return a ? e(n) : void 0;
 		let r = T(n.key);
-		if (t.some((e) => e === r || Uo[e] === r)) return e(n);
+		if (t.some((e) => e === r || Wo[e] === r)) return e(n);
 	});
-}, Go = /* @__PURE__ */ s({ patchProp: wo }, Ja), Ko;
-function qo() {
-	return Ko ||= zi(Go);
+}, Ko = /* @__PURE__ */ s({ patchProp: To }, Ya), qo;
+function Jo() {
+	return qo ||= zi(Ko);
 }
-var Jo = ((...e) => {
-	let t = qo().createApp(...e), { mount: n } = t;
+var Yo = ((...e) => {
+	let t = Jo().createApp(...e), { mount: n } = t;
 	return t.mount = (e) => {
-		let r = Xo(e);
+		let r = Zo(e);
 		if (!r) return;
 		let i = t._component;
 		h(i) || i.render || i.template || (i.template = r.innerHTML), r.nodeType === 1 && (r.textContent = "");
-		let a = n(r, !1, Yo(r));
+		let a = n(r, !1, Xo(r));
 		return r instanceof Element && (r.removeAttribute("v-cloak"), r.setAttribute("data-v-app", "")), a;
 	}, t;
 });
-function Yo(e) {
+function Xo(e) {
 	if (e instanceof SVGElement) return "svg";
 	if (typeof MathMLElement == "function" && e instanceof MathMLElement) return "mathml";
 }
-function Xo(e) {
+function Zo(e) {
 	return g(e) ? document.querySelector(e) : e;
 }
 // src/api.js
-var Zo = "b7a1f3c2-5d4e-4c8a-9e61-3f2a7d9c1e55";
-function Qo() {
+var Qo = "b7a1f3c2-5d4e-4c8a-9e61-3f2a7d9c1e55";
+function $o() {
 	let e = window.ApiClient;
 	if (!e) throw Error("Jellyfin ApiClient ist nicht verfügbar.");
 	return e;
 }
-function $o(e) {
+function es(e) {
 	let t = new URLSearchParams();
 	Object.entries(e || {}).forEach(([e, n]) => {
 		n != null && n !== "" && t.append(e, String(n));
@@ -3200,7 +3204,7 @@ function $o(e) {
 	let n = t.toString();
 	return n ? "?" + n : "";
 }
-async function es(e) {
+async function ts(e) {
 	if (e && typeof e.text == "function") {
 		let t = "";
 		try {
@@ -3215,9 +3219,9 @@ async function es(e) {
 	return e instanceof Error ? e : Error(String(e));
 }
 async function Q(e, t, { params: n, body: r, json: i = !0 } = {}) {
-	let a = Qo(), o = {
+	let a = $o(), o = {
 		type: e,
-		url: a.getUrl(t + $o(n))
+		url: a.getUrl(t + es(n))
 	};
 	r !== void 0 && (o.data = JSON.stringify(r), o.contentType = "application/json"), i && (o.dataType = "json");
 	try {
@@ -3232,19 +3236,19 @@ async function Q(e, t, { params: n, body: r, json: i = !0 } = {}) {
 		}
 		return e;
 	} catch (e) {
-		throw await es(e);
+		throw await ts(e);
 	}
 }
 var $ = {
 	async getConfig() {
-		return Qo().getPluginConfiguration(Zo);
+		return $o().getPluginConfiguration(Qo);
 	},
 	async saveConfig(e) {
 		let t = {
-			...await Qo().getPluginConfiguration(Zo),
+			...await $o().getPluginConfiguration(Qo),
 			...e
 		};
-		return await Qo().updatePluginConfiguration(Zo, t), t;
+		return await $o().updatePluginConfiguration(Qo, t), t;
 	},
 	async libraries() {
 		let e = await Q("GET", "Library/VirtualFolders") || [], t = [];
@@ -3274,23 +3278,32 @@ var $ = {
 		},
 		json: !1
 	}),
-	checkPath: (e) => Q("POST", "YtDlp/CheckPath", { body: { path: e } })
+	checkPath: (e) => Q("POST", "YtDlp/CheckPath", { body: { path: e } }),
+	cleanPreview: (e) => Q("POST", "YtDlp/CleanPreview", { body: e }),
+	about: () => Q("GET", "YtDlp/About"),
+	subscriptions: () => Q("GET", "YtDlp/Subscriptions"),
+	saveSubscription: (e) => Q("POST", "YtDlp/Subscriptions", { body: e }),
+	deleteSubscription: (e) => Q("DELETE", `YtDlp/Subscriptions/${e}`, { json: !1 }),
+	checkSubscriptions: (e) => Q("POST", "YtDlp/Subscriptions/Check", {
+		params: { id: e },
+		json: !1
+	})
 };
 // src/utils.js
-function ts(e) {
+function ns(e) {
 	return e ? e.targetSel === "__custom" ? (e.customPath || "").trim() : e.targetSel || "" : "";
 }
-function ns(e) {
+function rs(e) {
 	if (e == null || isNaN(e)) return "";
 	let t = Math.round(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(n ? 2 : 1, "0"), o = String(i).padStart(2, "0");
 	return n ? `${n}:${a}:${o}` : `${a}:${o}`;
 }
-function rs(e) {
+function is(e) {
 	if (!e) return "";
 	let t = new Date(e);
 	return isNaN(t) ? "" : t.toLocaleString("de-DE");
 }
-function is(e) {
+function as(e) {
 	return (e || "").split("\n").map((e) => e.trim()).filter(Boolean).map((e) => {
 		let t = e.split("|");
 		return {
@@ -3300,7 +3313,7 @@ function is(e) {
 		};
 	});
 }
-function as(e) {
+function os(e) {
 	return e.filter((e) => e.name.trim() && e.folder.trim()).map((e) => [
 		e.name.trim(),
 		e.folder.trim(),
@@ -3308,10 +3321,10 @@ function as(e) {
 	].join("|").replace(/\|$/, "")).join("\n");
 }
 // src/components/DownloadOptions.vue
-var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls = ["value"], us = { class: "field" }, ds = { class: "row" }, fs = { class: "field" }, ps = ["value"], ms = {
+var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us = ["value"], ds = { class: "field" }, fs = { class: "row" }, ps = { class: "field" }, ms = ["value"], hs = {
 	key: 0,
 	class: "field"
-}, hs = {
+}, gs = {
 	__name: "DownloadOptions",
 	props: /*@__PURE__*/ Hr({
 		types: {
@@ -3332,20 +3345,20 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 	emits: ["update:modelValue"],
 	setup(e) {
 		let t = si(e, "modelValue");
-		return (n, r) => (W(), G("div", null, [K("div", os, [
-			K("div", ss, [r[6] ||= K("label", null, "Format", -1), z(K("select", { "onUpdate:modelValue": r[0] ||= (e) => t.value.mode = e }, [...r[5] ||= [K("option", { value: "video" }, "Video (mkv)", -1), K("option", { value: "audio" }, "Nur Audio (mp3)", -1)]], 512), [[Fo, t.value.mode]])]),
-			K("div", cs, [r[8] ||= K("label", null, "Medientyp (bestimmt den Ordner)", -1), z(K("select", {
+		return (n, r) => (W(), G("div", null, [K("div", ss, [
+			K("div", cs, [r[6] ||= K("label", null, "Format", -1), z(K("select", { "onUpdate:modelValue": r[0] ||= (e) => t.value.mode = e }, [...r[5] ||= [K("option", { value: "video" }, "Video", -1), K("option", { value: "audio" }, "Nur Audio (mp3)", -1)]], 512), [[Io, t.value.mode]])]),
+			K("div", ls, [r[8] ||= K("label", null, "Medientyp (bestimmt den Ordner)", -1), z(K("select", {
 				"onUpdate:modelValue": r[1] ||= (e) => t.value.mediaType = e,
 				"data-testid": "opt-type"
 			}, [r[7] ||= K("option", { value: "" }, "Kein Typ", -1), (W(!0), G(H, null, Ir(e.types, (e) => (W(), G("option", {
 				key: e,
 				value: e
-			}, k(e), 9, ls))), 128))], 512), [[Fo, t.value.mediaType]])]),
-			K("div", us, [r[9] ||= K("label", null, "Unterordner (optional, z. B. Serienname/Staffel 01)", -1), z(K("input", {
+			}, k(e), 9, us))), 128))], 512), [[Io, t.value.mediaType]])]),
+			K("div", ds, [r[9] ||= K("label", null, "Unterordner (optional, z. B. Serienname/Staffel 01)", -1), z(K("input", {
 				"onUpdate:modelValue": r[2] ||= (e) => t.value.subFolder = e,
 				type: "text"
 			}, null, 512), [[Z, t.value.subFolder]])])
-		]), K("div", ds, [K("div", fs, [r[12] ||= K("label", null, "Zielordner", -1), z(K("select", {
+		]), K("div", fs, [K("div", ps, [r[12] ||= K("label", null, "Zielordner", -1), z(K("select", {
 			"onUpdate:modelValue": r[3] ||= (e) => t.value.targetSel = e,
 			"data-testid": "opt-target"
 		}, [
@@ -3353,47 +3366,47 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			(W(!0), G(H, null, Ir(e.libraries, (e) => (W(), G("option", {
 				key: e.path,
 				value: e.path
-			}, k(e.label), 9, ps))), 128)),
+			}, k(e.label), 9, ms))), 128)),
 			r[11] ||= K("option", { value: "__custom" }, "Eigener Pfad …", -1)
-		], 512), [[Fo, t.value.targetSel]])]), t.value.targetSel === "__custom" ? (W(), G("div", ms, [r[13] ||= K("label", null, "Eigener Pfad", -1), z(K("input", {
+		], 512), [[Io, t.value.targetSel]])]), t.value.targetSel === "__custom" ? (W(), G("div", hs, [r[13] ||= K("label", null, "Eigener Pfad", -1), z(K("input", {
 			"onUpdate:modelValue": r[4] ||= (e) => t.value.customPath = e,
 			type: "text",
 			placeholder: "/media/youtube"
 		}, null, 512), [[Z, t.value.customPath]])])) : Y("", !0)])]));
 	}
-}, gs = { class: "card" }, _s = { class: "row" }, vs = {
+}, _s = { class: "card" }, vs = { class: "row" }, ys = {
 	class: "field",
 	style: { flex: "3 1 280px" }
-}, ys = {
+}, bs = {
 	key: 0,
 	class: "field",
 	style: { flex: "0 1 120px" }
-}, bs = ["disabled"], xs = {
+}, xs = ["disabled"], Ss = {
 	key: 0,
 	class: "spin"
-}, Ss = { class: "card" }, Cs = {
+}, Cs = { class: "card" }, ws = {
 	key: 0,
 	class: "msg err",
 	"data-testid": "search-error"
-}, ws = {
+}, Ts = {
 	key: 1,
 	class: "msg okm"
-}, Ts = {
+}, Es = {
 	key: 2,
 	class: "card"
-}, Es = { class: "head" }, Ds = { style: { margin: "0" } }, Os = {
+}, Ds = { class: "head" }, Os = { style: { margin: "0" } }, ks = {
 	key: 0,
 	class: "row"
-}, ks = ["disabled"], As = {
+}, As = ["disabled"], js = {
 	key: 0,
 	class: "empty"
-}, js = ["checked", "onChange"], Ms = ["src"], Ns = {
+}, Ms = ["checked", "onChange"], Ns = ["src"], Ps = {
 	key: 1,
 	class: "thumb"
-}, Ps = { class: "body" }, Fs = { class: "title" }, Is = { class: "muted" }, Ls = {
+}, Fs = { class: "body" }, Is = { class: "title" }, Ls = { class: "muted" }, Rs = {
 	key: 0,
 	class: "badge ok"
-}, Rs = { class: "acts" }, zs = ["onClick"], Bs = ["href"], Vs = {
+}, zs = { class: "acts" }, Bs = ["onClick"], Vs = ["href"], Hs = {
 	__name: "SearchTab",
 	props: {
 		types: {
@@ -3413,7 +3426,7 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			subFolder: "",
 			targetSel: "",
 			customPath: ""
-		}), f = za(() => /^https?:\/\//i.test(r.value.trim()));
+		}), f = Ba(() => /^https?:\/\//i.test(r.value.trim()));
 		async function p() {
 			let e = r.value.trim();
 			if (e) {
@@ -3436,7 +3449,7 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 					mode: d.value.mode,
 					mediaType: d.value.mediaType,
 					subFolder: d.value.subFolder,
-					targetPath: ts(d.value)
+					targetPath: ns(d.value)
 				}), t++;
 			} catch (e) {
 				o.value = e.message;
@@ -3450,22 +3463,22 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 		function g() {
 			l.value = l.value.length === c.value.length ? [] : c.value.map((e) => e.url);
 		}
-		let _ = za(() => c.value.filter((e) => l.value.includes(e.url)));
+		let _ = Ba(() => c.value.filter((e) => l.value.includes(e.url)));
 		return (t, v) => (W(), G("div", null, [
-			K("div", gs, [
+			K("div", _s, [
 				v[9] ||= K("h2", null, "Suche", -1),
-				K("div", _s, [K("div", vs, [v[6] ||= K("label", null, "Suchbegriff (YouTube) oder URL (Video, Playlist, andere Seite)", -1), z(K("input", {
+				K("div", vs, [K("div", ys, [v[6] ||= K("label", null, "Suchbegriff (YouTube) oder URL (Video, Playlist, andere Seite)", -1), z(K("input", {
 					"onUpdate:modelValue": v[0] ||= (e) => r.value = e,
 					type: "text",
 					"data-testid": "search-input",
 					placeholder: "z. B. Dokumentation oder https://www.youtube.com/watch?v=…",
-					onKeyup: Wo(p, ["enter"])
-				}, null, 544), [[Z, r.value]])]), f.value ? Y("", !0) : (W(), G("div", ys, [v[8] ||= K("label", null, "Treffer", -1), z(K("select", { "onUpdate:modelValue": v[1] ||= (e) => i.value = e }, [...v[7] ||= [
+					onKeyup: Go(p, ["enter"])
+				}, null, 544), [[Z, r.value]])]), f.value ? Y("", !0) : (W(), G("div", bs, [v[8] ||= K("label", null, "Treffer", -1), z(K("select", { "onUpdate:modelValue": v[1] ||= (e) => i.value = e }, [...v[7] ||= [
 					K("option", { value: 10 }, "10", -1),
 					K("option", { value: 20 }, "20", -1),
 					K("option", { value: 30 }, "30", -1)
 				]], 512), [[
-					Fo,
+					Io,
 					i.value,
 					void 0,
 					{ number: !0 }
@@ -3475,9 +3488,9 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 					disabled: a.value || !r.value.trim(),
 					"data-testid": "search-btn",
 					onClick: p
-				}, [a.value ? (W(), G("span", xs)) : Y("", !0), J(" " + k(f.value ? "URL laden" : "Suche starten"), 1)], 8, bs)
+				}, [a.value ? (W(), G("span", Ss)) : Y("", !0), J(" " + k(f.value ? "URL laden" : "Suche starten"), 1)], 8, xs)
 			]),
-			K("div", Ss, [v[10] ||= K("h2", null, "Download-Optionen", -1), q(hs, {
+			K("div", Cs, [v[10] ||= K("h2", null, "Download-Optionen", -1), q(gs, {
 				modelValue: d.value,
 				"onUpdate:modelValue": v[2] ||= (e) => d.value = e,
 				types: e.types,
@@ -3487,25 +3500,25 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 				"types",
 				"libraries"
 			])]),
-			o.value ? (W(), G("p", Cs, k(o.value), 1)) : Y("", !0),
-			s.value ? (W(), G("p", ws, [J(k(s.value) + " ", 1), K("a", {
+			o.value ? (W(), G("p", ws, k(o.value), 1)) : Y("", !0),
+			s.value ? (W(), G("p", Ts, [J(k(s.value) + " ", 1), K("a", {
 				href: "#",
 				style: {
 					color: "inherit",
 					"text-decoration": "underline"
 				},
-				onClick: v[3] ||= Ho((e) => n("go", "downloads"), ["prevent"])
+				onClick: v[3] ||= Uo((e) => n("go", "downloads"), ["prevent"])
 			}, "Zu den Downloads")])) : Y("", !0),
-			u.value ? (W(), G("div", Ts, [
-				K("div", Es, [K("h2", Ds, "Ergebnisse (" + k(c.value.length) + ")", 1), c.value.length ? (W(), G("div", Os, [K("button", {
+			u.value ? (W(), G("div", Es, [
+				K("div", Ds, [K("h2", Os, "Ergebnisse (" + k(c.value.length) + ")", 1), c.value.length ? (W(), G("div", ks, [K("button", {
 					class: "btn sm",
 					onClick: g
 				}, k(l.value.length === c.value.length ? "Auswahl aufheben" : "Alle auswählen"), 1), K("button", {
 					class: "btn sm primary",
 					disabled: !l.value.length,
 					onClick: v[4] ||= (e) => m(_.value)
-				}, "Auswahl herunterladen (" + k(l.value.length) + ")", 9, ks)])) : Y("", !0)]),
-				c.value.length ? Y("", !0) : (W(), G("div", As, "Keine Treffer.")),
+				}, "Auswahl herunterladen (" + k(l.value.length) + ")", 9, As)])) : Y("", !0)]),
+				c.value.length ? Y("", !0) : (W(), G("div", js, "Keine Treffer.")),
 				(W(!0), G(H, null, Ir(c.value, (e) => (W(), G("div", {
 					key: e.url,
 					class: "res",
@@ -3515,7 +3528,7 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 						type: "checkbox",
 						checked: l.value.includes(e.url),
 						onChange: (t) => h(e.url)
-					}, null, 40, js),
+					}, null, 40, Ms),
 					e.thumbnail ? (W(), G("img", {
 						key: 0,
 						class: "thumb",
@@ -3524,65 +3537,65 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 						loading: "lazy",
 						alt: "",
 						onError: v[5] ||= (e) => e.target.style.visibility = "hidden"
-					}, null, 40, Ms)) : (W(), G("div", Ns)),
-					K("div", Ps, [
-						K("div", Fs, k(e.title), 1),
-						K("div", Is, k([
+					}, null, 40, Ns)) : (W(), G("div", Ps)),
+					K("div", Fs, [
+						K("div", Is, k(e.title), 1),
+						K("div", Ls, k([
 							e.channel,
-							$t(ns)(e.duration),
+							$t(rs)(e.duration),
 							e.site
 						].filter(Boolean).join(" | ")), 1),
-						e.downloaded ? (W(), G("span", Ls, "bereits geladen")) : Y("", !0)
+						e.downloaded ? (W(), G("span", Rs, "bereits geladen")) : Y("", !0)
 					]),
-					K("div", Rs, [K("button", {
+					K("div", zs, [K("button", {
 						class: "btn icon",
 						title: "Herunterladen",
 						"data-testid": "dl-btn",
 						onClick: (t) => m([e])
-					}, "⬇", 8, zs), K("a", {
+					}, "⬇", 8, Bs), K("a", {
 						class: "btn icon",
 						title: "Im Browser öffnen",
 						href: e.url,
 						target: "_blank",
 						rel: "noopener noreferrer",
 						style: { "text-decoration": "none" }
-					}, "↗", 8, Bs)])
+					}, "↗", 8, Vs)])
 				]))), 128))
 			])) : Y("", !0)
 		]));
 	}
-}, Hs = {
+}, Us = {
 	key: 0,
 	class: "msg err"
-}, Us = { class: "card" }, Ws = {
+}, Ws = { class: "card" }, Gs = {
 	key: 0,
 	class: "empty",
 	"data-testid": "no-jobs"
-}, Gs = { class: "top" }, Ks = { class: "name" }, qs = { class: "muted" }, Js = { key: 0 }, Ys = { key: 1 }, Xs = { key: 2 }, Zs = {
+}, Ks = { class: "top" }, qs = { class: "name" }, Js = { class: "muted" }, Ys = { key: 0 }, Xs = { key: 1 }, Zs = { key: 2 }, Qs = {
 	class: "row",
 	style: {
 		"flex-wrap": "nowrap",
 		"align-items": "center"
 	}
-}, Qs = ["onClick"], $s = {
+}, $s = ["onClick"], ec = {
 	key: 0,
 	class: "bar"
-}, ec = {
+}, tc = {
 	key: 1,
 	class: "msg err"
-}, tc = { class: "card" }, nc = { class: "head" }, rc = {
+}, nc = { class: "card" }, rc = { class: "head" }, ic = {
 	key: 0,
 	class: "empty"
-}, ic = { class: "top" }, ac = { class: "name" }, oc = { class: "muted" }, sc = { key: 0 }, cc = {
+}, ac = { class: "top" }, oc = { class: "name" }, sc = { class: "muted" }, cc = { key: 0 }, lc = {
 	class: "row",
 	style: {
 		"flex-wrap": "nowrap",
 		"align-items": "center"
 	}
-}, lc = ["onClick"], uc = ["onClick"], dc = {
+}, uc = ["onClick"], dc = ["onClick"], fc = {
 	key: 0,
 	class: "msg err"
-}, fc = {
+}, pc = {
 	__name: "DownloadsTab",
 	setup(e) {
 		let t = /* @__PURE__ */ L([]), n = /* @__PURE__ */ L([]), r = /* @__PURE__ */ L(""), i = null, a = -1, o = {
@@ -3656,91 +3669,91 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 		return Er(() => {
 			c(), l();
 		}), Ar(() => clearTimeout(i)), (e, i) => (W(), G("div", null, [
-			r.value ? (W(), G("p", Hs, k(r.value), 1)) : Y("", !0),
-			K("div", Us, [
+			r.value ? (W(), G("p", Us, k(r.value), 1)) : Y("", !0),
+			K("div", Ws, [
 				i[0] ||= K("h2", null, "Aktive Downloads", -1),
 				i[1] ||= K("p", { class: "muted" }, "Laufende und wartende Downloads. Die Liste aktualisiert sich automatisch.", -1),
-				t.value.length ? Y("", !0) : (W(), G("div", Ws, "Keine Downloads in der Warteschlange.")),
+				t.value.length ? Y("", !0) : (W(), G("div", Gs, "Keine Downloads in der Warteschlange.")),
 				(W(!0), G(H, null, Ir(t.value, (e) => (W(), G("div", {
 					key: e.id,
 					class: "job",
 					"data-testid": "job"
 				}, [
-					K("div", Gs, [K("div", null, [K("div", Ks, k(e.title), 1), K("div", qs, [
+					K("div", Ks, [K("div", null, [K("div", qs, k(e.title), 1), K("div", Js, [
 						J(k(e.mode === "audio" ? "Audio" : "Video"), 1),
-						e.folder ? (W(), G("span", Js, " · " + k(e.folder), 1)) : Y("", !0),
-						e.state === "Running" && e.speed ? (W(), G("span", Ys, " · " + k(e.speed), 1)) : Y("", !0),
-						e.state === "Running" && e.eta ? (W(), G("span", Xs, " · noch " + k(e.eta), 1)) : Y("", !0)
-					])]), K("div", Zs, [K("span", { class: O(["badge", s[e.state]]) }, k(o[e.state] || e.state), 3), e.state === "Queued" || e.state === "Running" ? (W(), G("button", {
+						e.folder ? (W(), G("span", Ys, " · " + k(e.folder), 1)) : Y("", !0),
+						e.state === "Running" && e.speed ? (W(), G("span", Xs, " · " + k(e.speed), 1)) : Y("", !0),
+						e.state === "Running" && e.eta ? (W(), G("span", Zs, " · noch " + k(e.eta), 1)) : Y("", !0)
+					])]), K("div", Qs, [K("span", { class: O(["badge", s[e.state]]) }, k(o[e.state] || e.state), 3), e.state === "Queued" || e.state === "Running" ? (W(), G("button", {
 						key: 0,
 						class: "btn sm danger",
 						onClick: (t) => u(e.id)
-					}, "Abbrechen", 8, Qs)) : Y("", !0)])]),
-					e.state === "Running" ? (W(), G("div", $s, [K("div", { style: fe({ width: Math.min(100, e.progress || 0) + "%" }) }, null, 4)])) : Y("", !0),
-					e.error ? (W(), G("p", ec, k(e.error), 1)) : Y("", !0)
+					}, "Abbrechen", 8, $s)) : Y("", !0)])]),
+					e.state === "Running" ? (W(), G("div", ec, [K("div", { style: fe({ width: Math.min(100, e.progress || 0) + "%" }) }, null, 4)])) : Y("", !0),
+					e.error ? (W(), G("p", tc, k(e.error), 1)) : Y("", !0)
 				]))), 128))
 			]),
-			K("div", tc, [
-				K("div", nc, [i[2] ||= K("h2", { style: { margin: "0" } }, "Verlauf", -1), n.value.length ? (W(), G("button", {
+			K("div", nc, [
+				K("div", rc, [i[2] ||= K("h2", { style: { margin: "0" } }, "Verlauf", -1), n.value.length ? (W(), G("button", {
 					key: 0,
 					class: "btn sm",
 					onClick: f
 				}, "Verlauf leeren")) : Y("", !0)]),
-				n.value.length ? Y("", !0) : (W(), G("div", rc, "Noch keine abgeschlossenen Downloads.")),
+				n.value.length ? Y("", !0) : (W(), G("div", ic, "Noch keine abgeschlossenen Downloads.")),
 				(W(!0), G(H, null, Ir(n.value, (e) => (W(), G("div", {
 					key: e.id,
 					class: "job",
 					"data-testid": "history"
-				}, [K("div", ic, [K("div", null, [K("div", ac, k(e.title), 1), K("div", oc, [
-					J(k($t(rs)(e.finished)), 1),
-					e.mediaType ? (W(), G("span", sc, " · " + k(e.mediaType), 1)) : Y("", !0),
+				}, [K("div", ac, [K("div", null, [K("div", oc, k(e.title), 1), K("div", sc, [
+					J(k($t(is)(e.finished)), 1),
+					e.mediaType ? (W(), G("span", cc, " · " + k(e.mediaType), 1)) : Y("", !0),
 					J(" · " + k(e.folder), 1)
-				])]), K("div", cc, [
+				])]), K("div", lc, [
 					K("span", { class: O(["badge", e.state === "Done" ? "ok" : "bad"]) }, k(o[e.state] || e.state), 3),
 					K("button", {
 						class: "btn sm",
 						title: "Erneut herunterladen",
 						onClick: (t) => p(e)
-					}, "Erneut", 8, lc),
+					}, "Erneut", 8, uc),
 					K("button", {
 						class: "btn icon",
 						title: "Aus Verlauf entfernen",
 						onClick: (t) => d(e.id)
-					}, "✕", 8, uc)
-				])]), e.error ? (W(), G("p", dc, k(e.error), 1)) : Y("", !0)]))), 128))
+					}, "✕", 8, dc)
+				])]), e.error ? (W(), G("p", fc, k(e.error), 1)) : Y("", !0)]))), 128))
 			])
 		]));
 	}
-}, pc = {
+}, mc = {
 	key: 0,
 	class: "muted"
-}, mc = {
+}, hc = {
 	key: 1,
 	class: "tbl",
 	"data-testid": "tools-table"
-}, hc = { class: "muted" }, gc = { key: 0 }, _c = {
+}, gc = { class: "muted" }, _c = { key: 0 }, vc = {
 	key: 0,
 	class: "badge bad"
-}, vc = {
+}, yc = {
 	key: 1,
 	class: "badge warn"
-}, yc = {
+}, bc = {
 	key: 2,
 	class: "badge ok"
-}, bc = {
+}, xc = {
 	key: 2,
 	class: "msg info",
 	"data-testid": "tools-msg"
-}, xc = {
+}, Sc = {
 	key: 0,
 	class: "spin"
-}, Sc = {
+}, Cc = {
 	key: 3,
 	class: "msg err"
-}, Cc = {
+}, wc = {
 	class: "row",
 	style: { "margin-top": ".6rem" }
-}, wc = ["disabled"], Tc = ["disabled"], Ec = ["disabled"], Dc = {
+}, Tc = ["disabled"], Ec = ["disabled"], Dc = ["disabled"], Oc = {
 	__name: "ToolsPanel",
 	props: { showFfmpeg: {
 		type: Boolean,
@@ -3772,37 +3785,37 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			l = !0, setTimeout(() => u(!1), 600);
 		}
 		return Er(() => u(!1)), Ar(() => clearTimeout(c)), t({ load: u }), (e, t) => (W(), G("div", null, [
-			o.value ? (W(), G("div", pc, [...t[3] ||= [K("span", { class: "spin" }, null, -1), J(" Lade Tool-Status …", -1)]])) : (W(), G("table", mc, [t[4] ||= K("thead", null, [K("tr", null, [
+			o.value ? (W(), G("div", mc, [...t[3] ||= [K("span", { class: "spin" }, null, -1), J(" Lade Tool-Status …", -1)]])) : (W(), G("table", hc, [t[4] ||= K("thead", null, [K("tr", null, [
 				K("th", null, "Tool"),
 				K("th", null, "Installiert"),
 				K("th", null, "Neueste"),
 				K("th")
 			])], -1), K("tbody", null, [(W(!0), G(H, null, Ir(a.value.tools, (e) => (W(), G("tr", { key: e.name }, [
-				K("td", null, [K("strong", null, k(e.name), 1), K("div", hc, [J(k(e.path), 1), e.managed ? (W(), G("span", gc, " · vom Plugin")) : Y("", !0)])]),
+				K("td", null, [K("strong", null, k(e.name), 1), K("div", gc, [J(k(e.path), 1), e.managed ? (W(), G("span", _c, " · vom Plugin")) : Y("", !0)])]),
 				K("td", null, k(e.installed || "nicht gefunden"), 1),
 				K("td", null, k(e.latest || "–"), 1),
-				K("td", null, [!e.installed && e.name !== "ffmpeg" ? (W(), G("span", _c, "fehlt")) : e.updateAvailable ? (W(), G("span", vc, "Update")) : e.installed ? (W(), G("span", yc, "OK")) : Y("", !0)])
+				K("td", null, [!e.installed && e.name !== "ffmpeg" ? (W(), G("span", vc, "fehlt")) : e.updateAvailable ? (W(), G("span", yc, "Update")) : e.installed ? (W(), G("span", bc, "OK")) : Y("", !0)])
 			]))), 128))])])),
-			a.value.message ? (W(), G("p", bc, [a.value.busy ? (W(), G("span", xc)) : Y("", !0), J(" " + k(a.value.message), 1)])) : Y("", !0),
-			s.value ? (W(), G("p", Sc, k(s.value), 1)) : Y("", !0),
-			K("div", Cc, [
+			a.value.message ? (W(), G("p", xc, [a.value.busy ? (W(), G("span", Sc)) : Y("", !0), J(" " + k(a.value.message), 1)])) : Y("", !0),
+			s.value ? (W(), G("p", Cc, k(s.value), 1)) : Y("", !0),
+			K("div", wc, [
 				K("button", {
 					class: "btn",
 					disabled: a.value.busy,
 					onClick: t[0] ||= (e) => u(!0)
-				}, "Auf Updates prüfen", 8, wc),
+				}, "Auf Updates prüfen", 8, Tc),
 				K("button", {
 					class: "btn primary",
 					disabled: a.value.busy,
 					"data-testid": "btn-install",
 					onClick: t[1] ||= (e) => d(["yt-dlp", "deno"], !1)
-				}, " yt-dlp + deno installieren/aktualisieren ", 8, Tc),
+				}, " yt-dlp + deno installieren/aktualisieren ", 8, Ec),
 				r.showFfmpeg ? (W(), G("button", {
 					key: 0,
 					class: "btn",
 					disabled: a.value.busy,
 					onClick: t[2] ||= (e) => d(["ffmpeg"], !1)
-				}, "ffmpeg herunterladen (optional)", 8, Ec)) : Y("", !0)
+				}, "ffmpeg herunterladen (optional)", 8, Dc)) : Y("", !0)
 			]),
 			t[5] ||= K("p", { class: "muted" }, [
 				J("Ohne eigenes ffmpeg wird das ffmpeg von Jellyfin benutzt. Der ffmpeg-Download braucht "),
@@ -3811,7 +3824,7 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			], -1)
 		]));
 	}
-}, Oc = { class: "field" }, kc = ["value"], Ac = { class: "field" }, jc = ["disabled"], Mc = {
+}, kc = { class: "field" }, Ac = ["value"], jc = { class: "field" }, Mc = ["disabled"], Nc = {
 	__name: "PathPicker",
 	props: /*@__PURE__*/ Hr({ libraries: {
 		type: Array,
@@ -3842,15 +3855,15 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			i.value = !1;
 		}
 		return (s, c) => (W(), G("div", null, [
-			K("div", Oc, [c[3] ||= K("label", null, "Aus Bibliothek wählen", -1), z(K("select", {
+			K("div", kc, [c[3] ||= K("label", null, "Aus Bibliothek wählen", -1), z(K("select", {
 				"onUpdate:modelValue": c[0] ||= (e) => n.value = e,
 				"data-testid": "lib-pick",
 				onChange: a
 			}, [c[2] ||= K("option", { value: "" }, "– Bibliothek wählen –", -1), (W(!0), G(H, null, Ir(e.libraries, (e) => (W(), G("option", {
 				key: e.path,
 				value: e.path
-			}, k(e.label), 9, kc))), 128))], 544), [[Fo, n.value]])]),
-			K("div", Ac, [c[4] ||= K("label", null, "Pfad (absolut, z. B. /media/youtube)", -1), z(K("input", {
+			}, k(e.label), 9, Ac))), 128))], 544), [[Io, n.value]])]),
+			K("div", jc, [c[4] ||= K("label", null, "Pfad (absolut, z. B. /media/youtube)", -1), z(K("input", {
 				"onUpdate:modelValue": c[1] ||= (e) => t.value = e,
 				type: "text",
 				"data-testid": "path-input"
@@ -3859,44 +3872,51 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 				class: "btn sm",
 				disabled: i.value || !t.value,
 				onClick: o
-			}, "Schreibrechte prüfen", 8, jc),
+			}, "Schreibrechte prüfen", 8, Mc),
 			r.value ? (W(), G("p", {
 				key: 0,
 				class: O(["msg", r.value.ok ? "okm" : "err"])
 			}, k(r.value.message), 3)) : Y("", !0)
 		]));
 	}
-}, Nc = {
+}, Pc = {
 	class: "card",
 	style: { padding: ".4rem 1rem 1rem" }
-}, Pc = {
+}, Fc = {
 	key: 0,
 	class: "empty"
-}, Fc = {
+}, Ic = {
 	key: 1,
 	class: "msg err"
-}, Ic = {
+}, Lc = {
 	class: "acc",
 	open: ""
-}, Lc = { class: "inner" }, Rc = { class: "chk" }, zc = { class: "chk" }, Bc = {
+}, Rc = { class: "inner" }, zc = { class: "chk" }, Bc = { class: "chk" }, Vc = {
 	class: "row",
 	style: { "margin-top": "1rem" }
-}, Vc = { class: "field" }, Hc = { class: "field" }, Uc = {
+}, Hc = { class: "field" }, Uc = { class: "field" }, Wc = {
 	class: "acc",
 	open: ""
-}, Wc = { class: "inner" }, Gc = {
+}, Gc = { class: "inner" }, Kc = {
 	class: "field",
 	style: { "margin-top": "1rem" }
-}, Kc = { class: "acc" }, qc = { class: "inner" }, Jc = {
+}, qc = { class: "acc" }, Jc = { class: "inner" }, Yc = {
 	class: "tbl",
 	"data-testid": "types-table"
-}, Yc = ["onUpdate:modelValue"], Xc = ["onUpdate:modelValue"], Zc = ["onUpdate:modelValue"], Qc = ["onClick"], $c = { class: "acc" }, el = { class: "inner" }, tl = { class: "row" }, nl = { class: "field" }, rl = { class: "field" }, il = { class: "field" }, al = { class: "chk" }, ol = { class: "chk" }, sl = {
+}, Xc = ["onUpdate:modelValue"], Zc = ["onUpdate:modelValue"], Qc = ["onUpdate:modelValue"], $c = ["onClick"], el = { class: "acc" }, tl = { class: "inner" }, nl = { class: "chk" }, rl = { class: "chk" }, il = { class: "chk" }, al = { class: "field" }, ol = { class: "field" }, sl = {
+	key: 0,
+	class: "msg okm",
+	"data-testid": "preview-result"
+}, cl = {
+	key: 1,
+	class: "msg err"
+}, ll = { class: "acc" }, ul = { class: "inner" }, dl = { class: "row" }, fl = { class: "field" }, pl = { class: "field" }, ml = { class: "field" }, hl = { class: "chk" }, gl = { class: "chk" }, _l = {
 	key: 0,
 	class: "field"
-}, cl = { class: "chk" }, ll = { class: "foot" }, ul = {
+}, vl = { class: "chk" }, yl = { class: "foot" }, bl = {
 	key: 0,
 	class: "badge ok"
-}, dl = ["disabled"], fl = {
+}, xl = ["disabled"], Sl = {
 	__name: "SettingsTab",
 	props: { libraries: {
 		type: Array,
@@ -3904,8 +3924,8 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 	} },
 	emits: ["saved"],
 	setup(e, { emit: t }) {
-		let n = t, r = /* @__PURE__ */ L(null), i = /* @__PURE__ */ L([]), a = /* @__PURE__ */ L(""), o = /* @__PURE__ */ L(!1), s = /* @__PURE__ */ L(!1);
-		async function c() {
+		let n = t, r = /* @__PURE__ */ L(null), i = /* @__PURE__ */ L([]), a = /* @__PURE__ */ L(""), o = /* @__PURE__ */ L(!1), s = /* @__PURE__ */ L(!1), c = /* @__PURE__ */ L("Die große Reise | Ganzer Film 🎬 (HD) ★ - Abenteuer ｜ Doku"), l = /* @__PURE__ */ L(""), u = /* @__PURE__ */ L("");
+		async function d() {
 			try {
 				let e = await $.getConfig();
 				r.value = {
@@ -3921,23 +3941,41 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 					SubtitleLangs: e.SubtitleLangs || "de,en",
 					LimitRateMBps: e.LimitRateMBps || 0,
 					MaxParallel: e.MaxParallel || 1,
-					ScanAfterDownload: e.ScanAfterDownload !== !1
-				}, i.value = is(e.MediaTypes);
+					ScanAfterDownload: e.ScanAfterDownload !== !1,
+					CleanFilenames: e.CleanFilenames !== !1,
+					CleanEmojis: e.CleanEmojis !== !1,
+					CleanPipes: e.CleanPipes !== !1,
+					RemovePhrases: e.RemovePhrases || ""
+				}, i.value = as(e.MediaTypes);
 			} catch (e) {
 				a.value = e.message;
 			}
 		}
-		function l() {
+		async function f() {
+			u.value = "";
+			try {
+				let e = await $.cleanPreview({
+					title: c.value,
+					cleanEmojis: r.value.CleanEmojis,
+					cleanPipes: r.value.CleanPipes,
+					removePhrases: r.value.RemovePhrases
+				});
+				l.value = e?.result ?? "";
+			} catch (e) {
+				u.value = e.message;
+			}
+		}
+		function p() {
 			i.value.push({
 				name: "",
 				folder: "",
 				template: ""
 			});
 		}
-		function u(e) {
+		function m(e) {
 			i.value.splice(e, 1);
 		}
-		async function d() {
+		async function h() {
 			s.value = !0, a.value = "";
 			try {
 				await $.saveConfig({
@@ -3945,54 +3983,54 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 					MaxHeight: Number(r.value.MaxHeight) || 1080,
 					LimitRateMBps: Math.max(0, Number(r.value.LimitRateMBps) || 0),
 					MaxParallel: Math.min(5, Math.max(1, Number(r.value.MaxParallel) || 1)),
-					MediaTypes: as(i.value)
+					MediaTypes: os(i.value)
 				}), o.value = !0, setTimeout(() => o.value = !1, 2500), n("saved");
 			} catch (e) {
 				a.value = e.message;
 			}
 			s.value = !1;
 		}
-		return Er(c), (t, n) => (W(), G("div", Nc, [
-			!r.value && !a.value ? (W(), G("div", Pc, [...n[13] ||= [K("span", { class: "spin" }, null, -1)]])) : Y("", !0),
-			a.value ? (W(), G("p", Fc, k(a.value), 1)) : Y("", !0),
+		return Er(d), (t, n) => (W(), G("div", Pc, [
+			!r.value && !a.value ? (W(), G("div", Fc, [...n[18] ||= [K("span", { class: "spin" }, null, -1)]])) : Y("", !0),
+			a.value ? (W(), G("p", Ic, k(a.value), 1)) : Y("", !0),
 			r.value ? (W(), G(H, { key: 2 }, [
-				K("details", Ic, [n[18] ||= K("summary", null, "Tools (yt-dlp, deno, ffmpeg)", -1), K("div", Lc, [
-					K("label", Rc, [z(K("input", {
+				K("details", Lc, [n[23] ||= K("summary", null, "Tools (yt-dlp, deno, ffmpeg)", -1), K("div", Rc, [
+					K("label", zc, [z(K("input", {
 						"onUpdate:modelValue": n[0] ||= (e) => r.value.UseManagedTools = e,
 						type: "checkbox"
-					}, null, 512), [[No, r.value.UseManagedTools]]), n[14] ||= K("span", null, [J("Vom Plugin verwaltete Tools verwenden"), K("small", null, "Installiert und aktualisiert die Tools im Jellyfin-Datenordner.")], -1)]),
-					K("label", zc, [z(K("input", {
+					}, null, 512), [[Po, r.value.UseManagedTools]]), n[19] ||= K("span", null, [J("Vom Plugin verwaltete Tools verwenden"), K("small", null, "Installiert und aktualisiert die Tools im Jellyfin-Datenordner.")], -1)]),
+					K("label", Bc, [z(K("input", {
 						"onUpdate:modelValue": n[1] ||= (e) => r.value.AutoUpdateTools = e,
 						type: "checkbox"
-					}, null, 512), [[No, r.value.AutoUpdateTools]]), n[15] ||= K("span", null, [J("yt-dlp und deno täglich automatisch aktualisieren"), K("small", null, "Geplante Aufgabe unter Dashboard → Geplante Aufgaben.")], -1)]),
-					q(Dc),
-					K("div", Bc, [K("div", Vc, [n[16] ||= K("label", null, "Pfad zu yt-dlp (Fallback)", -1), z(K("input", {
+					}, null, 512), [[Po, r.value.AutoUpdateTools]]), n[20] ||= K("span", null, [J("yt-dlp und deno täglich automatisch aktualisieren"), K("small", null, "Geplante Aufgabe unter Dashboard → Geplante Aufgaben.")], -1)]),
+					q(Oc),
+					K("div", Vc, [K("div", Hc, [n[21] ||= K("label", null, "Pfad zu yt-dlp (Fallback)", -1), z(K("input", {
 						"onUpdate:modelValue": n[2] ||= (e) => r.value.YtDlpPath = e,
 						type: "text"
-					}, null, 512), [[Z, r.value.YtDlpPath]])]), K("div", Hc, [n[17] ||= K("label", null, "Pfad zu ffmpeg (leer = ffmpeg von Jellyfin)", -1), z(K("input", {
+					}, null, 512), [[Z, r.value.YtDlpPath]])]), K("div", Uc, [n[22] ||= K("label", null, "Pfad zu ffmpeg (leer = ffmpeg von Jellyfin)", -1), z(K("input", {
 						"onUpdate:modelValue": n[3] ||= (e) => r.value.FfmpegPath = e,
 						type: "text"
 					}, null, 512), [[Z, r.value.FfmpegPath]])])])
 				])]),
-				K("details", Uc, [n[22] ||= K("summary", null, "Pfade", -1), K("div", Wc, [
-					n[21] ||= K("h3", null, "Standard-Zielordner", -1),
-					q(Mc, {
+				K("details", Wc, [n[27] ||= K("summary", null, "Pfade", -1), K("div", Gc, [
+					n[26] ||= K("h3", null, "Standard-Zielordner", -1),
+					q(Nc, {
 						modelValue: r.value.DownloadPath,
 						"onUpdate:modelValue": n[4] ||= (e) => r.value.DownloadPath = e,
 						libraries: e.libraries
 					}, null, 8, ["modelValue", "libraries"]),
-					K("div", Gc, [
-						n[19] ||= K("label", null, "Standard-Dateinamen-Template (yt-dlp)", -1),
+					K("div", Kc, [
+						n[24] ||= K("label", null, "Standard-Dateinamen-Template (yt-dlp)", -1),
 						z(K("input", {
 							"onUpdate:modelValue": n[5] ||= (e) => r.value.OutputTemplate = e,
 							type: "text"
 						}, null, 512), [[Z, r.value.OutputTemplate]]),
-						n[20] ||= K("p", { class: "muted" }, "Gilt, wenn ein Medientyp kein eigenes Template hat.", -1)
+						n[25] ||= K("p", { class: "muted" }, "Gilt, wenn ein Medientyp kein eigenes Template hat.", -1)
 					])
 				])]),
-				K("details", Kc, [n[25] ||= K("summary", null, "Medientypen", -1), K("div", qc, [
-					n[24] ||= K("p", { class: "muted" }, "Jeder Typ legt beim Download einen eigenen Unterordner an. Das Template ist optional.", -1),
-					K("table", Jc, [n[23] ||= K("thead", null, [K("tr", null, [
+				K("details", qc, [n[30] ||= K("summary", null, "Medientypen", -1), K("div", Jc, [
+					n[29] ||= K("p", { class: "muted" }, "Jeder Typ legt beim Download einen eigenen Unterordner an. Das Template ist optional.", -1),
+					K("table", Yc, [n[28] ||= K("thead", null, [K("tr", null, [
 						K("th", null, "Name"),
 						K("th", null, "Ordner"),
 						K("th", null, "Template (optional)"),
@@ -4001,31 +4039,68 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 						K("td", null, [z(K("input", {
 							"onUpdate:modelValue": (t) => e.name = t,
 							type: "text"
-						}, null, 8, Yc), [[Z, e.name]])]),
+						}, null, 8, Xc), [[Z, e.name]])]),
 						K("td", null, [z(K("input", {
 							"onUpdate:modelValue": (t) => e.folder = t,
 							type: "text"
-						}, null, 8, Xc), [[Z, e.folder]])]),
+						}, null, 8, Zc), [[Z, e.folder]])]),
 						K("td", null, [z(K("input", {
 							"onUpdate:modelValue": (t) => e.template = t,
 							type: "text",
 							placeholder: "%(uploader)s/%(title)s [%(id)s].%(ext)s"
-						}, null, 8, Zc), [[Z, e.template]])]),
+						}, null, 8, Qc), [[Z, e.template]])]),
 						K("td", null, [K("button", {
 							class: "btn icon",
 							title: "Entfernen",
-							onClick: (e) => u(t)
-						}, "✕", 8, Qc)])
+							onClick: (e) => m(t)
+						}, "✕", 8, $c)])
 					]))), 128))])]),
 					K("button", {
 						class: "btn sm",
 						style: { "margin-top": ".6rem" },
-						onClick: l
+						onClick: p
 					}, "+ Typ hinzufügen")
 				])]),
-				K("details", $c, [n[34] ||= K("summary", null, "Download", -1), K("div", el, [
-					K("div", tl, [
-						K("div", nl, [n[27] ||= K("label", null, "Maximale Videohöhe", -1), z(K("select", { "onUpdate:modelValue": n[6] ||= (e) => r.value.MaxHeight = e }, [...n[26] ||= [
+				K("details", el, [n[38] ||= K("summary", null, "Dateinamen", -1), K("div", tl, [K("label", nl, [z(K("input", {
+					"onUpdate:modelValue": n[6] ||= (e) => r.value.CleanFilenames = e,
+					type: "checkbox",
+					"data-testid": "clean-master"
+				}, null, 512), [[Po, r.value.CleanFilenames]]), n[31] ||= K("span", null, [J("Dateinamen bereinigen"), K("small", null, "Entfernt störende Teile aus Titeln, bevor die Datei angelegt wird. Gilt auch für den Titel in den Metadaten.")], -1)]), r.value.CleanFilenames ? (W(), G(H, { key: 0 }, [
+					K("label", rl, [z(K("input", {
+						"onUpdate:modelValue": n[7] ||= (e) => r.value.CleanEmojis = e,
+						type: "checkbox"
+					}, null, 512), [[Po, r.value.CleanEmojis]]), n[32] ||= K("span", null, [J("Emojis und Sonderzeichen entfernen"), K("small", null, "Zum Beispiel 🎬 ★ ™ ® ©.")], -1)]),
+					K("label", il, [z(K("input", {
+						"onUpdate:modelValue": n[8] ||= (e) => r.value.CleanPipes = e,
+						type: "checkbox"
+					}, null, 512), [[Po, r.value.CleanPipes]]), n[33] ||= K("span", null, [J("Senkrechte Striche (|) ersetzen"), K("small", null, "„Titel | Kanal“ wird zu „Titel - Kanal“.")], -1)]),
+					K("div", al, [
+						n[34] ||= K("label", null, "Zu entfernende Wörter und Phrasen (eine pro Zeile)", -1),
+						z(K("textarea", {
+							"onUpdate:modelValue": n[9] ||= (e) => r.value.RemovePhrases = e,
+							rows: "8",
+							"data-testid": "phrases"
+						}, null, 512), [[Z, r.value.RemovePhrases]]),
+						n[35] ||= K("p", { class: "muted" }, "Groß-/Kleinschreibung ist egal, es werden nur ganze Wörter entfernt („HD“ trifft nicht „HDR“). Leere Klammern und doppelte Trennstriche räumt das Plugin selbst auf.", -1)
+					]),
+					n[36] ||= K("h3", null, "Vorschau", -1),
+					K("div", ol, [z(K("input", {
+						"onUpdate:modelValue": n[10] ||= (e) => c.value = e,
+						type: "text",
+						"data-testid": "sample"
+					}, null, 512), [[Z, c.value]])]),
+					K("button", {
+						class: "btn sm",
+						"data-testid": "preview-btn",
+						onClick: f
+					}, "Vorschau anzeigen"),
+					l.value ? (W(), G("p", sl, k(l.value), 1)) : Y("", !0),
+					u.value ? (W(), G("p", cl, k(u.value), 1)) : Y("", !0),
+					n[37] ||= K("p", { class: "muted" }, "Die Vorschau nutzt die Einstellungen aus diesem Formular, auch wenn sie noch nicht gespeichert sind.", -1)
+				], 64)) : Y("", !0)])]),
+				K("details", ll, [n[47] ||= K("summary", null, "Download", -1), K("div", ul, [
+					K("div", dl, [
+						K("div", fl, [n[40] ||= K("label", null, "Maximale Videohöhe", -1), z(K("select", { "onUpdate:modelValue": n[11] ||= (e) => r.value.MaxHeight = e }, [...n[39] ||= [
 							K("option", { value: 360 }, "360p", -1),
 							K("option", { value: 480 }, "480p", -1),
 							K("option", { value: 720 }, "720p", -1),
@@ -4033,13 +4108,13 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 							K("option", { value: 1440 }, "1440p", -1),
 							K("option", { value: 2160 }, "2160p (4K)", -1)
 						]], 512), [[
-							Fo,
+							Io,
 							r.value.MaxHeight,
 							void 0,
 							{ number: !0 }
 						]])]),
-						K("div", rl, [n[28] ||= K("label", null, "Parallele Downloads (1–5)", -1), z(K("input", {
-							"onUpdate:modelValue": n[7] ||= (e) => r.value.MaxParallel = e,
+						K("div", pl, [n[41] ||= K("label", null, "Parallele Downloads (1–5)", -1), z(K("input", {
+							"onUpdate:modelValue": n[12] ||= (e) => r.value.MaxParallel = e,
 							type: "number",
 							min: "1",
 							max: "5"
@@ -4049,8 +4124,8 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 							void 0,
 							{ number: !0 }
 						]])]),
-						K("div", il, [n[29] ||= K("label", null, "Max. Geschwindigkeit in MB/s (0 = unbegrenzt)", -1), z(K("input", {
-							"onUpdate:modelValue": n[8] ||= (e) => r.value.LimitRateMBps = e,
+						K("div", ml, [n[42] ||= K("label", null, "Max. Geschwindigkeit in MB/s (0 = unbegrenzt)", -1), z(K("input", {
+							"onUpdate:modelValue": n[13] ||= (e) => r.value.LimitRateMBps = e,
 							type: "number",
 							min: "0"
 						}, null, 512), [[
@@ -4060,48 +4135,48 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 							{ number: !0 }
 						]])])
 					]),
-					K("label", al, [z(K("input", {
-						"onUpdate:modelValue": n[9] ||= (e) => r.value.AllowPlaylists = e,
+					K("label", hl, [z(K("input", {
+						"onUpdate:modelValue": n[14] ||= (e) => r.value.AllowPlaylists = e,
 						type: "checkbox"
-					}, null, 512), [[No, r.value.AllowPlaylists]]), n[30] ||= K("span", null, [J("Playlists herunterladen"), K("small", null, "Sonst wird bei einer Playlist-URL nur das einzelne Video geladen.")], -1)]),
-					K("label", ol, [z(K("input", {
-						"onUpdate:modelValue": n[10] ||= (e) => r.value.DownloadSubtitles = e,
+					}, null, 512), [[Po, r.value.AllowPlaylists]]), n[43] ||= K("span", null, [J("Playlists herunterladen"), K("small", null, "Sonst wird bei einer Playlist-URL nur das einzelne Video geladen.")], -1)]),
+					K("label", gl, [z(K("input", {
+						"onUpdate:modelValue": n[15] ||= (e) => r.value.DownloadSubtitles = e,
 						type: "checkbox"
-					}, null, 512), [[No, r.value.DownloadSubtitles]]), n[31] ||= K("span", null, [J("Untertitel herunterladen (nur Video)"), K("small", null, "Werden in die mkv-Datei eingebettet, falls vorhanden.")], -1)]),
-					r.value.DownloadSubtitles ? (W(), G("div", sl, [n[32] ||= K("label", null, "Untertitel-Sprachen (kommagetrennt, z. B. de,en)", -1), z(K("input", {
-						"onUpdate:modelValue": n[11] ||= (e) => r.value.SubtitleLangs = e,
+					}, null, 512), [[Po, r.value.DownloadSubtitles]]), n[44] ||= K("span", null, [J("Untertitel herunterladen (nur Video)"), K("small", null, "Werden in die mkv-Datei eingebettet, falls vorhanden.")], -1)]),
+					r.value.DownloadSubtitles ? (W(), G("div", _l, [n[45] ||= K("label", null, "Untertitel-Sprachen (kommagetrennt, z. B. de,en)", -1), z(K("input", {
+						"onUpdate:modelValue": n[16] ||= (e) => r.value.SubtitleLangs = e,
 						type: "text"
 					}, null, 512), [[Z, r.value.SubtitleLangs]])])) : Y("", !0),
-					K("label", cl, [z(K("input", {
-						"onUpdate:modelValue": n[12] ||= (e) => r.value.ScanAfterDownload = e,
+					K("label", vl, [z(K("input", {
+						"onUpdate:modelValue": n[17] ||= (e) => r.value.ScanAfterDownload = e,
 						type: "checkbox"
-					}, null, 512), [[No, r.value.ScanAfterDownload]]), n[33] ||= K("span", null, [J("Bibliothek nach dem Download scannen"), K("small", null, "Startet einen Jellyfin-Bibliotheksscan, sobald ein Download fertig ist.")], -1)])
+					}, null, 512), [[Po, r.value.ScanAfterDownload]]), n[46] ||= K("span", null, [J("Bibliothek nach dem Download scannen"), K("small", null, "Startet einen Jellyfin-Bibliotheksscan, sobald ein Download fertig ist.")], -1)])
 				])]),
-				K("div", ll, [o.value ? (W(), G("span", ul, "Gespeichert ✓")) : Y("", !0), K("button", {
+				K("div", yl, [o.value ? (W(), G("span", bl, "Gespeichert ✓")) : Y("", !0), K("button", {
 					class: "btn save",
 					disabled: s.value,
 					"data-testid": "save-btn",
-					onClick: d
-				}, "Speichern", 8, dl)])
+					onClick: h
+				}, "Speichern", 8, xl)])
 			], 64)) : Y("", !0)
 		]));
 	}
-}, pl = { class: "card" }, ml = { class: "head" }, hl = {
+}, Cl = { class: "card" }, wl = { class: "head" }, Tl = {
 	class: "row",
 	style: { "align-items": "center" }
-}, gl = {
+}, El = {
 	class: "chk",
 	style: { margin: "0" }
-}, _l = { class: "field" }, vl = {
+}, Dl = { class: "field" }, Ol = {
 	key: 0,
 	class: "msg err"
-}, yl = {
+}, kl = {
 	class: "logbox",
 	"data-testid": "logbox"
-}, bl = {
+}, Al = {
 	key: 0,
 	class: "muted"
-}, xl = {
+}, jl = {
 	__name: "LogsTab",
 	setup(e) {
 		let t = /* @__PURE__ */ L([]), n = /* @__PURE__ */ L(""), r = /* @__PURE__ */ L(""), i = /* @__PURE__ */ L(!0), a = /* @__PURE__ */ L(!1), o = null;
@@ -4113,7 +4188,7 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			}
 			clearTimeout(o), i.value && (o = setTimeout(s, 3e3));
 		}
-		let c = za(() => {
+		let c = Ba(() => {
 			let e = r.value.trim().toLowerCase();
 			return t.value.filter((t) => !e || t.message.toLowerCase().includes(e) || t.level.toLowerCase().includes(e));
 		});
@@ -4136,13 +4211,13 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 		function f() {
 			i.value ? s() : clearTimeout(o);
 		}
-		return Er(s), Ar(() => clearTimeout(o)), (e, t) => (W(), G("div", pl, [
-			K("div", ml, [t[3] ||= K("h2", { style: { margin: "0" } }, "Logs", -1), K("div", hl, [
-				K("label", gl, [z(K("input", {
+		return Er(s), Ar(() => clearTimeout(o)), (e, t) => (W(), G("div", Cl, [
+			K("div", wl, [t[3] ||= K("h2", { style: { margin: "0" } }, "Logs", -1), K("div", Tl, [
+				K("label", El, [z(K("input", {
 					"onUpdate:modelValue": t[0] ||= (e) => i.value = e,
 					type: "checkbox",
 					onChange: f
-				}, null, 544), [[No, i.value]]), t[2] ||= J(" automatisch aktualisieren", -1)]),
+				}, null, 544), [[Po, i.value]]), t[2] ||= J(" automatisch aktualisieren", -1)]),
 				K("button", {
 					class: "btn sm",
 					onClick: s
@@ -4156,30 +4231,387 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 					onClick: d
 				}, "Leeren")
 			])]),
-			K("div", _l, [z(K("input", {
+			K("div", Dl, [z(K("input", {
 				"onUpdate:modelValue": t[1] ||= (e) => r.value = e,
 				type: "text",
 				placeholder: "Filtern …"
 			}, null, 512), [[Z, r.value]])]),
-			n.value ? (W(), G("p", vl, k(n.value), 1)) : Y("", !0),
-			K("div", yl, [c.value.length ? Y("", !0) : (W(), G("div", bl, "Keine Einträge.")), (W(!0), G(H, null, Ir(c.value, (e, t) => (W(), G("div", {
+			n.value ? (W(), G("p", Ol, k(n.value), 1)) : Y("", !0),
+			K("div", kl, [c.value.length ? Y("", !0) : (W(), G("div", Al, "Keine Einträge.")), (W(!0), G(H, null, Ir(c.value, (e, t) => (W(), G("div", {
 				key: t,
 				class: O(e.level)
 			}, k(l(e)), 3))), 128))]),
 			t[4] ||= K("p", { class: "muted" }, "Zeigt die Meldungen dieses Plugins seit dem letzten Serverstart (maximal 1000 Zeilen).", -1)
 		]));
 	}
-}, Sl = {
+}, Ml = {
+	key: 0,
+	class: "ytd-modal",
+	"data-testid": "sub-dialog"
+}, Nl = { class: "win" }, Pl = { class: "content" }, Fl = { class: "field" }, Il = { class: "field" }, Ll = { class: "row" }, Rl = { class: "field" }, zl = { class: "field" }, Bl = { class: "field" }, Vl = { class: "row" }, Hl = { class: "field" }, Ul = { class: "field" }, Wl = { class: "chk" }, Gl = {
+	key: 0,
+	class: "msg err",
+	"data-testid": "sub-error"
+}, Kl = ["disabled"], ql = {
+	__name: "SubscriptionDialog",
+	props: {
+		open: Boolean,
+		sub: {
+			type: Object,
+			default: null
+		},
+		types: {
+			type: Array,
+			default: () => []
+		},
+		libraries: {
+			type: Array,
+			default: () => []
+		}
+	},
+	emits: ["close", "saved"],
+	setup(e, { emit: t }) {
+		let n = e, r = t, i = /* @__PURE__ */ L(null), a = /* @__PURE__ */ L(null), o = /* @__PURE__ */ L(!1), s = /* @__PURE__ */ L("");
+		Wn(() => n.open, (e) => {
+			if (!e) return;
+			s.value = "";
+			let t = n.sub;
+			i.value = {
+				id: t?.id || null,
+				name: t?.name || "",
+				url: t?.url || "",
+				enabled: !t || !!t.enabled,
+				initialCount: t?.initialCount ?? 0,
+				maxPerRun: t?.maxPerRun ?? 5,
+				minDurationMinutes: t?.minDurationMinutes ?? 0,
+				titleContains: t?.titleContains || "",
+				titleExcludes: t?.titleExcludes || ""
+			};
+			let r = t?.targetPath || "", o = n.libraries.some((e) => e.path === r);
+			a.value = {
+				mode: t?.mode || "video",
+				mediaType: t?.mediaType || "",
+				subFolder: t?.subFolder || "",
+				targetSel: r ? o ? r : "__custom" : "",
+				customPath: !r || o ? "" : r
+			};
+		});
+		async function c() {
+			if (s.value = "", !/^https?:\/\//i.test(i.value.url.trim())) s.value = "Bitte eine gültige URL (http/https) eines Kanals oder einer Playlist angeben.";
+			else {
+				o.value = !0;
+				try {
+					await $.saveSubscription({
+						id: i.value.id,
+						name: i.value.name,
+						url: i.value.url.trim(),
+						mode: a.value.mode,
+						mediaType: a.value.mediaType,
+						subFolder: a.value.subFolder,
+						targetPath: ns(a.value),
+						enabled: i.value.enabled,
+						initialCount: Number(i.value.initialCount) || 0,
+						maxPerRun: Number(i.value.maxPerRun) || 5,
+						minDurationMinutes: Number(i.value.minDurationMinutes) || 0,
+						titleContains: i.value.titleContains,
+						titleExcludes: i.value.titleExcludes
+					}), r("saved");
+				} catch (e) {
+					s.value = e.message;
+				}
+				o.value = !1;
+			}
+		}
+		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open && i.value ? (W(), G("div", Ml, [K("div", Nl, [
+			K("header", null, [K("span", null, k(i.value.id ? "Abo bearbeiten" : "Abo hinzufügen"), 1), K("button", {
+				class: "btn icon",
+				title: "Schließen",
+				onClick: n[0] ||= (e) => r("close")
+			}, "✕")]),
+			K("div", Pl, [
+				K("div", Fl, [
+					n[11] ||= K("label", null, "URL des Kanals oder der Playlist", -1),
+					z(K("input", {
+						"onUpdate:modelValue": n[1] ||= (e) => i.value.url = e,
+						type: "text",
+						"data-testid": "sub-url",
+						placeholder: "https://www.youtube.com/@kanalname"
+					}, null, 512), [[Z, i.value.url]]),
+					n[12] ||= K("p", { class: "muted" }, "Bei YouTube-Kanälen werden die Videos des Reiters „Videos“ beobachtet.", -1)
+				]),
+				K("div", Il, [n[13] ||= K("label", null, "Name (optional)", -1), z(K("input", {
+					"onUpdate:modelValue": n[2] ||= (e) => i.value.name = e,
+					type: "text"
+				}, null, 512), [[Z, i.value.name]])]),
+				n[20] ||= K("h3", null, "Speichern unter", -1),
+				q(gs, {
+					modelValue: a.value,
+					"onUpdate:modelValue": n[3] ||= (e) => a.value = e,
+					types: e.types,
+					libraries: e.libraries
+				}, null, 8, [
+					"modelValue",
+					"types",
+					"libraries"
+				]),
+				n[21] ||= K("h3", null, "Prüfen und filtern", -1),
+				K("div", Ll, [
+					K("div", Rl, [n[14] ||= K("label", null, "Beim ersten Prüfen die letzten … laden", -1), z(K("input", {
+						"onUpdate:modelValue": n[4] ||= (e) => i.value.initialCount = e,
+						type: "number",
+						min: "0",
+						max: "50"
+					}, null, 512), [[
+						Z,
+						i.value.initialCount,
+						void 0,
+						{ number: !0 }
+					]])]),
+					K("div", zl, [n[15] ||= K("label", null, "Höchstens … neue Videos pro Prüfung", -1), z(K("input", {
+						"onUpdate:modelValue": n[5] ||= (e) => i.value.maxPerRun = e,
+						type: "number",
+						min: "1",
+						max: "50"
+					}, null, 512), [[
+						Z,
+						i.value.maxPerRun,
+						void 0,
+						{ number: !0 }
+					]])]),
+					K("div", Bl, [n[16] ||= K("label", null, "Mindestlänge in Minuten", -1), z(K("input", {
+						"onUpdate:modelValue": n[6] ||= (e) => i.value.minDurationMinutes = e,
+						type: "number",
+						min: "0",
+						max: "600"
+					}, null, 512), [[
+						Z,
+						i.value.minDurationMinutes,
+						void 0,
+						{ number: !0 }
+					]])])
+				]),
+				n[22] ||= K("p", { class: "muted" }, "Mit 0 beim ersten Prüfen wird nur geladen, was ab jetzt neu erscheint. Eine Mindestlänge von 2 schließt Shorts aus.", -1),
+				K("div", Vl, [K("div", Hl, [n[17] ||= K("label", null, "Titel enthält (eines davon, kommagetrennt)", -1), z(K("input", {
+					"onUpdate:modelValue": n[7] ||= (e) => i.value.titleContains = e,
+					type: "text"
+				}, null, 512), [[Z, i.value.titleContains]])]), K("div", Ul, [n[18] ||= K("label", null, "Titel enthält nicht (kommagetrennt)", -1), z(K("input", {
+					"onUpdate:modelValue": n[8] ||= (e) => i.value.titleExcludes = e,
+					type: "text"
+				}, null, 512), [[Z, i.value.titleExcludes]])])]),
+				K("label", Wl, [z(K("input", {
+					"onUpdate:modelValue": n[9] ||= (e) => i.value.enabled = e,
+					type: "checkbox"
+				}, null, 512), [[Po, i.value.enabled]]), n[19] ||= K("span", null, "Abo ist aktiv", -1)]),
+				s.value ? (W(), G("p", Gl, k(s.value), 1)) : Y("", !0)
+			]),
+			K("footer", null, [K("button", {
+				class: "btn",
+				onClick: n[10] ||= (e) => r("close")
+			}, "Abbrechen"), K("button", {
+				class: "btn save",
+				disabled: o.value,
+				"data-testid": "sub-save",
+				onClick: c
+			}, "Speichern", 8, Kl)])
+		])])) : Y("", !0)]));
+	}
+}, Jl = { class: "card" }, Yl = { class: "head" }, Xl = {
+	class: "row",
+	style: { "align-items": "center" }
+}, Zl = ["disabled"], Ql = {
+	key: 0,
+	class: "spin"
+}, $l = {
+	key: 0,
+	class: "msg err"
+}, eu = {
+	key: 1,
+	class: "empty"
+}, tu = {
+	key: 2,
+	class: "empty",
+	"data-testid": "no-subs"
+}, nu = { class: "top" }, ru = { style: { "min-width": "0" } }, iu = { class: "name" }, au = {
+	key: 0,
+	class: "badge warn"
+}, ou = {
+	class: "muted",
+	style: { "overflow-wrap": "anywhere" }
+}, su = { class: "muted" }, cu = { key: 0 }, lu = { key: 1 }, uu = { class: "muted" }, du = { key: 0 }, fu = {
+	class: "row",
+	style: {
+		"flex-wrap": "nowrap",
+		"align-items": "center",
+		flex: "none"
+	}
+}, pu = ["disabled", "onClick"], mu = ["onClick"], hu = ["onClick"], gu = ["onClick"], _u = {
+	__name: "AbosTab",
+	props: {
+		types: {
+			type: Array,
+			default: () => []
+		},
+		libraries: {
+			type: Array,
+			default: () => []
+		}
+	},
+	setup(e) {
+		let t = /* @__PURE__ */ L([]), n = /* @__PURE__ */ L(!1), r = /* @__PURE__ */ L(!0), i = /* @__PURE__ */ L(""), a = /* @__PURE__ */ L(!1), o = /* @__PURE__ */ L(null), s = null;
+		async function c() {
+			try {
+				let e = await $.subscriptions();
+				t.value = e?.items || [], n.value = !!e?.checking, i.value = "";
+			} catch (e) {
+				i.value = e.message;
+			}
+			r.value = !1, clearTimeout(s), n.value && (s = setTimeout(c, 2e3));
+		}
+		function l() {
+			o.value = null, a.value = !0;
+		}
+		function u(e) {
+			o.value = e, a.value = !0;
+		}
+		async function d() {
+			a.value = !1, await c();
+		}
+		function f(e, t = {}) {
+			return {
+				id: e.id,
+				name: e.name,
+				url: e.url,
+				mode: e.mode,
+				mediaType: e.mediaType,
+				subFolder: e.subFolder,
+				targetPath: e.targetPath,
+				enabled: e.enabled,
+				initialCount: e.initialCount,
+				maxPerRun: e.maxPerRun,
+				minDurationMinutes: e.minDurationMinutes,
+				titleContains: e.titleContains,
+				titleExcludes: e.titleExcludes,
+				...t
+			};
+		}
+		async function p(e) {
+			try {
+				await $.saveSubscription(f(e, { enabled: !e.enabled })), await c();
+			} catch (e) {
+				i.value = e.message;
+			}
+		}
+		async function m(e) {
+			if (confirm(`Abo „${e.name}“ löschen? Bereits geladene Videos bleiben erhalten.`)) try {
+				await $.deleteSubscription(e.id), await c();
+			} catch (e) {
+				i.value = e.message;
+			}
+		}
+		async function h(e) {
+			i.value = "";
+			try {
+				await $.checkSubscriptions(e), n.value = !0, setTimeout(c, 600);
+			} catch (e) {
+				i.value = e.message;
+			}
+		}
+		return Er(c), Ar(() => clearTimeout(s)), (s, c) => (W(), G("div", null, [K("div", Jl, [
+			K("div", Yl, [c[3] ||= K("div", null, [K("h2", { style: { margin: "0" } }, "Abos"), K("p", { class: "muted" }, "Kanäle und Playlists, deren neue Videos automatisch geladen werden. Geprüft wird alle 6 Stunden (Dashboard → Geplante Aufgaben).")], -1), K("div", Xl, [K("button", {
+				class: "btn primary",
+				"data-testid": "sub-add",
+				onClick: l
+			}, "+ Abo hinzufügen"), K("button", {
+				class: "btn",
+				disabled: n.value || !t.value.length,
+				"data-testid": "sub-check-all",
+				onClick: c[0] ||= (e) => h()
+			}, [n.value ? (W(), G("span", Ql)) : Y("", !0), c[2] ||= J(" Alle jetzt prüfen ", -1)], 8, Zl)])]),
+			i.value ? (W(), G("p", $l, k(i.value), 1)) : Y("", !0),
+			r.value ? (W(), G("div", eu, [...c[4] ||= [K("span", { class: "spin" }, null, -1)]])) : t.value.length ? Y("", !0) : (W(), G("div", tu, "Noch keine Abos. Lege ein Abo für einen YouTube-Kanal oder eine Playlist an.")),
+			(W(!0), G(H, null, Ir(t.value, (e) => (W(), G("div", {
+				key: e.id,
+				class: "job",
+				"data-testid": "sub"
+			}, [K("div", nu, [K("div", ru, [
+				K("div", iu, [J(k(e.name) + " ", 1), e.enabled ? Y("", !0) : (W(), G("span", au, "pausiert"))]),
+				K("div", ou, k(e.url), 1),
+				K("div", su, [
+					J(k(e.mode === "audio" ? "Audio" : "Video"), 1),
+					e.mediaType ? (W(), G("span", cu, " · " + k(e.mediaType), 1)) : Y("", !0),
+					e.subFolder ? (W(), G("span", lu, " · " + k(e.subFolder), 1)) : Y("", !0),
+					J(" · max. " + k(e.maxPerRun) + " pro Prüfung ", 1)
+				]),
+				K("div", uu, [e.lastCheck ? (W(), G(H, { key: 0 }, [J("Zuletzt geprüft: " + k($t(is)(e.lastCheck)) + " – " + k(e.lastResult), 1)], 64)) : (W(), G(H, { key: 1 }, [c[5] ||= J("Noch nicht geprüft", -1), e.lastResult ? (W(), G("span", du, " – " + k(e.lastResult), 1)) : Y("", !0)], 64))])
+			]), K("div", fu, [
+				K("button", {
+					class: "btn sm",
+					disabled: n.value,
+					onClick: (t) => h(e.id)
+				}, "Jetzt prüfen", 8, pu),
+				K("button", {
+					class: "btn sm",
+					onClick: (t) => p(e)
+				}, k(e.enabled ? "Pausieren" : "Aktivieren"), 9, mu),
+				K("button", {
+					class: "btn sm",
+					"data-testid": "sub-edit",
+					onClick: (t) => u(e)
+				}, "Bearbeiten", 8, hu),
+				K("button", {
+					class: "btn icon",
+					title: "Löschen",
+					onClick: (t) => m(e)
+				}, "✕", 8, gu)
+			])])]))), 128))
+		]), q(ql, {
+			open: a.value,
+			sub: o.value,
+			types: e.types,
+			libraries: e.libraries,
+			onClose: c[1] ||= (e) => a.value = !1,
+			onSaved: d
+		}, null, 8, [
+			"open",
+			"sub",
+			"types",
+			"libraries"
+		])]));
+	}
+}, vu = {
+	class: "card",
+	"data-testid": "about"
+}, yu = { "data-testid": "about-version" }, bu = {
+	key: 0,
+	class: "msg err"
+}, xu = {
+	__name: "AboutTab",
+	setup(e) {
+		let t = /* @__PURE__ */ L(""), n = /* @__PURE__ */ L("");
+		return Er(async () => {
+			try {
+				t.value = (await $.about())?.version || "";
+			} catch (e) {
+				n.value = e.message;
+			}
+		}), (e, r) => (W(), G("div", null, [K("div", vu, [
+			r[1] ||= K("h2", null, "yt-dlp Downloader", -1),
+			K("p", null, [r[0] ||= J("Version ", -1), K("strong", yu, k(t.value || "…"), 1)]),
+			n.value ? (W(), G("p", bu, k(n.value), 1)) : Y("", !0),
+			r[2] ||= K("p", { class: "muted" }, "Ein Add-on für Jellyfin, das Videos und Audio per Suche oder URL mit yt-dlp herunterlädt, in die Bibliotheken einsortiert und Kanäle oder Playlists abonnieren kann.", -1)
+		]), r[3] ||= ma("<div class=\"card\"><h3>Herkunft und Abgrenzung</h3><p>Dieses Plugin ist ein <strong>Add-on für Jellyfin</strong>. Es stammt <strong>weder vom yt-dlp-Team noch von YouTube</strong> und steht in keiner Verbindung zu diesen. yt-dlp, YouTube und Jellyfin sind Projekte bzw. Marken ihrer jeweiligen Inhaber.</p><p>Lade nur Inhalte herunter, zu denen du die Rechte hast, und beachte die Nutzungsbedingungen der jeweiligen Seiten.</p></div><div class=\"card\"><h3>Entwicklung</h3><p>Vibe-coded mit Claude (Sonnet 5.5, Anthropic) – nicht für den Produktiveinsatz gedacht. Nutzung auf eigene Gefahr.</p><p class=\"muted\">Die Oberfläche ist angelehnt an <a href=\"https://github.com/CatNoir2006/jellyfin-plugin-MediathekViewDL\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">jellyfin-plugin-MediathekViewDL</a> von CatNoir2006. Es wurde kein Quelltext von dort übernommen.</p><p class=\"muted\"><a href=\"https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Projektseite auf GitHub</a></p></div>", 2)]));
+	}
+}, Su = {
 	key: 0,
 	class: "ytd-modal",
 	"data-testid": "wizard"
-}, Cl = { class: "win" }, wl = { class: "content" }, Tl = { class: "dots" }, El = { key: 0 }, Dl = { key: 1 }, Ol = { key: 2 }, kl = { key: 3 }, Al = { class: "chk" }, jl = { key: 4 }, Ml = {
+}, Cu = { class: "win" }, wu = { class: "content" }, Tu = { class: "dots" }, Eu = { key: 0 }, Du = { key: 1 }, Ou = { key: 2 }, ku = { key: 3 }, Au = { class: "chk" }, ju = { key: 4 }, Mu = {
 	key: 5,
 	class: "msg err"
-}, Nl = ["disabled"], Pl = { style: {
+}, Nu = ["disabled"], Pu = { style: {
 	display: "flex",
 	gap: ".6rem"
-} }, Fl = ["disabled"], Il = ["disabled"], Ll = 5, Rl = {
+} }, Fu = ["disabled"], Iu = ["disabled"], Lu = 5, Ru = {
 	__name: "SetupWizard",
 	props: {
 		open: Boolean,
@@ -4198,7 +4630,7 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 		Wn(() => n.open, (e) => {
 			e && (i.value = 0, c.value = "", a.value = n.config?.DownloadPath || "", o.value = (n.config?.MediaTypes ?? "Film|Filme|%(title)s [%(id)s]/%(title)s [%(id)s].%(ext)s\nSerie|Serien|%(title)s [%(id)s].%(ext)s\nKonzert / Musikvideo|Konzerte|%(uploader)s/%(title)s [%(id)s].%(ext)s\nSonstiges (YouTube)|YouTube|%(uploader)s/%(title)s [%(id)s].%(ext)s\nMusik / Audio|Musik|%(uploader)s/%(title)s [%(id)s].%(ext)s") !== "");
 		});
-		let l = za(() => i.value === 4);
+		let l = Ba(() => i.value === 4);
 		async function u(e) {
 			s.value = !0, c.value = "";
 			try {
@@ -4209,65 +4641,64 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			}
 			s.value = !1;
 		}
-		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open ? (W(), G("div", Sl, [K("div", Cl, [
+		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open ? (W(), G("div", Su, [K("div", Cu, [
 			K("header", null, [n[7] ||= K("span", null, "🧙 Einrichtungs-Assistent", -1), K("button", {
 				class: "btn icon",
 				title: "Schließen",
 				onClick: n[0] ||= (e) => u(!0)
 			}, "✕")]),
-			K("div", wl, [
-				K("div", Tl, [(W(), G(H, null, Ir(Ll, (e) => K("i", {
+			K("div", wu, [
+				K("div", Tu, [(W(), G(H, null, Ir(Lu, (e) => K("i", {
 					key: e,
 					class: O({ on: e - 1 <= i.value })
 				}, null, 2)), 64))]),
-				i.value === 0 ? (W(), G("div", El, [...n[8] ||= [
+				i.value === 0 ? (W(), G("div", Eu, [...n[8] ||= [
 					K("h3", null, "Willkommen", -1),
 					K("p", null, "Dieses Plugin lädt Videos und Audio per URL oder Suche mit yt-dlp herunter und legt sie direkt in deine Jellyfin-Bibliotheken.", -1),
-					K("p", null, "Der Assistent führt dich in vier kurzen Schritten durch die Einrichtung.", -1),
-					K("p", { class: "msg info" }, "Hinweis: Dieses Plugin ist „vibe-coded“ (von Claude geschrieben) und nicht für den Produktiveinsatz gedacht.", -1)
-				]])) : i.value === 1 ? (W(), G("div", Dl, [
+					K("p", null, "Der Assistent führt dich in wenigen Schritten durch die Einrichtung.", -1)
+				]])) : i.value === 1 ? (W(), G("div", Du, [
 					n[9] ||= K("h3", null, "Tools installieren", -1),
 					n[10] ||= K("p", { class: "muted" }, "yt-dlp lädt die Videos, deno löst die YouTube-Abfragen, ffmpeg setzt Video und Ton zusammen (das von Jellyfin reicht meist).", -1),
-					q(Dc, { "show-ffmpeg": !1 })
-				])) : i.value === 2 ? (W(), G("div", Ol, [
+					q(Oc, { "show-ffmpeg": !1 })
+				])) : i.value === 2 ? (W(), G("div", Ou, [
 					n[11] ||= K("h3", null, "Standard-Zielordner", -1),
 					n[12] ||= K("p", { class: "muted" }, "Wähle einen Ordner einer bestehenden Bibliothek oder gib einen eigenen Pfad ein. Jellyfin muss dort schreiben dürfen.", -1),
-					q(Mc, {
+					q(Nc, {
 						modelValue: a.value,
 						"onUpdate:modelValue": n[1] ||= (e) => a.value = e,
 						libraries: e.libraries
 					}, null, 8, ["modelValue", "libraries"])
-				])) : i.value === 3 ? (W(), G("div", kl, [
+				])) : i.value === 3 ? (W(), G("div", ku, [
 					n[14] ||= K("h3", null, "Medientypen", -1),
 					n[15] ||= K("p", { class: "muted" }, "Mit Medientypen sortiert das Plugin Downloads automatisch in Unterordner (zum Beispiel Filme, Serien, Konzerte).", -1),
-					K("label", Al, [z(K("input", {
+					K("label", Au, [z(K("input", {
 						"onUpdate:modelValue": n[2] ||= (e) => o.value = e,
 						type: "checkbox",
 						"data-testid": "wiz-types"
-					}, null, 512), [[No, o.value]]), n[13] ||= K("span", null, [J("Medientypen mit Unterordnern verwenden"), K("small", null, "Du kannst die Liste später unter Einstellungen → Medientypen anpassen.")], -1)])
-				])) : (W(), G("div", jl, [
+					}, null, 512), [[Po, o.value]]), n[13] ||= K("span", null, [J("Medientypen mit Unterordnern verwenden"), K("small", null, "Du kannst die Liste später unter Einstellungen → Medientypen anpassen.")], -1)])
+				])) : (W(), G("div", ju, [
 					n[18] ||= K("h3", null, "Fertig", -1),
 					K("p", null, [n[16] ||= J("Zielordner: ", -1), K("strong", null, k(a.value || "(Standard)"), 1)]),
 					K("p", null, [n[17] ||= J("Medientypen: ", -1), K("strong", null, k(o.value ? "aktiv" : "aus"), 1)]),
 					n[19] ||= K("p", null, "Jetzt kannst du im Tab „Suche“ loslegen. Den Assistenten findest du jederzeit oben rechts wieder.", -1)
 				])),
-				c.value ? (W(), G("p", Ml, k(c.value), 1)) : Y("", !0)
+				c.value ? (W(), G("p", Mu, k(c.value), 1)) : Y("", !0)
 			]),
 			K("footer", null, [K("button", {
 				class: "btn",
 				disabled: s.value,
 				onClick: n[3] ||= (e) => u(!0)
-			}, "Überspringen", 8, Nl), K("div", Pl, [K("button", {
+			}, "Überspringen", 8, Nu), K("div", Pu, [K("button", {
 				class: "btn",
 				disabled: i.value === 0 || s.value,
 				onClick: n[4] ||= (e) => i.value--
-			}, "Zurück", 8, Fl), l.value ? (W(), G("button", {
+			}, "Zurück", 8, Fu), l.value ? (W(), G("button", {
 				key: 1,
 				class: "btn save",
 				disabled: s.value,
 				"data-testid": "wiz-finish",
 				onClick: n[6] ||= (e) => u(!1)
-			}, "Fertig", 8, Il)) : (W(), G("button", {
+			}, "Fertig", 8, Iu)) : (W(), G("button", {
 				key: 0,
 				class: "btn primary",
 				"data-testid": "wiz-next",
@@ -4275,10 +4706,10 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			}, "Weiter"))])])
 		])])) : Y("", !0)]));
 	}
-}, zl = { class: "ytd" }, Bl = { class: "head" }, Vl = {
+}, zu = { class: "ytd" }, Bu = { class: "head" }, Vu = {
 	key: 0,
 	class: "msg err"
-}, Hl = { class: "tabs" }, Ul = {
+}, Hu = { class: "tabs" }, Uu = {
 	__name: "App",
 	setup(e) {
 		let t = /* @__PURE__ */ L("search"), n = /* @__PURE__ */ L(null), r = /* @__PURE__ */ L([]), i = /* @__PURE__ */ L([]), a = /* @__PURE__ */ L(!1), o = /* @__PURE__ */ L("");
@@ -4318,46 +4749,59 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 				await c();
 			} catch {}
 		}
-		return Er(l), (e, s) => (W(), G("div", zl, [
-			K("div", Bl, [s[6] ||= K("h1", null, "yt-dlp Downloader", -1), K("button", {
+		return Er(l), (e, s) => (W(), G("div", zu, [
+			K("div", Bu, [s[8] ||= K("h1", null, "yt-dlp Downloader", -1), K("button", {
 				class: "btn sm",
 				"data-testid": "wizard-btn",
 				onClick: s[0] ||= (e) => a.value = !0
 			}, "🧙 Einrichtungs-Assistent")]),
-			s[7] ||= K("div", { class: "banner" }, "Vibe-coded mit Claude (Sonnet 5.5) – nicht für den Produktiveinsatz gedacht.", -1),
-			o.value ? (W(), G("p", Vl, k(o.value), 1)) : Y("", !0),
-			K("div", Hl, [
+			o.value ? (W(), G("p", Vu, k(o.value), 1)) : Y("", !0),
+			K("div", Hu, [
 				K("button", {
 					class: O(["tab", { on: t.value === "search" }]),
 					onClick: s[1] ||= (e) => t.value = "search"
 				}, "Suche", 2),
 				K("button", {
+					class: O(["tab", { on: t.value === "abos" }]),
+					"data-testid": "tab-abos",
+					onClick: s[2] ||= (e) => t.value = "abos"
+				}, "Abos", 2),
+				K("button", {
 					class: O(["tab", { on: t.value === "downloads" }]),
 					"data-testid": "tab-downloads",
-					onClick: s[2] ||= (e) => t.value = "downloads"
+					onClick: s[3] ||= (e) => t.value = "downloads"
 				}, "Downloads", 2),
 				K("button", {
 					class: O(["tab", { on: t.value === "settings" }]),
 					"data-testid": "tab-settings",
-					onClick: s[3] ||= (e) => t.value = "settings"
+					onClick: s[4] ||= (e) => t.value = "settings"
 				}, "Einstellungen", 2),
 				K("button", {
 					class: O(["tab", { on: t.value === "logs" }]),
 					"data-testid": "tab-logs",
-					onClick: s[4] ||= (e) => t.value = "logs"
-				}, "Logs", 2)
+					onClick: s[5] ||= (e) => t.value = "logs"
+				}, "Logs", 2),
+				K("button", {
+					class: O(["tab", { on: t.value === "about" }]),
+					"data-testid": "tab-about",
+					onClick: s[6] ||= (e) => t.value = "about"
+				}, "About", 2)
 			]),
-			t.value === "search" ? (W(), oa(Vs, {
+			t.value === "search" ? (W(), oa(Hs, {
 				key: 1,
 				types: r.value,
 				libraries: i.value,
-				onGo: s[5] ||= (e) => t.value = e
-			}, null, 8, ["types", "libraries"])) : t.value === "downloads" ? (W(), oa(fc, { key: 2 })) : t.value === "settings" ? (W(), oa(fl, {
-				key: 3,
+				onGo: s[7] ||= (e) => t.value = e
+			}, null, 8, ["types", "libraries"])) : t.value === "abos" ? (W(), oa(_u, {
+				key: 2,
+				types: r.value,
+				libraries: i.value
+			}, null, 8, ["types", "libraries"])) : t.value === "downloads" ? (W(), oa(pc, { key: 3 })) : t.value === "settings" ? (W(), oa(Sl, {
+				key: 4,
 				libraries: i.value,
 				onSaved: d
-			}, null, 8, ["libraries"])) : (W(), oa(xl, { key: 4 })),
-			q(Rl, {
+			}, null, 8, ["libraries"])) : t.value === "logs" ? (W(), oa(jl, { key: 5 })) : (W(), oa(xu, { key: 6 })),
+			q(Ru, {
 				open: a.value,
 				config: n.value,
 				libraries: i.value,
@@ -4369,24 +4813,24 @@ var os = { class: "row" }, ss = { class: "field" }, cs = { class: "field" }, ls 
 			])
 		]));
 	}
-}, Wl = null;
-function Gl(e) {
-	Wl || (Wl = Jo(Ul), Wl.mount(e));
+}, Wu = null;
+function Gu(e) {
+	Wu || (Wu = Yo(Uu), Wu.mount(e));
 }
-function Kl() {
-	Wl &&= (Wl.unmount(), null);
+function Ku() {
+	Wu &&= (Wu.unmount(), null);
 }
-function ql(e) {
+function qu(e) {
 	e && !e.__ytdAttached && (e.__ytdAttached = !0, e.addEventListener("pageshow", () => {
 		let t = e.querySelector("#ytdApp");
-		t && (Kl(), Gl(t));
-	}), e.addEventListener("pagehide", Kl));
+		t && (Ku(), Gu(t));
+	}), e.addEventListener("pagehide", Ku));
 }
-function Jl(e) {
-	ql(e);
+function Ju(e) {
+	qu(e);
 }
 if (!window.Dashboard) {
 	let e = document.getElementById("ytdApp");
-	e && Gl(e);
+	e && Gu(e);
 }
-export { Jl as default };
+export { Ju as default };

@@ -219,6 +219,8 @@ public class DownloadService : BackgroundService
                 a.Add(string.Create(CultureInfo.InvariantCulture, $"{cfg.LimitRateMBps}M"));
             }
 
+            FilenameCleaner.AddYtDlpArgs(a, cfg);
+
             a.Add("-o");
             a.Add(Path.Combine(outDir, template));
             a.Add("--embed-metadata");

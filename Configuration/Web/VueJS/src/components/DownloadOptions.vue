@@ -12,7 +12,7 @@ defineProps({
       <div class="field">
         <label>Format</label>
         <select v-model="o.mode">
-          <option value="video">Video (mkv)</option>
+          <option value="video">Video</option>
           <option value="audio">Nur Audio (mp3)</option>
         </select>
       </div>

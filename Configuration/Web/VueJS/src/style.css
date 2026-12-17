@@ -92,3 +92,11 @@
 .ytd-modal .btn.danger { background:#ef4444; }
 .ytd-modal .badge.bad { background:#ef4444; }
 .ytd-modal p { margin:.3rem 0; }
+.ytd-modal .row > .field { flex:1 1 180px; margin-bottom:.6rem; }
+.ytd-modal input[type=number], .ytd-modal input[type=url] { width:100%; background:#27272a; border:1px solid #35353c; color:#fff; padding:.55rem .6rem; border-radius:5px; font:inherit; box-sizing:border-box; }
+.ytd-modal h3 { margin:1rem 0 .5rem; }
+.ytd-modal .win { max-width:760px; }
+.ytd .card a { text-decoration:underline; }
+
+.ytd textarea { width:100%; background:var(--card2); border:1px solid var(--line); color:#fff; padding:.55rem .6rem; border-radius:5px; font:inherit; resize:vertical; }
+.ytd textarea:focus { outline:none; border-color:var(--accent); }

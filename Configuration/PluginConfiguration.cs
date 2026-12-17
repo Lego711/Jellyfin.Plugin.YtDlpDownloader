@@ -49,4 +49,20 @@ public class PluginConfiguration : BasePluginConfiguration
 
     /// <summary>Jellyfin-Bibliotheksscan nach jedem fertigen Download.</summary>
     public bool ScanAfterDownload { get; set; } = true;
+
+    /// <summary>Dateinamen bereinigen (Hauptschalter für alle Regeln unten).</summary>
+    public bool CleanFilenames { get; set; } = true;
+
+    /// <summary>Emojis und Sonderzeichen (Symbole, Pfeile, ™ ® ©) aus Titeln entfernen.</summary>
+    public bool CleanEmojis { get; set; } = true;
+
+    /// <summary>Senkrechte Striche (|) durch " - " ersetzen.</summary>
+    public bool CleanPipes { get; set; } = true;
+
+    /// <summary>Füllphrasen, die aus Titeln entfernt werden, eine pro Zeile (Groß-/Kleinschreibung egal, nur ganze Wörter).</summary>
+    public string RemovePhrases { get; set; } =
+        "ganzer Film\nganzen Film\nganze Folge\nkomplette Folge\nkompletter Film\n" +
+        "Full Movie\nFull Episode\nFull Film\n" +
+        "Official Video\nOffizielles Video\nOfficial Music Video\nOfficial Audio\n" +
+        "HD\n4K";
 }

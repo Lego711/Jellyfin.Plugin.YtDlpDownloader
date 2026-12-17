@@ -63,8 +63,7 @@ async function finish(skipped) {
           <div v-if="step === 0">
             <h3>Willkommen</h3>
             <p>Dieses Plugin lädt Videos und Audio per URL oder Suche mit yt-dlp herunter und legt sie direkt in deine Jellyfin-Bibliotheken.</p>
-            <p>Der Assistent führt dich in vier kurzen Schritten durch die Einrichtung.</p>
-            <p class="msg info">Hinweis: Dieses Plugin ist „vibe-coded“ (von Claude geschrieben) und nicht für den Produktiveinsatz gedacht.</p>
+            <p>Der Assistent führt dich in wenigen Schritten durch die Einrichtung.</p>
           </div>
 
           <div v-else-if="step === 1">

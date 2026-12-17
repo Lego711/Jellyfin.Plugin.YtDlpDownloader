@@ -20,7 +20,11 @@ function installMocks({ wizardCompleted = true } = {}) {
     MaxHeight: 1080,
     MaxParallel: 1,
     LimitRateMBps: 0,
-    ScanAfterDownload: true
+    ScanAfterDownload: true,
+    CleanFilenames: true,
+    CleanEmojis: true,
+    CleanPipes: true,
+    RemovePhrases: 'ganzer Film\nHD'
   }
   window.ApiClient = {
     getUrl: p => '/' + p,
@@ -44,6 +48,12 @@ function installMocks({ wizardCompleted = true } = {}) {
         { name: 'deno', path: 'deno', installed: null, latest: '2.5.6', managed: false, updateAvailable: false },
         { name: 'ffmpeg', path: '/usr/bin/ffmpeg', installed: '7.1', latest: null, managed: false, updateAvailable: false }] }
       if (u.startsWith('/YtDlp/CheckPath')) return { ok: true, message: 'Schreibzugriff OK.' }
+      if (u.startsWith('/YtDlp/CleanPreview')) return { result: 'Die große Reise - Abenteuer' }
+      if (u.startsWith('/YtDlp/About')) return { version: '0.7.0.0' }
+      if (u.startsWith('/YtDlp/Subscriptions/Check')) return null
+      if (u.startsWith('/YtDlp/Subscriptions') && opts.type === 'POST') return { id: 'new-sub' }
+      if (u.startsWith('/YtDlp/Subscriptions')) return { checking: false, items: [
+        { id: 's1', name: 'Mein Kanal', url: 'https://www.youtube.com/@mein/videos', mode: 'video', mediaType: 'Serie', subFolder: 'Mein Kanal', targetPath: null, enabled: true, initialCount: 0, maxPerRun: 5, minDurationMinutes: 2, titleContains: '', titleExcludes: '', lastCheck: '2026-12-15T10:00:00Z', lastResult: '2 neu eingereiht, 1 übersprungen', seenCount: 3 }] }
       return null
     }
   }
@@ -62,8 +72,8 @@ describe('yt-dlp Downloader UI', () => {
     installMocks()
     await mountApp()
     expect(wrapper.text()).toContain('yt-dlp Downloader')
-    expect(wrapper.text()).toContain('Vibe-coded')
-    ;['Suche', 'Downloads', 'Einstellungen', 'Logs'].forEach(t => expect(wrapper.text()).toContain(t))
+    expect(wrapper.text()).not.toMatch(/vibe/i)
+    ;['Suche', 'Abos', 'Downloads', 'Einstellungen', 'Logs', 'About'].forEach(t => expect(wrapper.text()).toContain(t))
     expect(document.querySelector('[data-testid=wizard]')).toBeNull()
   })
 
@@ -73,6 +83,7 @@ describe('yt-dlp Downloader UI', () => {
     const wiz = document.querySelector('[data-testid=wizard]')
     expect(wiz).not.toBeNull()
     expect(wiz.textContent).toContain('Willkommen')
+    expect(wiz.textContent).not.toMatch(/vibe/i)
     ;[...wiz.querySelectorAll('button')].find(b => b.textContent.includes('Überspringen')).click()
     await flushPromises()
     const save = calls.find(c => c[0] === 'SAVE')
@@ -156,5 +167,91 @@ describe('yt-dlp Downloader UI', () => {
     await wrapper.get('[data-testid=tab-logs]').trigger('click')
     await flushPromises()
     expect(wrapper.get('[data-testid=logbox]').text()).toContain('Plugin gestartet')
+  })
+
+  it('zeigt Abos und legt ein neues Abo an', async () => {
+    installMocks()
+    await mountApp()
+    await wrapper.get('[data-testid=tab-abos]').trigger('click')
+    await flushPromises()
+    const subs = wrapper.findAll('[data-testid=sub]')
+    expect(subs).toHaveLength(1)
+    expect(subs[0].text()).toContain('Mein Kanal')
+    expect(subs[0].text()).toContain('2 neu eingereiht')
+
+    await wrapper.get('[data-testid=sub-add]').trigger('click')
+    await flushPromises()
+    const dlg = document.querySelector('[data-testid=sub-dialog]')
+    expect(dlg).not.toBeNull()
+
+    // ungültige URL wird abgelehnt
+    document.querySelector('[data-testid=sub-save]').click()
+    await flushPromises()
+    expect(document.querySelector('[data-testid=sub-error]')).not.toBeNull()
+    expect(calls.some(c => c[0] === 'POST' && c[1].startsWith('/YtDlp/Subscriptions'))).toBe(false)
+
+    const url = document.querySelector('[data-testid=sub-url]')
+    url.value = 'https://www.youtube.com/@neuer'; url.dispatchEvent(new Event('input'))
+    document.querySelector('[data-testid=sub-dialog] [data-testid=opt-type]').value = 'Serie'
+    document.querySelector('[data-testid=sub-dialog] [data-testid=opt-type]').dispatchEvent(new Event('change'))
+    await flushPromises()
+    document.querySelector('[data-testid=sub-save]').click()
+    await flushPromises()
+    const post = calls.find(c => c[0] === 'POST' && c[1] === '/YtDlp/Subscriptions')
+    const body = JSON.parse(post[2])
+    expect(body.url).toBe('https://www.youtube.com/@neuer')
+    expect(body.mediaType).toBe('Serie')
+    expect(body.maxPerRun).toBe(5)
+    expect(document.querySelector('[data-testid=sub-dialog]')).toBeNull()
+  })
+
+  it('startet die Prüfung eines Abos', async () => {
+    installMocks()
+    await mountApp()
+    await wrapper.get('[data-testid=tab-abos]').trigger('click')
+    await flushPromises()
+    const btn = wrapper.findAll('button').find(b => b.text().includes('Jetzt prüfen'))
+    await btn.trigger('click')
+    await flushPromises()
+    expect(calls.some(c => c[0] === 'POST' && c[1].startsWith('/YtDlp/Subscriptions/Check') && c[1].includes('id=s1'))).toBe(true)
+  })
+
+  it('zeigt im About-Tab Version, Herkunftshinweis und den Vibe-Coded-Hinweis', async () => {
+    installMocks()
+    await mountApp()
+    await wrapper.get('[data-testid=tab-about]').trigger('click')
+    await flushPromises()
+    expect(wrapper.get('[data-testid=about-version]').text()).toBe('0.7.0.0')
+    const t = wrapper.get('[data-testid=about]').element.parentElement.textContent
+    expect(t).toContain('Add-on für Jellyfin')
+    expect(t).toContain('weder vom yt-dlp-Team noch von YouTube')
+    expect(t).toMatch(/Vibe-coded mit Claude/)
+  })
+
+  it('bereinigt Dateinamen: Einstellungen und Vorschau', async () => {
+    installMocks()
+    await mountApp()
+    await wrapper.get('[data-testid=tab-settings]').trigger('click')
+    await flushPromises()
+    expect(wrapper.get('[data-testid=phrases]').element.value).toBe('ganzer Film\nHD')
+    await wrapper.get('[data-testid=sample]').setValue('Test | Ganzer Film 🎬')
+    await wrapper.get('[data-testid=preview-btn]').trigger('click')
+    await flushPromises()
+    expect(wrapper.get('[data-testid=preview-result]').text()).toBe('Die große Reise - Abenteuer')
+    const post = calls.find(c => c[0] === 'POST' && c[1].startsWith('/YtDlp/CleanPreview'))
+    const body = JSON.parse(post[2])
+    expect(body.title).toBe('Test | Ganzer Film 🎬')
+    expect(body.cleanEmojis).toBe(true)
+    expect(body.removePhrases).toBe('ganzer Film\nHD')
+
+    await wrapper.get('[data-testid=phrases]').setValue('Full Movie')
+    await wrapper.get('[data-testid=save-btn]').trigger('click')
+    await flushPromises()
+    const save = calls.find(c => c[0] === 'SAVE')[1]
+    expect(save.RemovePhrases).toBe('Full Movie')
+    expect(save.CleanFilenames).toBe(true)
+
+    await wrapper.get('[data-testid=clean-master]').setValue(false)
+    expect(wrapper.find('[data-testid=phrases]').exists()).toBe(false)
   })
 })

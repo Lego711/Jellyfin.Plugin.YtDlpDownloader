@@ -12,6 +12,23 @@ public record ToolsRequest(string[]? Tools, bool? OnlyOutdated);
 
 public record PathRequest(string? Path);
 
+public record CleanPreviewRequest(string? Title, bool? CleanEmojis, bool? CleanPipes, string? RemovePhrases);
+
+public record SubscriptionRequest(
+    Guid? Id,
+    string? Name,
+    string Url,
+    string? Mode,
+    string? MediaType,
+    string? SubFolder,
+    string? TargetPath,
+    bool? Enabled,
+    int? InitialCount,
+    int? MaxPerRun,
+    int? MinDurationMinutes,
+    string? TitleContains,
+    string? TitleExcludes);
+
 [ApiController]
 [Authorize(Policy = "RequiresElevation")]
 [Route("YtDlp")]
@@ -21,12 +38,16 @@ public class YtDlpController : ControllerBase
     private readonly DownloadService _service;
     private readonly ToolManager _tools;
     private readonly HistoryStore _history;
+    private readonly SubscriptionStore _subStore;
+    private readonly SubscriptionService _subs;
 
-    public YtDlpController(DownloadService service, ToolManager tools, HistoryStore history)
+    public YtDlpController(DownloadService service, ToolManager tools, HistoryStore history, SubscriptionStore subStore, SubscriptionService subs)
     {
         _service = service;
         _tools = tools;
         _history = history;
+        _subStore = subStore;
+        _subs = subs;
     }
 
     // ---------- Suche ----------
@@ -139,6 +160,108 @@ public class YtDlpController : ControllerBase
         PluginLog.Clear();
         return NoContent();
     }
+
+    // ---------- Abos ----------
+
+    [HttpGet("Subscriptions")]
+    public ActionResult Subscriptions() => Ok(new
+    {
+        checking = _subs.Checking,
+        items = _subStore.All().OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).Select(s => new
+        {
+            id = s.Id,
+            name = s.Name,
+            url = s.Url,
+            mode = s.Mode,
+            mediaType = s.MediaType,
+            subFolder = s.SubFolder,
+            targetPath = s.TargetPath,
+            enabled = s.Enabled,
+            initialCount = s.InitialCount,
+            maxPerRun = s.MaxPerRun,
+            minDurationMinutes = s.MinDurationMinutes,
+            titleContains = s.TitleContains,
+            titleExcludes = s.TitleExcludes,
+            lastCheck = s.LastCheck,
+            lastResult = s.LastResult,
+            seenCount = s.Seen.Count
+        })
+    });
+
+    [HttpPost("Subscriptions")]
+    public ActionResult SaveSubscription([FromBody] SubscriptionRequest req)
+    {
+        if (!DownloadService.IsValidUrl(req.Url)) return BadRequest("Ungültige URL (nur http/https).");
+
+        string? target = null;
+        if (!string.IsNullOrWhiteSpace(req.TargetPath))
+        {
+            if (!Path.IsPathRooted(req.TargetPath)) return BadRequest("Der Zielpfad muss absolut sein (z. B. /media/youtube).");
+            target = Path.GetFullPath(req.TargetPath.Trim());
+        }
+
+        var url = SubscriptionService.NormalizeUrl(req.Url);
+        var sub = req.Id is Guid id ? _subStore.Get(id) : null;
+        if (req.Id != null && sub == null) return NotFound();
+
+        if (sub == null)
+        {
+            sub = new Subscription();
+        }
+        else if (!string.Equals(sub.Url, url, StringComparison.Ordinal))
+        {
+            // Andere Quelle: wie ein neues Abo behandeln.
+            sub.Seen.Clear();
+            sub.LastCheck = null;
+            sub.LastResult = null;
+        }
+
+        sub.Url = url;
+        sub.Name = string.IsNullOrWhiteSpace(req.Name) ? SubscriptionService.DefaultName(url) : req.Name.Trim();
+        sub.Mode = req.Mode == "audio" ? "audio" : "video";
+        sub.MediaType = string.IsNullOrWhiteSpace(req.MediaType) ? null : req.MediaType;
+        sub.SubFolder = string.IsNullOrWhiteSpace(req.SubFolder) ? null : req.SubFolder.Trim();
+        sub.TargetPath = target;
+        sub.Enabled = req.Enabled ?? true;
+        sub.InitialCount = Math.Clamp(req.InitialCount ?? 0, 0, 50);
+        sub.MaxPerRun = Math.Clamp(req.MaxPerRun ?? 5, 1, 50);
+        sub.MinDurationMinutes = Math.Clamp(req.MinDurationMinutes ?? 0, 0, 600);
+        sub.TitleContains = string.IsNullOrWhiteSpace(req.TitleContains) ? null : req.TitleContains.Trim();
+        sub.TitleExcludes = string.IsNullOrWhiteSpace(req.TitleExcludes) ? null : req.TitleExcludes.Trim();
+        _subStore.Upsert(sub);
+        return Ok(new { id = sub.Id });
+    }
+
+    [HttpDelete("Subscriptions/{id}")]
+    public ActionResult DeleteSubscription(Guid id) => _subStore.Remove(id) ? NoContent() : NotFound();
+
+    [HttpPost("Subscriptions/Check")]
+    public ActionResult CheckSubscriptions([FromQuery] Guid? id) =>
+        _subs.StartCheck(id) ? Accepted() : Conflict("Es läuft bereits eine Prüfung.");
+
+    // ---------- Dateinamen ----------
+
+    [HttpPost("CleanPreview")]
+    public ActionResult CleanPreview([FromBody] CleanPreviewRequest req)
+    {
+        var cfg = Plugin.Instance!.Configuration;
+        var preview = new Configuration.PluginConfiguration
+        {
+            CleanFilenames = true,
+            CleanEmojis = req.CleanEmojis ?? cfg.CleanEmojis,
+            CleanPipes = req.CleanPipes ?? cfg.CleanPipes,
+            RemovePhrases = req.RemovePhrases ?? cfg.RemovePhrases
+        };
+        return Ok(new { result = FilenameCleaner.Clean(req.Title ?? string.Empty, preview) });
+    }
+
+    // ---------- Über ----------
+
+    [HttpGet("About")]
+    public ActionResult About() => Ok(new
+    {
+        version = typeof(Plugin).Assembly.GetName().Version?.ToString() ?? "unbekannt"
+    });
 
     // ---------- Pfad prüfen ----------
 
