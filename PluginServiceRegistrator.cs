@@ -12,6 +12,8 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddSingleton<HistoryStore>();
         serviceCollection.AddSingleton<ToolManager>();
         serviceCollection.AddSingleton<DownloadService>();
+        serviceCollection.AddSingleton<SubscriptionStore>();
+        serviceCollection.AddSingleton<SubscriptionService>();
         serviceCollection.AddHostedService(sp => sp.GetRequiredService<DownloadService>());
     }
 }
