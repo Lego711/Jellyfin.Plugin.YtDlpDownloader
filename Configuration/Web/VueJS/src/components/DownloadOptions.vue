@@ -17,7 +17,7 @@ defineProps({
         </select>
       </div>
       <div class="field">
-        <label>Medientyp (bestimmt den Ordner)</label>
+        <label>Medientyp</label>
         <select v-model="o.mediaType" data-testid="opt-type">
           <option value="">Kein Typ</option>
           <option v-for="t in types" :key="t" :value="t">{{ t }}</option>
@@ -42,5 +42,11 @@ defineProps({
         <input v-model="o.customPath" type="text" placeholder="/media/youtube" />
       </div>
     </div>
+    <p v-if="o.mediaType && o.targetSel" class="muted" data-testid="type-hint">
+      Bei einem selbst gewählten Zielordner wird kein Typ-Ordner angelegt, die Datei landet direkt dort. Der Medientyp bestimmt dann nur das Dateinamen-Template.
+    </p>
+    <p v-else-if="o.mediaType" class="muted">
+      Beim Standard-Zielordner legt der Medientyp einen eigenen Unterordner an (z. B. „Serien“).
+    </p>
   </div>
 </template>

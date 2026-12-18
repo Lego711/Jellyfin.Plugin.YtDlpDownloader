@@ -121,7 +121,7 @@ onMounted(load)
       <details class="acc">
         <summary>Medientypen</summary>
         <div class="inner">
-          <p class="muted">Jeder Typ legt beim Download einen eigenen Unterordner an. Das Template ist optional.</p>
+          <p class="muted">Beim Standard-Zielordner legt jeder Typ einen eigenen Unterordner an (Spalte „Ordner“). Wählst du beim Download selbst einen Zielordner, landet die Datei direkt dort, der Typ bestimmt dann nur das Template. Das Template ist optional.</p>
           <table class="tbl" data-testid="types-table">
             <thead><tr><th>Name</th><th>Ordner</th><th>Template (optional)</th><th></th></tr></thead>
             <tbody>

@@ -254,4 +254,15 @@ describe('yt-dlp Downloader UI', () => {
     await wrapper.get('[data-testid=clean-master]').setValue(false)
     expect(wrapper.find('[data-testid=phrases]').exists()).toBe(false)
   })
+
+  it('weist darauf hin, dass bei selbst gewähltem Zielordner kein Typ-Ordner angelegt wird', async () => {
+    installMocks()
+    await mountApp()
+    expect(wrapper.find('[data-testid=type-hint]').exists()).toBe(false)
+    await wrapper.get('[data-testid=opt-type]').setValue('Serie')
+    expect(wrapper.find('[data-testid=type-hint]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('legt der Medientyp einen eigenen Unterordner an')
+    await wrapper.get('[data-testid=opt-target]').setValue('/media/filme')
+    expect(wrapper.get('[data-testid=type-hint]').text()).toContain('kein Typ-Ordner')
+  })
 })

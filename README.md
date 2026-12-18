@@ -7,7 +7,7 @@ Jellyfin-Plugin, das Videos und Audio per Suche oder URL mit **yt-dlp** herunter
 ## Funktionen
 
 - **Suche:** YouTube-Suche oder URL (Video, Playlist, andere Seiten) mit Trefferliste, Thumbnails, Mehrfachauswahl und "bereits geladen"-Markierung.
-- **Medientypen:** Film, Serie, Konzert, Musik … legen beim Download automatisch passende Unterordner an (frei konfigurierbar, plus optionaler Unterordner wie `Serienname/Staffel 01`).
+- **Medientypen:** Film, Serie, Konzert, Musik … legen beim Standard-Zielordner automatisch passende Unterordner an (frei konfigurierbar, plus optionaler Unterordner wie `Serienname/Staffel 01`). Wählst du einen Zielordner selbst aus, landet die Datei direkt dort, ohne zusätzlichen Typ-Ordner.
 - **Zielordner:** Standardordner in den Einstellungen, pro Download wählbar aus deinen Bibliotheken oder als eigener Pfad.
 - **Abos:** Kanäle und Playlists beobachten, neue Videos werden automatisch eingereiht (Filter nach Titel und Mindestlänge, Limit pro Prüfung, Prüfung alle 6 Stunden per geplanter Aufgabe).
 - **Downloads:** Warteschlange mit Fortschritt, Geschwindigkeit, Restzeit, Abbrechen, parallelen Downloads und Verlauf (erneut laden, entfernen).

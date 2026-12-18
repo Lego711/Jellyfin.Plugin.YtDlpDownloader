@@ -3325,6 +3325,13 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 	key: 0,
 	class: "field"
 }, gs = {
+	key: 0,
+	class: "muted",
+	"data-testid": "type-hint"
+}, _s = {
+	key: 1,
+	class: "muted"
+}, vs = {
 	__name: "DownloadOptions",
 	props: /*@__PURE__*/ Hr({
 		types: {
@@ -3345,68 +3352,72 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 	emits: ["update:modelValue"],
 	setup(e) {
 		let t = si(e, "modelValue");
-		return (n, r) => (W(), G("div", null, [K("div", ss, [
-			K("div", cs, [r[6] ||= K("label", null, "Format", -1), z(K("select", { "onUpdate:modelValue": r[0] ||= (e) => t.value.mode = e }, [...r[5] ||= [K("option", { value: "video" }, "Video", -1), K("option", { value: "audio" }, "Nur Audio (mp3)", -1)]], 512), [[Io, t.value.mode]])]),
-			K("div", ls, [r[8] ||= K("label", null, "Medientyp (bestimmt den Ordner)", -1), z(K("select", {
-				"onUpdate:modelValue": r[1] ||= (e) => t.value.mediaType = e,
-				"data-testid": "opt-type"
-			}, [r[7] ||= K("option", { value: "" }, "Kein Typ", -1), (W(!0), G(H, null, Ir(e.types, (e) => (W(), G("option", {
-				key: e,
-				value: e
-			}, k(e), 9, us))), 128))], 512), [[Io, t.value.mediaType]])]),
-			K("div", ds, [r[9] ||= K("label", null, "Unterordner (optional, z. B. Serienname/Staffel 01)", -1), z(K("input", {
-				"onUpdate:modelValue": r[2] ||= (e) => t.value.subFolder = e,
-				type: "text"
-			}, null, 512), [[Z, t.value.subFolder]])])
-		]), K("div", fs, [K("div", ps, [r[12] ||= K("label", null, "Zielordner", -1), z(K("select", {
-			"onUpdate:modelValue": r[3] ||= (e) => t.value.targetSel = e,
-			"data-testid": "opt-target"
-		}, [
-			r[10] ||= K("option", { value: "" }, "Standard (aus den Einstellungen)", -1),
-			(W(!0), G(H, null, Ir(e.libraries, (e) => (W(), G("option", {
-				key: e.path,
-				value: e.path
-			}, k(e.label), 9, ms))), 128)),
-			r[11] ||= K("option", { value: "__custom" }, "Eigener Pfad …", -1)
-		], 512), [[Io, t.value.targetSel]])]), t.value.targetSel === "__custom" ? (W(), G("div", hs, [r[13] ||= K("label", null, "Eigener Pfad", -1), z(K("input", {
-			"onUpdate:modelValue": r[4] ||= (e) => t.value.customPath = e,
-			type: "text",
-			placeholder: "/media/youtube"
-		}, null, 512), [[Z, t.value.customPath]])])) : Y("", !0)])]));
+		return (n, r) => (W(), G("div", null, [
+			K("div", ss, [
+				K("div", cs, [r[6] ||= K("label", null, "Format", -1), z(K("select", { "onUpdate:modelValue": r[0] ||= (e) => t.value.mode = e }, [...r[5] ||= [K("option", { value: "video" }, "Video", -1), K("option", { value: "audio" }, "Nur Audio (mp3)", -1)]], 512), [[Io, t.value.mode]])]),
+				K("div", ls, [r[8] ||= K("label", null, "Medientyp", -1), z(K("select", {
+					"onUpdate:modelValue": r[1] ||= (e) => t.value.mediaType = e,
+					"data-testid": "opt-type"
+				}, [r[7] ||= K("option", { value: "" }, "Kein Typ", -1), (W(!0), G(H, null, Ir(e.types, (e) => (W(), G("option", {
+					key: e,
+					value: e
+				}, k(e), 9, us))), 128))], 512), [[Io, t.value.mediaType]])]),
+				K("div", ds, [r[9] ||= K("label", null, "Unterordner (optional, z. B. Serienname/Staffel 01)", -1), z(K("input", {
+					"onUpdate:modelValue": r[2] ||= (e) => t.value.subFolder = e,
+					type: "text"
+				}, null, 512), [[Z, t.value.subFolder]])])
+			]),
+			K("div", fs, [K("div", ps, [r[12] ||= K("label", null, "Zielordner", -1), z(K("select", {
+				"onUpdate:modelValue": r[3] ||= (e) => t.value.targetSel = e,
+				"data-testid": "opt-target"
+			}, [
+				r[10] ||= K("option", { value: "" }, "Standard (aus den Einstellungen)", -1),
+				(W(!0), G(H, null, Ir(e.libraries, (e) => (W(), G("option", {
+					key: e.path,
+					value: e.path
+				}, k(e.label), 9, ms))), 128)),
+				r[11] ||= K("option", { value: "__custom" }, "Eigener Pfad …", -1)
+			], 512), [[Io, t.value.targetSel]])]), t.value.targetSel === "__custom" ? (W(), G("div", hs, [r[13] ||= K("label", null, "Eigener Pfad", -1), z(K("input", {
+				"onUpdate:modelValue": r[4] ||= (e) => t.value.customPath = e,
+				type: "text",
+				placeholder: "/media/youtube"
+			}, null, 512), [[Z, t.value.customPath]])])) : Y("", !0)]),
+			t.value.mediaType && t.value.targetSel ? (W(), G("p", gs, " Bei einem selbst gewählten Zielordner wird kein Typ-Ordner angelegt, die Datei landet direkt dort. Der Medientyp bestimmt dann nur das Dateinamen-Template. ")) : t.value.mediaType ? (W(), G("p", _s, " Beim Standard-Zielordner legt der Medientyp einen eigenen Unterordner an (z. B. „Serien“). ")) : Y("", !0)
+		]));
 	}
-}, _s = { class: "card" }, vs = { class: "row" }, ys = {
+}, ys = { class: "card" }, bs = { class: "row" }, xs = {
 	class: "field",
 	style: { flex: "3 1 280px" }
-}, bs = {
+}, Ss = {
 	key: 0,
 	class: "field",
 	style: { flex: "0 1 120px" }
-}, xs = ["disabled"], Ss = {
+}, Cs = ["disabled"], ws = {
 	key: 0,
 	class: "spin"
-}, Cs = { class: "card" }, ws = {
+}, Ts = { class: "card" }, Es = {
 	key: 0,
 	class: "msg err",
 	"data-testid": "search-error"
-}, Ts = {
+}, Ds = {
 	key: 1,
 	class: "msg okm"
-}, Es = {
+}, Os = {
 	key: 2,
 	class: "card"
-}, Ds = { class: "head" }, Os = { style: { margin: "0" } }, ks = {
+}, ks = { class: "head" }, As = { style: { margin: "0" } }, js = {
 	key: 0,
 	class: "row"
-}, As = ["disabled"], js = {
+}, Ms = ["disabled"], Ns = {
 	key: 0,
 	class: "empty"
-}, Ms = ["checked", "onChange"], Ns = ["src"], Ps = {
+}, Ps = ["checked", "onChange"], Fs = ["src"], Is = {
 	key: 1,
 	class: "thumb"
-}, Fs = { class: "body" }, Is = { class: "title" }, Ls = { class: "muted" }, Rs = {
+}, Ls = { class: "body" }, Rs = { class: "title" }, zs = { class: "muted" }, Bs = {
 	key: 0,
 	class: "badge ok"
-}, zs = { class: "acts" }, Bs = ["onClick"], Vs = ["href"], Hs = {
+}, Vs = { class: "acts" }, Hs = ["onClick"], Us = ["href"], Ws = {
 	__name: "SearchTab",
 	props: {
 		types: {
@@ -3465,15 +3476,15 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 		}
 		let _ = Ba(() => c.value.filter((e) => l.value.includes(e.url)));
 		return (t, v) => (W(), G("div", null, [
-			K("div", _s, [
+			K("div", ys, [
 				v[9] ||= K("h2", null, "Suche", -1),
-				K("div", vs, [K("div", ys, [v[6] ||= K("label", null, "Suchbegriff (YouTube) oder URL (Video, Playlist, andere Seite)", -1), z(K("input", {
+				K("div", bs, [K("div", xs, [v[6] ||= K("label", null, "Suchbegriff (YouTube) oder URL (Video, Playlist, andere Seite)", -1), z(K("input", {
 					"onUpdate:modelValue": v[0] ||= (e) => r.value = e,
 					type: "text",
 					"data-testid": "search-input",
 					placeholder: "z. B. Dokumentation oder https://www.youtube.com/watch?v=…",
 					onKeyup: Go(p, ["enter"])
-				}, null, 544), [[Z, r.value]])]), f.value ? Y("", !0) : (W(), G("div", bs, [v[8] ||= K("label", null, "Treffer", -1), z(K("select", { "onUpdate:modelValue": v[1] ||= (e) => i.value = e }, [...v[7] ||= [
+				}, null, 544), [[Z, r.value]])]), f.value ? Y("", !0) : (W(), G("div", Ss, [v[8] ||= K("label", null, "Treffer", -1), z(K("select", { "onUpdate:modelValue": v[1] ||= (e) => i.value = e }, [...v[7] ||= [
 					K("option", { value: 10 }, "10", -1),
 					K("option", { value: 20 }, "20", -1),
 					K("option", { value: 30 }, "30", -1)
@@ -3488,9 +3499,9 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 					disabled: a.value || !r.value.trim(),
 					"data-testid": "search-btn",
 					onClick: p
-				}, [a.value ? (W(), G("span", Ss)) : Y("", !0), J(" " + k(f.value ? "URL laden" : "Suche starten"), 1)], 8, xs)
+				}, [a.value ? (W(), G("span", ws)) : Y("", !0), J(" " + k(f.value ? "URL laden" : "Suche starten"), 1)], 8, Cs)
 			]),
-			K("div", Cs, [v[10] ||= K("h2", null, "Download-Optionen", -1), q(gs, {
+			K("div", Ts, [v[10] ||= K("h2", null, "Download-Optionen", -1), q(vs, {
 				modelValue: d.value,
 				"onUpdate:modelValue": v[2] ||= (e) => d.value = e,
 				types: e.types,
@@ -3500,8 +3511,8 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				"types",
 				"libraries"
 			])]),
-			o.value ? (W(), G("p", ws, k(o.value), 1)) : Y("", !0),
-			s.value ? (W(), G("p", Ts, [J(k(s.value) + " ", 1), K("a", {
+			o.value ? (W(), G("p", Es, k(o.value), 1)) : Y("", !0),
+			s.value ? (W(), G("p", Ds, [J(k(s.value) + " ", 1), K("a", {
 				href: "#",
 				style: {
 					color: "inherit",
@@ -3509,16 +3520,16 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				},
 				onClick: v[3] ||= Uo((e) => n("go", "downloads"), ["prevent"])
 			}, "Zu den Downloads")])) : Y("", !0),
-			u.value ? (W(), G("div", Es, [
-				K("div", Ds, [K("h2", Os, "Ergebnisse (" + k(c.value.length) + ")", 1), c.value.length ? (W(), G("div", ks, [K("button", {
+			u.value ? (W(), G("div", Os, [
+				K("div", ks, [K("h2", As, "Ergebnisse (" + k(c.value.length) + ")", 1), c.value.length ? (W(), G("div", js, [K("button", {
 					class: "btn sm",
 					onClick: g
 				}, k(l.value.length === c.value.length ? "Auswahl aufheben" : "Alle auswählen"), 1), K("button", {
 					class: "btn sm primary",
 					disabled: !l.value.length,
 					onClick: v[4] ||= (e) => m(_.value)
-				}, "Auswahl herunterladen (" + k(l.value.length) + ")", 9, As)])) : Y("", !0)]),
-				c.value.length ? Y("", !0) : (W(), G("div", js, "Keine Treffer.")),
+				}, "Auswahl herunterladen (" + k(l.value.length) + ")", 9, Ms)])) : Y("", !0)]),
+				c.value.length ? Y("", !0) : (W(), G("div", Ns, "Keine Treffer.")),
 				(W(!0), G(H, null, Ir(c.value, (e) => (W(), G("div", {
 					key: e.url,
 					class: "res",
@@ -3528,7 +3539,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						type: "checkbox",
 						checked: l.value.includes(e.url),
 						onChange: (t) => h(e.url)
-					}, null, 40, Ms),
+					}, null, 40, Ps),
 					e.thumbnail ? (W(), G("img", {
 						key: 0,
 						class: "thumb",
@@ -3537,65 +3548,65 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						loading: "lazy",
 						alt: "",
 						onError: v[5] ||= (e) => e.target.style.visibility = "hidden"
-					}, null, 40, Ns)) : (W(), G("div", Ps)),
-					K("div", Fs, [
-						K("div", Is, k(e.title), 1),
-						K("div", Ls, k([
+					}, null, 40, Fs)) : (W(), G("div", Is)),
+					K("div", Ls, [
+						K("div", Rs, k(e.title), 1),
+						K("div", zs, k([
 							e.channel,
 							$t(rs)(e.duration),
 							e.site
 						].filter(Boolean).join(" | ")), 1),
-						e.downloaded ? (W(), G("span", Rs, "bereits geladen")) : Y("", !0)
+						e.downloaded ? (W(), G("span", Bs, "bereits geladen")) : Y("", !0)
 					]),
-					K("div", zs, [K("button", {
+					K("div", Vs, [K("button", {
 						class: "btn icon",
 						title: "Herunterladen",
 						"data-testid": "dl-btn",
 						onClick: (t) => m([e])
-					}, "⬇", 8, Bs), K("a", {
+					}, "⬇", 8, Hs), K("a", {
 						class: "btn icon",
 						title: "Im Browser öffnen",
 						href: e.url,
 						target: "_blank",
 						rel: "noopener noreferrer",
 						style: { "text-decoration": "none" }
-					}, "↗", 8, Vs)])
+					}, "↗", 8, Us)])
 				]))), 128))
 			])) : Y("", !0)
 		]));
 	}
-}, Us = {
+}, Gs = {
 	key: 0,
 	class: "msg err"
-}, Ws = { class: "card" }, Gs = {
+}, Ks = { class: "card" }, qs = {
 	key: 0,
 	class: "empty",
 	"data-testid": "no-jobs"
-}, Ks = { class: "top" }, qs = { class: "name" }, Js = { class: "muted" }, Ys = { key: 0 }, Xs = { key: 1 }, Zs = { key: 2 }, Qs = {
+}, Js = { class: "top" }, Ys = { class: "name" }, Xs = { class: "muted" }, Zs = { key: 0 }, Qs = { key: 1 }, $s = { key: 2 }, ec = {
 	class: "row",
 	style: {
 		"flex-wrap": "nowrap",
 		"align-items": "center"
 	}
-}, $s = ["onClick"], ec = {
+}, tc = ["onClick"], nc = {
 	key: 0,
 	class: "bar"
-}, tc = {
+}, rc = {
 	key: 1,
 	class: "msg err"
-}, nc = { class: "card" }, rc = { class: "head" }, ic = {
+}, ic = { class: "card" }, ac = { class: "head" }, oc = {
 	key: 0,
 	class: "empty"
-}, ac = { class: "top" }, oc = { class: "name" }, sc = { class: "muted" }, cc = { key: 0 }, lc = {
+}, sc = { class: "top" }, cc = { class: "name" }, lc = { class: "muted" }, uc = { key: 0 }, dc = {
 	class: "row",
 	style: {
 		"flex-wrap": "nowrap",
 		"align-items": "center"
 	}
-}, uc = ["onClick"], dc = ["onClick"], fc = {
+}, fc = ["onClick"], pc = ["onClick"], mc = {
 	key: 0,
 	class: "msg err"
-}, pc = {
+}, hc = {
 	__name: "DownloadsTab",
 	setup(e) {
 		let t = /* @__PURE__ */ L([]), n = /* @__PURE__ */ L([]), r = /* @__PURE__ */ L(""), i = null, a = -1, o = {
@@ -3669,91 +3680,91 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 		return Er(() => {
 			c(), l();
 		}), Ar(() => clearTimeout(i)), (e, i) => (W(), G("div", null, [
-			r.value ? (W(), G("p", Us, k(r.value), 1)) : Y("", !0),
-			K("div", Ws, [
+			r.value ? (W(), G("p", Gs, k(r.value), 1)) : Y("", !0),
+			K("div", Ks, [
 				i[0] ||= K("h2", null, "Aktive Downloads", -1),
 				i[1] ||= K("p", { class: "muted" }, "Laufende und wartende Downloads. Die Liste aktualisiert sich automatisch.", -1),
-				t.value.length ? Y("", !0) : (W(), G("div", Gs, "Keine Downloads in der Warteschlange.")),
+				t.value.length ? Y("", !0) : (W(), G("div", qs, "Keine Downloads in der Warteschlange.")),
 				(W(!0), G(H, null, Ir(t.value, (e) => (W(), G("div", {
 					key: e.id,
 					class: "job",
 					"data-testid": "job"
 				}, [
-					K("div", Ks, [K("div", null, [K("div", qs, k(e.title), 1), K("div", Js, [
+					K("div", Js, [K("div", null, [K("div", Ys, k(e.title), 1), K("div", Xs, [
 						J(k(e.mode === "audio" ? "Audio" : "Video"), 1),
-						e.folder ? (W(), G("span", Ys, " · " + k(e.folder), 1)) : Y("", !0),
-						e.state === "Running" && e.speed ? (W(), G("span", Xs, " · " + k(e.speed), 1)) : Y("", !0),
-						e.state === "Running" && e.eta ? (W(), G("span", Zs, " · noch " + k(e.eta), 1)) : Y("", !0)
-					])]), K("div", Qs, [K("span", { class: O(["badge", s[e.state]]) }, k(o[e.state] || e.state), 3), e.state === "Queued" || e.state === "Running" ? (W(), G("button", {
+						e.folder ? (W(), G("span", Zs, " · " + k(e.folder), 1)) : Y("", !0),
+						e.state === "Running" && e.speed ? (W(), G("span", Qs, " · " + k(e.speed), 1)) : Y("", !0),
+						e.state === "Running" && e.eta ? (W(), G("span", $s, " · noch " + k(e.eta), 1)) : Y("", !0)
+					])]), K("div", ec, [K("span", { class: O(["badge", s[e.state]]) }, k(o[e.state] || e.state), 3), e.state === "Queued" || e.state === "Running" ? (W(), G("button", {
 						key: 0,
 						class: "btn sm danger",
 						onClick: (t) => u(e.id)
-					}, "Abbrechen", 8, $s)) : Y("", !0)])]),
-					e.state === "Running" ? (W(), G("div", ec, [K("div", { style: fe({ width: Math.min(100, e.progress || 0) + "%" }) }, null, 4)])) : Y("", !0),
-					e.error ? (W(), G("p", tc, k(e.error), 1)) : Y("", !0)
+					}, "Abbrechen", 8, tc)) : Y("", !0)])]),
+					e.state === "Running" ? (W(), G("div", nc, [K("div", { style: fe({ width: Math.min(100, e.progress || 0) + "%" }) }, null, 4)])) : Y("", !0),
+					e.error ? (W(), G("p", rc, k(e.error), 1)) : Y("", !0)
 				]))), 128))
 			]),
-			K("div", nc, [
-				K("div", rc, [i[2] ||= K("h2", { style: { margin: "0" } }, "Verlauf", -1), n.value.length ? (W(), G("button", {
+			K("div", ic, [
+				K("div", ac, [i[2] ||= K("h2", { style: { margin: "0" } }, "Verlauf", -1), n.value.length ? (W(), G("button", {
 					key: 0,
 					class: "btn sm",
 					onClick: f
 				}, "Verlauf leeren")) : Y("", !0)]),
-				n.value.length ? Y("", !0) : (W(), G("div", ic, "Noch keine abgeschlossenen Downloads.")),
+				n.value.length ? Y("", !0) : (W(), G("div", oc, "Noch keine abgeschlossenen Downloads.")),
 				(W(!0), G(H, null, Ir(n.value, (e) => (W(), G("div", {
 					key: e.id,
 					class: "job",
 					"data-testid": "history"
-				}, [K("div", ac, [K("div", null, [K("div", oc, k(e.title), 1), K("div", sc, [
+				}, [K("div", sc, [K("div", null, [K("div", cc, k(e.title), 1), K("div", lc, [
 					J(k($t(is)(e.finished)), 1),
-					e.mediaType ? (W(), G("span", cc, " · " + k(e.mediaType), 1)) : Y("", !0),
+					e.mediaType ? (W(), G("span", uc, " · " + k(e.mediaType), 1)) : Y("", !0),
 					J(" · " + k(e.folder), 1)
-				])]), K("div", lc, [
+				])]), K("div", dc, [
 					K("span", { class: O(["badge", e.state === "Done" ? "ok" : "bad"]) }, k(o[e.state] || e.state), 3),
 					K("button", {
 						class: "btn sm",
 						title: "Erneut herunterladen",
 						onClick: (t) => p(e)
-					}, "Erneut", 8, uc),
+					}, "Erneut", 8, fc),
 					K("button", {
 						class: "btn icon",
 						title: "Aus Verlauf entfernen",
 						onClick: (t) => d(e.id)
-					}, "✕", 8, dc)
-				])]), e.error ? (W(), G("p", fc, k(e.error), 1)) : Y("", !0)]))), 128))
+					}, "✕", 8, pc)
+				])]), e.error ? (W(), G("p", mc, k(e.error), 1)) : Y("", !0)]))), 128))
 			])
 		]));
 	}
-}, mc = {
+}, gc = {
 	key: 0,
 	class: "muted"
-}, hc = {
+}, _c = {
 	key: 1,
 	class: "tbl",
 	"data-testid": "tools-table"
-}, gc = { class: "muted" }, _c = { key: 0 }, vc = {
+}, vc = { class: "muted" }, yc = { key: 0 }, bc = {
 	key: 0,
 	class: "badge bad"
-}, yc = {
+}, xc = {
 	key: 1,
 	class: "badge warn"
-}, bc = {
+}, Sc = {
 	key: 2,
 	class: "badge ok"
-}, xc = {
+}, Cc = {
 	key: 2,
 	class: "msg info",
 	"data-testid": "tools-msg"
-}, Sc = {
+}, wc = {
 	key: 0,
 	class: "spin"
-}, Cc = {
+}, Tc = {
 	key: 3,
 	class: "msg err"
-}, wc = {
+}, Ec = {
 	class: "row",
 	style: { "margin-top": ".6rem" }
-}, Tc = ["disabled"], Ec = ["disabled"], Dc = ["disabled"], Oc = {
+}, Dc = ["disabled"], Oc = ["disabled"], kc = ["disabled"], Ac = {
 	__name: "ToolsPanel",
 	props: { showFfmpeg: {
 		type: Boolean,
@@ -3785,37 +3796,37 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			l = !0, setTimeout(() => u(!1), 600);
 		}
 		return Er(() => u(!1)), Ar(() => clearTimeout(c)), t({ load: u }), (e, t) => (W(), G("div", null, [
-			o.value ? (W(), G("div", mc, [...t[3] ||= [K("span", { class: "spin" }, null, -1), J(" Lade Tool-Status …", -1)]])) : (W(), G("table", hc, [t[4] ||= K("thead", null, [K("tr", null, [
+			o.value ? (W(), G("div", gc, [...t[3] ||= [K("span", { class: "spin" }, null, -1), J(" Lade Tool-Status …", -1)]])) : (W(), G("table", _c, [t[4] ||= K("thead", null, [K("tr", null, [
 				K("th", null, "Tool"),
 				K("th", null, "Installiert"),
 				K("th", null, "Neueste"),
 				K("th")
 			])], -1), K("tbody", null, [(W(!0), G(H, null, Ir(a.value.tools, (e) => (W(), G("tr", { key: e.name }, [
-				K("td", null, [K("strong", null, k(e.name), 1), K("div", gc, [J(k(e.path), 1), e.managed ? (W(), G("span", _c, " · vom Plugin")) : Y("", !0)])]),
+				K("td", null, [K("strong", null, k(e.name), 1), K("div", vc, [J(k(e.path), 1), e.managed ? (W(), G("span", yc, " · vom Plugin")) : Y("", !0)])]),
 				K("td", null, k(e.installed || "nicht gefunden"), 1),
 				K("td", null, k(e.latest || "–"), 1),
-				K("td", null, [!e.installed && e.name !== "ffmpeg" ? (W(), G("span", vc, "fehlt")) : e.updateAvailable ? (W(), G("span", yc, "Update")) : e.installed ? (W(), G("span", bc, "OK")) : Y("", !0)])
+				K("td", null, [!e.installed && e.name !== "ffmpeg" ? (W(), G("span", bc, "fehlt")) : e.updateAvailable ? (W(), G("span", xc, "Update")) : e.installed ? (W(), G("span", Sc, "OK")) : Y("", !0)])
 			]))), 128))])])),
-			a.value.message ? (W(), G("p", xc, [a.value.busy ? (W(), G("span", Sc)) : Y("", !0), J(" " + k(a.value.message), 1)])) : Y("", !0),
-			s.value ? (W(), G("p", Cc, k(s.value), 1)) : Y("", !0),
-			K("div", wc, [
+			a.value.message ? (W(), G("p", Cc, [a.value.busy ? (W(), G("span", wc)) : Y("", !0), J(" " + k(a.value.message), 1)])) : Y("", !0),
+			s.value ? (W(), G("p", Tc, k(s.value), 1)) : Y("", !0),
+			K("div", Ec, [
 				K("button", {
 					class: "btn",
 					disabled: a.value.busy,
 					onClick: t[0] ||= (e) => u(!0)
-				}, "Auf Updates prüfen", 8, Tc),
+				}, "Auf Updates prüfen", 8, Dc),
 				K("button", {
 					class: "btn primary",
 					disabled: a.value.busy,
 					"data-testid": "btn-install",
 					onClick: t[1] ||= (e) => d(["yt-dlp", "deno"], !1)
-				}, " yt-dlp + deno installieren/aktualisieren ", 8, Ec),
+				}, " yt-dlp + deno installieren/aktualisieren ", 8, Oc),
 				r.showFfmpeg ? (W(), G("button", {
 					key: 0,
 					class: "btn",
 					disabled: a.value.busy,
 					onClick: t[2] ||= (e) => d(["ffmpeg"], !1)
-				}, "ffmpeg herunterladen (optional)", 8, Dc)) : Y("", !0)
+				}, "ffmpeg herunterladen (optional)", 8, kc)) : Y("", !0)
 			]),
 			t[5] ||= K("p", { class: "muted" }, [
 				J("Ohne eigenes ffmpeg wird das ffmpeg von Jellyfin benutzt. Der ffmpeg-Download braucht "),
@@ -3824,7 +3835,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			], -1)
 		]));
 	}
-}, kc = { class: "field" }, Ac = ["value"], jc = { class: "field" }, Mc = ["disabled"], Nc = {
+}, jc = { class: "field" }, Mc = ["value"], Nc = { class: "field" }, Pc = ["disabled"], Fc = {
 	__name: "PathPicker",
 	props: /*@__PURE__*/ Hr({ libraries: {
 		type: Array,
@@ -3855,15 +3866,15 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			i.value = !1;
 		}
 		return (s, c) => (W(), G("div", null, [
-			K("div", kc, [c[3] ||= K("label", null, "Aus Bibliothek wählen", -1), z(K("select", {
+			K("div", jc, [c[3] ||= K("label", null, "Aus Bibliothek wählen", -1), z(K("select", {
 				"onUpdate:modelValue": c[0] ||= (e) => n.value = e,
 				"data-testid": "lib-pick",
 				onChange: a
 			}, [c[2] ||= K("option", { value: "" }, "– Bibliothek wählen –", -1), (W(!0), G(H, null, Ir(e.libraries, (e) => (W(), G("option", {
 				key: e.path,
 				value: e.path
-			}, k(e.label), 9, Ac))), 128))], 544), [[Io, n.value]])]),
-			K("div", jc, [c[4] ||= K("label", null, "Pfad (absolut, z. B. /media/youtube)", -1), z(K("input", {
+			}, k(e.label), 9, Mc))), 128))], 544), [[Io, n.value]])]),
+			K("div", Nc, [c[4] ||= K("label", null, "Pfad (absolut, z. B. /media/youtube)", -1), z(K("input", {
 				"onUpdate:modelValue": c[1] ||= (e) => t.value = e,
 				type: "text",
 				"data-testid": "path-input"
@@ -3872,51 +3883,51 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				class: "btn sm",
 				disabled: i.value || !t.value,
 				onClick: o
-			}, "Schreibrechte prüfen", 8, Mc),
+			}, "Schreibrechte prüfen", 8, Pc),
 			r.value ? (W(), G("p", {
 				key: 0,
 				class: O(["msg", r.value.ok ? "okm" : "err"])
 			}, k(r.value.message), 3)) : Y("", !0)
 		]));
 	}
-}, Pc = {
+}, Ic = {
 	class: "card",
 	style: { padding: ".4rem 1rem 1rem" }
-}, Fc = {
+}, Lc = {
 	key: 0,
 	class: "empty"
-}, Ic = {
+}, Rc = {
 	key: 1,
 	class: "msg err"
-}, Lc = {
+}, zc = {
 	class: "acc",
 	open: ""
-}, Rc = { class: "inner" }, zc = { class: "chk" }, Bc = { class: "chk" }, Vc = {
+}, Bc = { class: "inner" }, Vc = { class: "chk" }, Hc = { class: "chk" }, Uc = {
 	class: "row",
 	style: { "margin-top": "1rem" }
-}, Hc = { class: "field" }, Uc = { class: "field" }, Wc = {
+}, Wc = { class: "field" }, Gc = { class: "field" }, Kc = {
 	class: "acc",
 	open: ""
-}, Gc = { class: "inner" }, Kc = {
+}, qc = { class: "inner" }, Jc = {
 	class: "field",
 	style: { "margin-top": "1rem" }
-}, qc = { class: "acc" }, Jc = { class: "inner" }, Yc = {
+}, Yc = { class: "acc" }, Xc = { class: "inner" }, Zc = {
 	class: "tbl",
 	"data-testid": "types-table"
-}, Xc = ["onUpdate:modelValue"], Zc = ["onUpdate:modelValue"], Qc = ["onUpdate:modelValue"], $c = ["onClick"], el = { class: "acc" }, tl = { class: "inner" }, nl = { class: "chk" }, rl = { class: "chk" }, il = { class: "chk" }, al = { class: "field" }, ol = { class: "field" }, sl = {
+}, Qc = ["onUpdate:modelValue"], $c = ["onUpdate:modelValue"], el = ["onUpdate:modelValue"], tl = ["onClick"], nl = { class: "acc" }, rl = { class: "inner" }, il = { class: "chk" }, al = { class: "chk" }, ol = { class: "chk" }, sl = { class: "field" }, cl = { class: "field" }, ll = {
 	key: 0,
 	class: "msg okm",
 	"data-testid": "preview-result"
-}, cl = {
+}, ul = {
 	key: 1,
 	class: "msg err"
-}, ll = { class: "acc" }, ul = { class: "inner" }, dl = { class: "row" }, fl = { class: "field" }, pl = { class: "field" }, ml = { class: "field" }, hl = { class: "chk" }, gl = { class: "chk" }, _l = {
+}, dl = { class: "acc" }, fl = { class: "inner" }, pl = { class: "row" }, ml = { class: "field" }, hl = { class: "field" }, gl = { class: "field" }, _l = { class: "chk" }, vl = { class: "chk" }, yl = {
 	key: 0,
 	class: "field"
-}, vl = { class: "chk" }, yl = { class: "foot" }, bl = {
+}, bl = { class: "chk" }, xl = { class: "foot" }, Sl = {
 	key: 0,
 	class: "badge ok"
-}, xl = ["disabled"], Sl = {
+}, Cl = ["disabled"], wl = {
 	__name: "SettingsTab",
 	props: { libraries: {
 		type: Array,
@@ -3990,36 +4001,36 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			}
 			s.value = !1;
 		}
-		return Er(d), (t, n) => (W(), G("div", Pc, [
-			!r.value && !a.value ? (W(), G("div", Fc, [...n[18] ||= [K("span", { class: "spin" }, null, -1)]])) : Y("", !0),
-			a.value ? (W(), G("p", Ic, k(a.value), 1)) : Y("", !0),
+		return Er(d), (t, n) => (W(), G("div", Ic, [
+			!r.value && !a.value ? (W(), G("div", Lc, [...n[18] ||= [K("span", { class: "spin" }, null, -1)]])) : Y("", !0),
+			a.value ? (W(), G("p", Rc, k(a.value), 1)) : Y("", !0),
 			r.value ? (W(), G(H, { key: 2 }, [
-				K("details", Lc, [n[23] ||= K("summary", null, "Tools (yt-dlp, deno, ffmpeg)", -1), K("div", Rc, [
-					K("label", zc, [z(K("input", {
+				K("details", zc, [n[23] ||= K("summary", null, "Tools (yt-dlp, deno, ffmpeg)", -1), K("div", Bc, [
+					K("label", Vc, [z(K("input", {
 						"onUpdate:modelValue": n[0] ||= (e) => r.value.UseManagedTools = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.UseManagedTools]]), n[19] ||= K("span", null, [J("Vom Plugin verwaltete Tools verwenden"), K("small", null, "Installiert und aktualisiert die Tools im Jellyfin-Datenordner.")], -1)]),
-					K("label", Bc, [z(K("input", {
+					K("label", Hc, [z(K("input", {
 						"onUpdate:modelValue": n[1] ||= (e) => r.value.AutoUpdateTools = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.AutoUpdateTools]]), n[20] ||= K("span", null, [J("yt-dlp und deno täglich automatisch aktualisieren"), K("small", null, "Geplante Aufgabe unter Dashboard → Geplante Aufgaben.")], -1)]),
-					q(Oc),
-					K("div", Vc, [K("div", Hc, [n[21] ||= K("label", null, "Pfad zu yt-dlp (Fallback)", -1), z(K("input", {
+					q(Ac),
+					K("div", Uc, [K("div", Wc, [n[21] ||= K("label", null, "Pfad zu yt-dlp (Fallback)", -1), z(K("input", {
 						"onUpdate:modelValue": n[2] ||= (e) => r.value.YtDlpPath = e,
 						type: "text"
-					}, null, 512), [[Z, r.value.YtDlpPath]])]), K("div", Uc, [n[22] ||= K("label", null, "Pfad zu ffmpeg (leer = ffmpeg von Jellyfin)", -1), z(K("input", {
+					}, null, 512), [[Z, r.value.YtDlpPath]])]), K("div", Gc, [n[22] ||= K("label", null, "Pfad zu ffmpeg (leer = ffmpeg von Jellyfin)", -1), z(K("input", {
 						"onUpdate:modelValue": n[3] ||= (e) => r.value.FfmpegPath = e,
 						type: "text"
 					}, null, 512), [[Z, r.value.FfmpegPath]])])])
 				])]),
-				K("details", Wc, [n[27] ||= K("summary", null, "Pfade", -1), K("div", Gc, [
+				K("details", Kc, [n[27] ||= K("summary", null, "Pfade", -1), K("div", qc, [
 					n[26] ||= K("h3", null, "Standard-Zielordner", -1),
-					q(Nc, {
+					q(Fc, {
 						modelValue: r.value.DownloadPath,
 						"onUpdate:modelValue": n[4] ||= (e) => r.value.DownloadPath = e,
 						libraries: e.libraries
 					}, null, 8, ["modelValue", "libraries"]),
-					K("div", Kc, [
+					K("div", Jc, [
 						n[24] ||= K("label", null, "Standard-Dateinamen-Template (yt-dlp)", -1),
 						z(K("input", {
 							"onUpdate:modelValue": n[5] ||= (e) => r.value.OutputTemplate = e,
@@ -4028,9 +4039,9 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						n[25] ||= K("p", { class: "muted" }, "Gilt, wenn ein Medientyp kein eigenes Template hat.", -1)
 					])
 				])]),
-				K("details", qc, [n[30] ||= K("summary", null, "Medientypen", -1), K("div", Jc, [
-					n[29] ||= K("p", { class: "muted" }, "Jeder Typ legt beim Download einen eigenen Unterordner an. Das Template ist optional.", -1),
-					K("table", Yc, [n[28] ||= K("thead", null, [K("tr", null, [
+				K("details", Yc, [n[30] ||= K("summary", null, "Medientypen", -1), K("div", Xc, [
+					n[29] ||= K("p", { class: "muted" }, "Beim Standard-Zielordner legt jeder Typ einen eigenen Unterordner an (Spalte „Ordner“). Wählst du beim Download selbst einen Zielordner, landet die Datei direkt dort, der Typ bestimmt dann nur das Template. Das Template ist optional.", -1),
+					K("table", Zc, [n[28] ||= K("thead", null, [K("tr", null, [
 						K("th", null, "Name"),
 						K("th", null, "Ordner"),
 						K("th", null, "Template (optional)"),
@@ -4039,21 +4050,21 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						K("td", null, [z(K("input", {
 							"onUpdate:modelValue": (t) => e.name = t,
 							type: "text"
-						}, null, 8, Xc), [[Z, e.name]])]),
+						}, null, 8, Qc), [[Z, e.name]])]),
 						K("td", null, [z(K("input", {
 							"onUpdate:modelValue": (t) => e.folder = t,
 							type: "text"
-						}, null, 8, Zc), [[Z, e.folder]])]),
+						}, null, 8, $c), [[Z, e.folder]])]),
 						K("td", null, [z(K("input", {
 							"onUpdate:modelValue": (t) => e.template = t,
 							type: "text",
 							placeholder: "%(uploader)s/%(title)s [%(id)s].%(ext)s"
-						}, null, 8, Qc), [[Z, e.template]])]),
+						}, null, 8, el), [[Z, e.template]])]),
 						K("td", null, [K("button", {
 							class: "btn icon",
 							title: "Entfernen",
 							onClick: (e) => m(t)
-						}, "✕", 8, $c)])
+						}, "✕", 8, tl)])
 					]))), 128))])]),
 					K("button", {
 						class: "btn sm",
@@ -4061,20 +4072,20 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						onClick: p
 					}, "+ Typ hinzufügen")
 				])]),
-				K("details", el, [n[38] ||= K("summary", null, "Dateinamen", -1), K("div", tl, [K("label", nl, [z(K("input", {
+				K("details", nl, [n[38] ||= K("summary", null, "Dateinamen", -1), K("div", rl, [K("label", il, [z(K("input", {
 					"onUpdate:modelValue": n[6] ||= (e) => r.value.CleanFilenames = e,
 					type: "checkbox",
 					"data-testid": "clean-master"
 				}, null, 512), [[Po, r.value.CleanFilenames]]), n[31] ||= K("span", null, [J("Dateinamen bereinigen"), K("small", null, "Entfernt störende Teile aus Titeln, bevor die Datei angelegt wird. Gilt auch für den Titel in den Metadaten.")], -1)]), r.value.CleanFilenames ? (W(), G(H, { key: 0 }, [
-					K("label", rl, [z(K("input", {
+					K("label", al, [z(K("input", {
 						"onUpdate:modelValue": n[7] ||= (e) => r.value.CleanEmojis = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.CleanEmojis]]), n[32] ||= K("span", null, [J("Emojis und Sonderzeichen entfernen"), K("small", null, "Zum Beispiel 🎬 ★ ™ ® ©.")], -1)]),
-					K("label", il, [z(K("input", {
+					K("label", ol, [z(K("input", {
 						"onUpdate:modelValue": n[8] ||= (e) => r.value.CleanPipes = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.CleanPipes]]), n[33] ||= K("span", null, [J("Senkrechte Striche (|) ersetzen"), K("small", null, "„Titel | Kanal“ wird zu „Titel - Kanal“.")], -1)]),
-					K("div", al, [
+					K("div", sl, [
 						n[34] ||= K("label", null, "Zu entfernende Wörter und Phrasen (eine pro Zeile)", -1),
 						z(K("textarea", {
 							"onUpdate:modelValue": n[9] ||= (e) => r.value.RemovePhrases = e,
@@ -4084,7 +4095,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						n[35] ||= K("p", { class: "muted" }, "Groß-/Kleinschreibung ist egal, es werden nur ganze Wörter entfernt („HD“ trifft nicht „HDR“). Leere Klammern und doppelte Trennstriche räumt das Plugin selbst auf.", -1)
 					]),
 					n[36] ||= K("h3", null, "Vorschau", -1),
-					K("div", ol, [z(K("input", {
+					K("div", cl, [z(K("input", {
 						"onUpdate:modelValue": n[10] ||= (e) => c.value = e,
 						type: "text",
 						"data-testid": "sample"
@@ -4094,13 +4105,13 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						"data-testid": "preview-btn",
 						onClick: f
 					}, "Vorschau anzeigen"),
-					l.value ? (W(), G("p", sl, k(l.value), 1)) : Y("", !0),
-					u.value ? (W(), G("p", cl, k(u.value), 1)) : Y("", !0),
+					l.value ? (W(), G("p", ll, k(l.value), 1)) : Y("", !0),
+					u.value ? (W(), G("p", ul, k(u.value), 1)) : Y("", !0),
 					n[37] ||= K("p", { class: "muted" }, "Die Vorschau nutzt die Einstellungen aus diesem Formular, auch wenn sie noch nicht gespeichert sind.", -1)
 				], 64)) : Y("", !0)])]),
-				K("details", ll, [n[47] ||= K("summary", null, "Download", -1), K("div", ul, [
-					K("div", dl, [
-						K("div", fl, [n[40] ||= K("label", null, "Maximale Videohöhe", -1), z(K("select", { "onUpdate:modelValue": n[11] ||= (e) => r.value.MaxHeight = e }, [...n[39] ||= [
+				K("details", dl, [n[47] ||= K("summary", null, "Download", -1), K("div", fl, [
+					K("div", pl, [
+						K("div", ml, [n[40] ||= K("label", null, "Maximale Videohöhe", -1), z(K("select", { "onUpdate:modelValue": n[11] ||= (e) => r.value.MaxHeight = e }, [...n[39] ||= [
 							K("option", { value: 360 }, "360p", -1),
 							K("option", { value: 480 }, "480p", -1),
 							K("option", { value: 720 }, "720p", -1),
@@ -4113,7 +4124,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 							void 0,
 							{ number: !0 }
 						]])]),
-						K("div", pl, [n[41] ||= K("label", null, "Parallele Downloads (1–5)", -1), z(K("input", {
+						K("div", hl, [n[41] ||= K("label", null, "Parallele Downloads (1–5)", -1), z(K("input", {
 							"onUpdate:modelValue": n[12] ||= (e) => r.value.MaxParallel = e,
 							type: "number",
 							min: "1",
@@ -4124,7 +4135,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 							void 0,
 							{ number: !0 }
 						]])]),
-						K("div", ml, [n[42] ||= K("label", null, "Max. Geschwindigkeit in MB/s (0 = unbegrenzt)", -1), z(K("input", {
+						K("div", gl, [n[42] ||= K("label", null, "Max. Geschwindigkeit in MB/s (0 = unbegrenzt)", -1), z(K("input", {
 							"onUpdate:modelValue": n[13] ||= (e) => r.value.LimitRateMBps = e,
 							type: "number",
 							min: "0"
@@ -4135,48 +4146,48 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 							{ number: !0 }
 						]])])
 					]),
-					K("label", hl, [z(K("input", {
+					K("label", _l, [z(K("input", {
 						"onUpdate:modelValue": n[14] ||= (e) => r.value.AllowPlaylists = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.AllowPlaylists]]), n[43] ||= K("span", null, [J("Playlists herunterladen"), K("small", null, "Sonst wird bei einer Playlist-URL nur das einzelne Video geladen.")], -1)]),
-					K("label", gl, [z(K("input", {
+					K("label", vl, [z(K("input", {
 						"onUpdate:modelValue": n[15] ||= (e) => r.value.DownloadSubtitles = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.DownloadSubtitles]]), n[44] ||= K("span", null, [J("Untertitel herunterladen (nur Video)"), K("small", null, "Werden in die mkv-Datei eingebettet, falls vorhanden.")], -1)]),
-					r.value.DownloadSubtitles ? (W(), G("div", _l, [n[45] ||= K("label", null, "Untertitel-Sprachen (kommagetrennt, z. B. de,en)", -1), z(K("input", {
+					r.value.DownloadSubtitles ? (W(), G("div", yl, [n[45] ||= K("label", null, "Untertitel-Sprachen (kommagetrennt, z. B. de,en)", -1), z(K("input", {
 						"onUpdate:modelValue": n[16] ||= (e) => r.value.SubtitleLangs = e,
 						type: "text"
 					}, null, 512), [[Z, r.value.SubtitleLangs]])])) : Y("", !0),
-					K("label", vl, [z(K("input", {
+					K("label", bl, [z(K("input", {
 						"onUpdate:modelValue": n[17] ||= (e) => r.value.ScanAfterDownload = e,
 						type: "checkbox"
 					}, null, 512), [[Po, r.value.ScanAfterDownload]]), n[46] ||= K("span", null, [J("Bibliothek nach dem Download scannen"), K("small", null, "Startet einen Jellyfin-Bibliotheksscan, sobald ein Download fertig ist.")], -1)])
 				])]),
-				K("div", yl, [o.value ? (W(), G("span", bl, "Gespeichert ✓")) : Y("", !0), K("button", {
+				K("div", xl, [o.value ? (W(), G("span", Sl, "Gespeichert ✓")) : Y("", !0), K("button", {
 					class: "btn save",
 					disabled: s.value,
 					"data-testid": "save-btn",
 					onClick: h
-				}, "Speichern", 8, xl)])
+				}, "Speichern", 8, Cl)])
 			], 64)) : Y("", !0)
 		]));
 	}
-}, Cl = { class: "card" }, wl = { class: "head" }, Tl = {
+}, Tl = { class: "card" }, El = { class: "head" }, Dl = {
 	class: "row",
 	style: { "align-items": "center" }
-}, El = {
+}, Ol = {
 	class: "chk",
 	style: { margin: "0" }
-}, Dl = { class: "field" }, Ol = {
+}, kl = { class: "field" }, Al = {
 	key: 0,
 	class: "msg err"
-}, kl = {
+}, jl = {
 	class: "logbox",
 	"data-testid": "logbox"
-}, Al = {
+}, Ml = {
 	key: 0,
 	class: "muted"
-}, jl = {
+}, Nl = {
 	__name: "LogsTab",
 	setup(e) {
 		let t = /* @__PURE__ */ L([]), n = /* @__PURE__ */ L(""), r = /* @__PURE__ */ L(""), i = /* @__PURE__ */ L(!0), a = /* @__PURE__ */ L(!1), o = null;
@@ -4211,9 +4222,9 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 		function f() {
 			i.value ? s() : clearTimeout(o);
 		}
-		return Er(s), Ar(() => clearTimeout(o)), (e, t) => (W(), G("div", Cl, [
-			K("div", wl, [t[3] ||= K("h2", { style: { margin: "0" } }, "Logs", -1), K("div", Tl, [
-				K("label", El, [z(K("input", {
+		return Er(s), Ar(() => clearTimeout(o)), (e, t) => (W(), G("div", Tl, [
+			K("div", El, [t[3] ||= K("h2", { style: { margin: "0" } }, "Logs", -1), K("div", Dl, [
+				K("label", Ol, [z(K("input", {
 					"onUpdate:modelValue": t[0] ||= (e) => i.value = e,
 					type: "checkbox",
 					onChange: f
@@ -4231,28 +4242,28 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 					onClick: d
 				}, "Leeren")
 			])]),
-			K("div", Dl, [z(K("input", {
+			K("div", kl, [z(K("input", {
 				"onUpdate:modelValue": t[1] ||= (e) => r.value = e,
 				type: "text",
 				placeholder: "Filtern …"
 			}, null, 512), [[Z, r.value]])]),
-			n.value ? (W(), G("p", Ol, k(n.value), 1)) : Y("", !0),
-			K("div", kl, [c.value.length ? Y("", !0) : (W(), G("div", Al, "Keine Einträge.")), (W(!0), G(H, null, Ir(c.value, (e, t) => (W(), G("div", {
+			n.value ? (W(), G("p", Al, k(n.value), 1)) : Y("", !0),
+			K("div", jl, [c.value.length ? Y("", !0) : (W(), G("div", Ml, "Keine Einträge.")), (W(!0), G(H, null, Ir(c.value, (e, t) => (W(), G("div", {
 				key: t,
 				class: O(e.level)
 			}, k(l(e)), 3))), 128))]),
 			t[4] ||= K("p", { class: "muted" }, "Zeigt die Meldungen dieses Plugins seit dem letzten Serverstart (maximal 1000 Zeilen).", -1)
 		]));
 	}
-}, Ml = {
+}, Pl = {
 	key: 0,
 	class: "ytd-modal",
 	"data-testid": "sub-dialog"
-}, Nl = { class: "win" }, Pl = { class: "content" }, Fl = { class: "field" }, Il = { class: "field" }, Ll = { class: "row" }, Rl = { class: "field" }, zl = { class: "field" }, Bl = { class: "field" }, Vl = { class: "row" }, Hl = { class: "field" }, Ul = { class: "field" }, Wl = { class: "chk" }, Gl = {
+}, Fl = { class: "win" }, Il = { class: "content" }, Ll = { class: "field" }, Rl = { class: "field" }, zl = { class: "row" }, Bl = { class: "field" }, Vl = { class: "field" }, Hl = { class: "field" }, Ul = { class: "row" }, Wl = { class: "field" }, Gl = { class: "field" }, Kl = { class: "chk" }, ql = {
 	key: 0,
 	class: "msg err",
 	"data-testid": "sub-error"
-}, Kl = ["disabled"], ql = {
+}, Jl = ["disabled"], Yl = {
 	__name: "SubscriptionDialog",
 	props: {
 		open: Boolean,
@@ -4322,14 +4333,14 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				o.value = !1;
 			}
 		}
-		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open && i.value ? (W(), G("div", Ml, [K("div", Nl, [
+		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open && i.value ? (W(), G("div", Pl, [K("div", Fl, [
 			K("header", null, [K("span", null, k(i.value.id ? "Abo bearbeiten" : "Abo hinzufügen"), 1), K("button", {
 				class: "btn icon",
 				title: "Schließen",
 				onClick: n[0] ||= (e) => r("close")
 			}, "✕")]),
-			K("div", Pl, [
-				K("div", Fl, [
+			K("div", Il, [
+				K("div", Ll, [
 					n[11] ||= K("label", null, "URL des Kanals oder der Playlist", -1),
 					z(K("input", {
 						"onUpdate:modelValue": n[1] ||= (e) => i.value.url = e,
@@ -4339,12 +4350,12 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 					}, null, 512), [[Z, i.value.url]]),
 					n[12] ||= K("p", { class: "muted" }, "Bei YouTube-Kanälen werden die Videos des Reiters „Videos“ beobachtet.", -1)
 				]),
-				K("div", Il, [n[13] ||= K("label", null, "Name (optional)", -1), z(K("input", {
+				K("div", Rl, [n[13] ||= K("label", null, "Name (optional)", -1), z(K("input", {
 					"onUpdate:modelValue": n[2] ||= (e) => i.value.name = e,
 					type: "text"
 				}, null, 512), [[Z, i.value.name]])]),
 				n[20] ||= K("h3", null, "Speichern unter", -1),
-				q(gs, {
+				q(vs, {
 					modelValue: a.value,
 					"onUpdate:modelValue": n[3] ||= (e) => a.value = e,
 					types: e.types,
@@ -4355,8 +4366,8 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 					"libraries"
 				]),
 				n[21] ||= K("h3", null, "Prüfen und filtern", -1),
-				K("div", Ll, [
-					K("div", Rl, [n[14] ||= K("label", null, "Beim ersten Prüfen die letzten … laden", -1), z(K("input", {
+				K("div", zl, [
+					K("div", Bl, [n[14] ||= K("label", null, "Beim ersten Prüfen die letzten … laden", -1), z(K("input", {
 						"onUpdate:modelValue": n[4] ||= (e) => i.value.initialCount = e,
 						type: "number",
 						min: "0",
@@ -4367,7 +4378,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						void 0,
 						{ number: !0 }
 					]])]),
-					K("div", zl, [n[15] ||= K("label", null, "Höchstens … neue Videos pro Prüfung", -1), z(K("input", {
+					K("div", Vl, [n[15] ||= K("label", null, "Höchstens … neue Videos pro Prüfung", -1), z(K("input", {
 						"onUpdate:modelValue": n[5] ||= (e) => i.value.maxPerRun = e,
 						type: "number",
 						min: "1",
@@ -4378,7 +4389,7 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 						void 0,
 						{ number: !0 }
 					]])]),
-					K("div", Bl, [n[16] ||= K("label", null, "Mindestlänge in Minuten", -1), z(K("input", {
+					K("div", Hl, [n[16] ||= K("label", null, "Mindestlänge in Minuten", -1), z(K("input", {
 						"onUpdate:modelValue": n[6] ||= (e) => i.value.minDurationMinutes = e,
 						type: "number",
 						min: "0",
@@ -4391,18 +4402,18 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 					]])])
 				]),
 				n[22] ||= K("p", { class: "muted" }, "Mit 0 beim ersten Prüfen wird nur geladen, was ab jetzt neu erscheint. Eine Mindestlänge von 2 schließt Shorts aus.", -1),
-				K("div", Vl, [K("div", Hl, [n[17] ||= K("label", null, "Titel enthält (eines davon, kommagetrennt)", -1), z(K("input", {
+				K("div", Ul, [K("div", Wl, [n[17] ||= K("label", null, "Titel enthält (eines davon, kommagetrennt)", -1), z(K("input", {
 					"onUpdate:modelValue": n[7] ||= (e) => i.value.titleContains = e,
 					type: "text"
-				}, null, 512), [[Z, i.value.titleContains]])]), K("div", Ul, [n[18] ||= K("label", null, "Titel enthält nicht (kommagetrennt)", -1), z(K("input", {
+				}, null, 512), [[Z, i.value.titleContains]])]), K("div", Gl, [n[18] ||= K("label", null, "Titel enthält nicht (kommagetrennt)", -1), z(K("input", {
 					"onUpdate:modelValue": n[8] ||= (e) => i.value.titleExcludes = e,
 					type: "text"
 				}, null, 512), [[Z, i.value.titleExcludes]])])]),
-				K("label", Wl, [z(K("input", {
+				K("label", Kl, [z(K("input", {
 					"onUpdate:modelValue": n[9] ||= (e) => i.value.enabled = e,
 					type: "checkbox"
 				}, null, 512), [[Po, i.value.enabled]]), n[19] ||= K("span", null, "Abo ist aktiv", -1)]),
-				s.value ? (W(), G("p", Gl, k(s.value), 1)) : Y("", !0)
+				s.value ? (W(), G("p", ql, k(s.value), 1)) : Y("", !0)
 			]),
 			K("footer", null, [K("button", {
 				class: "btn",
@@ -4412,39 +4423,39 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				disabled: o.value,
 				"data-testid": "sub-save",
 				onClick: c
-			}, "Speichern", 8, Kl)])
+			}, "Speichern", 8, Jl)])
 		])])) : Y("", !0)]));
 	}
-}, Jl = { class: "card" }, Yl = { class: "head" }, Xl = {
+}, Xl = { class: "card" }, Zl = { class: "head" }, Ql = {
 	class: "row",
 	style: { "align-items": "center" }
-}, Zl = ["disabled"], Ql = {
+}, $l = ["disabled"], eu = {
 	key: 0,
 	class: "spin"
-}, $l = {
+}, tu = {
 	key: 0,
 	class: "msg err"
-}, eu = {
+}, nu = {
 	key: 1,
 	class: "empty"
-}, tu = {
+}, ru = {
 	key: 2,
 	class: "empty",
 	"data-testid": "no-subs"
-}, nu = { class: "top" }, ru = { style: { "min-width": "0" } }, iu = { class: "name" }, au = {
+}, iu = { class: "top" }, au = { style: { "min-width": "0" } }, ou = { class: "name" }, su = {
 	key: 0,
 	class: "badge warn"
-}, ou = {
+}, cu = {
 	class: "muted",
 	style: { "overflow-wrap": "anywhere" }
-}, su = { class: "muted" }, cu = { key: 0 }, lu = { key: 1 }, uu = { class: "muted" }, du = { key: 0 }, fu = {
+}, lu = { class: "muted" }, uu = { key: 0 }, du = { key: 1 }, fu = { class: "muted" }, pu = { key: 0 }, mu = {
 	class: "row",
 	style: {
 		"flex-wrap": "nowrap",
 		"align-items": "center",
 		flex: "none"
 	}
-}, pu = ["disabled", "onClick"], mu = ["onClick"], hu = ["onClick"], gu = ["onClick"], _u = {
+}, hu = ["disabled", "onClick"], gu = ["onClick"], _u = ["onClick"], vu = ["onClick"], yu = {
 	__name: "AbosTab",
 	props: {
 		types: {
@@ -4516,8 +4527,8 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				i.value = e.message;
 			}
 		}
-		return Er(c), Ar(() => clearTimeout(s)), (s, c) => (W(), G("div", null, [K("div", Jl, [
-			K("div", Yl, [c[3] ||= K("div", null, [K("h2", { style: { margin: "0" } }, "Abos"), K("p", { class: "muted" }, "Kanäle und Playlists, deren neue Videos automatisch geladen werden. Geprüft wird alle 6 Stunden (Dashboard → Geplante Aufgaben).")], -1), K("div", Xl, [K("button", {
+		return Er(c), Ar(() => clearTimeout(s)), (s, c) => (W(), G("div", null, [K("div", Xl, [
+			K("div", Zl, [c[3] ||= K("div", null, [K("h2", { style: { margin: "0" } }, "Abos"), K("p", { class: "muted" }, "Kanäle und Playlists, deren neue Videos automatisch geladen werden. Geprüft wird alle 6 Stunden (Dashboard → Geplante Aufgaben).")], -1), K("div", Ql, [K("button", {
 				class: "btn primary",
 				"data-testid": "sub-add",
 				onClick: l
@@ -4526,45 +4537,45 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				disabled: n.value || !t.value.length,
 				"data-testid": "sub-check-all",
 				onClick: c[0] ||= (e) => h()
-			}, [n.value ? (W(), G("span", Ql)) : Y("", !0), c[2] ||= J(" Alle jetzt prüfen ", -1)], 8, Zl)])]),
-			i.value ? (W(), G("p", $l, k(i.value), 1)) : Y("", !0),
-			r.value ? (W(), G("div", eu, [...c[4] ||= [K("span", { class: "spin" }, null, -1)]])) : t.value.length ? Y("", !0) : (W(), G("div", tu, "Noch keine Abos. Lege ein Abo für einen YouTube-Kanal oder eine Playlist an.")),
+			}, [n.value ? (W(), G("span", eu)) : Y("", !0), c[2] ||= J(" Alle jetzt prüfen ", -1)], 8, $l)])]),
+			i.value ? (W(), G("p", tu, k(i.value), 1)) : Y("", !0),
+			r.value ? (W(), G("div", nu, [...c[4] ||= [K("span", { class: "spin" }, null, -1)]])) : t.value.length ? Y("", !0) : (W(), G("div", ru, "Noch keine Abos. Lege ein Abo für einen YouTube-Kanal oder eine Playlist an.")),
 			(W(!0), G(H, null, Ir(t.value, (e) => (W(), G("div", {
 				key: e.id,
 				class: "job",
 				"data-testid": "sub"
-			}, [K("div", nu, [K("div", ru, [
-				K("div", iu, [J(k(e.name) + " ", 1), e.enabled ? Y("", !0) : (W(), G("span", au, "pausiert"))]),
-				K("div", ou, k(e.url), 1),
-				K("div", su, [
+			}, [K("div", iu, [K("div", au, [
+				K("div", ou, [J(k(e.name) + " ", 1), e.enabled ? Y("", !0) : (W(), G("span", su, "pausiert"))]),
+				K("div", cu, k(e.url), 1),
+				K("div", lu, [
 					J(k(e.mode === "audio" ? "Audio" : "Video"), 1),
-					e.mediaType ? (W(), G("span", cu, " · " + k(e.mediaType), 1)) : Y("", !0),
-					e.subFolder ? (W(), G("span", lu, " · " + k(e.subFolder), 1)) : Y("", !0),
+					e.mediaType ? (W(), G("span", uu, " · " + k(e.mediaType), 1)) : Y("", !0),
+					e.subFolder ? (W(), G("span", du, " · " + k(e.subFolder), 1)) : Y("", !0),
 					J(" · max. " + k(e.maxPerRun) + " pro Prüfung ", 1)
 				]),
-				K("div", uu, [e.lastCheck ? (W(), G(H, { key: 0 }, [J("Zuletzt geprüft: " + k($t(is)(e.lastCheck)) + " – " + k(e.lastResult), 1)], 64)) : (W(), G(H, { key: 1 }, [c[5] ||= J("Noch nicht geprüft", -1), e.lastResult ? (W(), G("span", du, " – " + k(e.lastResult), 1)) : Y("", !0)], 64))])
-			]), K("div", fu, [
+				K("div", fu, [e.lastCheck ? (W(), G(H, { key: 0 }, [J("Zuletzt geprüft: " + k($t(is)(e.lastCheck)) + " – " + k(e.lastResult), 1)], 64)) : (W(), G(H, { key: 1 }, [c[5] ||= J("Noch nicht geprüft", -1), e.lastResult ? (W(), G("span", pu, " – " + k(e.lastResult), 1)) : Y("", !0)], 64))])
+			]), K("div", mu, [
 				K("button", {
 					class: "btn sm",
 					disabled: n.value,
 					onClick: (t) => h(e.id)
-				}, "Jetzt prüfen", 8, pu),
+				}, "Jetzt prüfen", 8, hu),
 				K("button", {
 					class: "btn sm",
 					onClick: (t) => p(e)
-				}, k(e.enabled ? "Pausieren" : "Aktivieren"), 9, mu),
+				}, k(e.enabled ? "Pausieren" : "Aktivieren"), 9, gu),
 				K("button", {
 					class: "btn sm",
 					"data-testid": "sub-edit",
 					onClick: (t) => u(e)
-				}, "Bearbeiten", 8, hu),
+				}, "Bearbeiten", 8, _u),
 				K("button", {
 					class: "btn icon",
 					title: "Löschen",
 					onClick: (t) => m(e)
-				}, "✕", 8, gu)
+				}, "✕", 8, vu)
 			])])]))), 128))
-		]), q(ql, {
+		]), q(Yl, {
 			open: a.value,
 			sub: o.value,
 			types: e.types,
@@ -4578,13 +4589,13 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			"libraries"
 		])]));
 	}
-}, vu = {
+}, bu = {
 	class: "card",
 	"data-testid": "about"
-}, yu = { "data-testid": "about-version" }, bu = {
+}, xu = { "data-testid": "about-version" }, Su = {
 	key: 0,
 	class: "msg err"
-}, xu = {
+}, Cu = {
 	__name: "AboutTab",
 	setup(e) {
 		let t = /* @__PURE__ */ L(""), n = /* @__PURE__ */ L("");
@@ -4594,24 +4605,24 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			} catch (e) {
 				n.value = e.message;
 			}
-		}), (e, r) => (W(), G("div", null, [K("div", vu, [
+		}), (e, r) => (W(), G("div", null, [K("div", bu, [
 			r[1] ||= K("h2", null, "yt-dlp Downloader", -1),
-			K("p", null, [r[0] ||= J("Version ", -1), K("strong", yu, k(t.value || "…"), 1)]),
-			n.value ? (W(), G("p", bu, k(n.value), 1)) : Y("", !0),
+			K("p", null, [r[0] ||= J("Version ", -1), K("strong", xu, k(t.value || "…"), 1)]),
+			n.value ? (W(), G("p", Su, k(n.value), 1)) : Y("", !0),
 			r[2] ||= K("p", { class: "muted" }, "Ein Add-on für Jellyfin, das Videos und Audio per Suche oder URL mit yt-dlp herunterlädt, in die Bibliotheken einsortiert und Kanäle oder Playlists abonnieren kann.", -1)
 		]), r[3] ||= ma("<div class=\"card\"><h3>Herkunft und Abgrenzung</h3><p>Dieses Plugin ist ein <strong>Add-on für Jellyfin</strong>. Es stammt <strong>weder vom yt-dlp-Team noch von YouTube</strong> und steht in keiner Verbindung zu diesen. yt-dlp, YouTube und Jellyfin sind Projekte bzw. Marken ihrer jeweiligen Inhaber.</p><p>Lade nur Inhalte herunter, zu denen du die Rechte hast, und beachte die Nutzungsbedingungen der jeweiligen Seiten.</p></div><div class=\"card\"><h3>Entwicklung</h3><p>Vibe-coded mit Claude (Sonnet 5.5, Anthropic) – nicht für den Produktiveinsatz gedacht. Nutzung auf eigene Gefahr.</p><p class=\"muted\">Die Oberfläche ist angelehnt an <a href=\"https://github.com/CatNoir2006/jellyfin-plugin-MediathekViewDL\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">jellyfin-plugin-MediathekViewDL</a> von CatNoir2006. Es wurde kein Quelltext von dort übernommen.</p><p class=\"muted\"><a href=\"https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Projektseite auf GitHub</a></p></div>", 2)]));
 	}
-}, Su = {
+}, wu = {
 	key: 0,
 	class: "ytd-modal",
 	"data-testid": "wizard"
-}, Cu = { class: "win" }, wu = { class: "content" }, Tu = { class: "dots" }, Eu = { key: 0 }, Du = { key: 1 }, Ou = { key: 2 }, ku = { key: 3 }, Au = { class: "chk" }, ju = { key: 4 }, Mu = {
+}, Tu = { class: "win" }, Eu = { class: "content" }, Du = { class: "dots" }, Ou = { key: 0 }, ku = { key: 1 }, Au = { key: 2 }, ju = { key: 3 }, Mu = { class: "chk" }, Nu = { key: 4 }, Pu = {
 	key: 5,
 	class: "msg err"
-}, Nu = ["disabled"], Pu = { style: {
+}, Fu = ["disabled"], Iu = { style: {
 	display: "flex",
 	gap: ".6rem"
-} }, Fu = ["disabled"], Iu = ["disabled"], Lu = 5, Ru = {
+} }, Lu = ["disabled"], Ru = ["disabled"], zu = 5, Bu = {
 	__name: "SetupWizard",
 	props: {
 		open: Boolean,
@@ -4641,64 +4652,64 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			}
 			s.value = !1;
 		}
-		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open ? (W(), G("div", Su, [K("div", Cu, [
+		return (t, n) => (W(), oa(ir, { to: "body" }, [e.open ? (W(), G("div", wu, [K("div", Tu, [
 			K("header", null, [n[7] ||= K("span", null, "🧙 Einrichtungs-Assistent", -1), K("button", {
 				class: "btn icon",
 				title: "Schließen",
 				onClick: n[0] ||= (e) => u(!0)
 			}, "✕")]),
-			K("div", wu, [
-				K("div", Tu, [(W(), G(H, null, Ir(Lu, (e) => K("i", {
+			K("div", Eu, [
+				K("div", Du, [(W(), G(H, null, Ir(zu, (e) => K("i", {
 					key: e,
 					class: O({ on: e - 1 <= i.value })
 				}, null, 2)), 64))]),
-				i.value === 0 ? (W(), G("div", Eu, [...n[8] ||= [
+				i.value === 0 ? (W(), G("div", Ou, [...n[8] ||= [
 					K("h3", null, "Willkommen", -1),
 					K("p", null, "Dieses Plugin lädt Videos und Audio per URL oder Suche mit yt-dlp herunter und legt sie direkt in deine Jellyfin-Bibliotheken.", -1),
 					K("p", null, "Der Assistent führt dich in wenigen Schritten durch die Einrichtung.", -1)
-				]])) : i.value === 1 ? (W(), G("div", Du, [
+				]])) : i.value === 1 ? (W(), G("div", ku, [
 					n[9] ||= K("h3", null, "Tools installieren", -1),
 					n[10] ||= K("p", { class: "muted" }, "yt-dlp lädt die Videos, deno löst die YouTube-Abfragen, ffmpeg setzt Video und Ton zusammen (das von Jellyfin reicht meist).", -1),
-					q(Oc, { "show-ffmpeg": !1 })
-				])) : i.value === 2 ? (W(), G("div", Ou, [
+					q(Ac, { "show-ffmpeg": !1 })
+				])) : i.value === 2 ? (W(), G("div", Au, [
 					n[11] ||= K("h3", null, "Standard-Zielordner", -1),
 					n[12] ||= K("p", { class: "muted" }, "Wähle einen Ordner einer bestehenden Bibliothek oder gib einen eigenen Pfad ein. Jellyfin muss dort schreiben dürfen.", -1),
-					q(Nc, {
+					q(Fc, {
 						modelValue: a.value,
 						"onUpdate:modelValue": n[1] ||= (e) => a.value = e,
 						libraries: e.libraries
 					}, null, 8, ["modelValue", "libraries"])
-				])) : i.value === 3 ? (W(), G("div", ku, [
+				])) : i.value === 3 ? (W(), G("div", ju, [
 					n[14] ||= K("h3", null, "Medientypen", -1),
 					n[15] ||= K("p", { class: "muted" }, "Mit Medientypen sortiert das Plugin Downloads automatisch in Unterordner (zum Beispiel Filme, Serien, Konzerte).", -1),
-					K("label", Au, [z(K("input", {
+					K("label", Mu, [z(K("input", {
 						"onUpdate:modelValue": n[2] ||= (e) => o.value = e,
 						type: "checkbox",
 						"data-testid": "wiz-types"
 					}, null, 512), [[Po, o.value]]), n[13] ||= K("span", null, [J("Medientypen mit Unterordnern verwenden"), K("small", null, "Du kannst die Liste später unter Einstellungen → Medientypen anpassen.")], -1)])
-				])) : (W(), G("div", ju, [
+				])) : (W(), G("div", Nu, [
 					n[18] ||= K("h3", null, "Fertig", -1),
 					K("p", null, [n[16] ||= J("Zielordner: ", -1), K("strong", null, k(a.value || "(Standard)"), 1)]),
 					K("p", null, [n[17] ||= J("Medientypen: ", -1), K("strong", null, k(o.value ? "aktiv" : "aus"), 1)]),
 					n[19] ||= K("p", null, "Jetzt kannst du im Tab „Suche“ loslegen. Den Assistenten findest du jederzeit oben rechts wieder.", -1)
 				])),
-				c.value ? (W(), G("p", Mu, k(c.value), 1)) : Y("", !0)
+				c.value ? (W(), G("p", Pu, k(c.value), 1)) : Y("", !0)
 			]),
 			K("footer", null, [K("button", {
 				class: "btn",
 				disabled: s.value,
 				onClick: n[3] ||= (e) => u(!0)
-			}, "Überspringen", 8, Nu), K("div", Pu, [K("button", {
+			}, "Überspringen", 8, Fu), K("div", Iu, [K("button", {
 				class: "btn",
 				disabled: i.value === 0 || s.value,
 				onClick: n[4] ||= (e) => i.value--
-			}, "Zurück", 8, Fu), l.value ? (W(), G("button", {
+			}, "Zurück", 8, Lu), l.value ? (W(), G("button", {
 				key: 1,
 				class: "btn save",
 				disabled: s.value,
 				"data-testid": "wiz-finish",
 				onClick: n[6] ||= (e) => u(!1)
-			}, "Fertig", 8, Iu)) : (W(), G("button", {
+			}, "Fertig", 8, Ru)) : (W(), G("button", {
 				key: 0,
 				class: "btn primary",
 				"data-testid": "wiz-next",
@@ -4706,10 +4717,10 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			}, "Weiter"))])])
 		])])) : Y("", !0)]));
 	}
-}, zu = { class: "ytd" }, Bu = { class: "head" }, Vu = {
+}, Vu = { class: "ytd" }, Hu = { class: "head" }, Uu = {
 	key: 0,
 	class: "msg err"
-}, Hu = { class: "tabs" }, Uu = {
+}, Wu = { class: "tabs" }, Gu = {
 	__name: "App",
 	setup(e) {
 		let t = /* @__PURE__ */ L("search"), n = /* @__PURE__ */ L(null), r = /* @__PURE__ */ L([]), i = /* @__PURE__ */ L([]), a = /* @__PURE__ */ L(!1), o = /* @__PURE__ */ L("");
@@ -4749,14 +4760,14 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 				await c();
 			} catch {}
 		}
-		return Er(l), (e, s) => (W(), G("div", zu, [
-			K("div", Bu, [s[8] ||= K("h1", null, "yt-dlp Downloader", -1), K("button", {
+		return Er(l), (e, s) => (W(), G("div", Vu, [
+			K("div", Hu, [s[8] ||= K("h1", null, "yt-dlp Downloader", -1), K("button", {
 				class: "btn sm",
 				"data-testid": "wizard-btn",
 				onClick: s[0] ||= (e) => a.value = !0
 			}, "🧙 Einrichtungs-Assistent")]),
-			o.value ? (W(), G("p", Vu, k(o.value), 1)) : Y("", !0),
-			K("div", Hu, [
+			o.value ? (W(), G("p", Uu, k(o.value), 1)) : Y("", !0),
+			K("div", Wu, [
 				K("button", {
 					class: O(["tab", { on: t.value === "search" }]),
 					onClick: s[1] ||= (e) => t.value = "search"
@@ -4787,21 +4798,21 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 					onClick: s[6] ||= (e) => t.value = "about"
 				}, "About", 2)
 			]),
-			t.value === "search" ? (W(), oa(Hs, {
+			t.value === "search" ? (W(), oa(Ws, {
 				key: 1,
 				types: r.value,
 				libraries: i.value,
 				onGo: s[7] ||= (e) => t.value = e
-			}, null, 8, ["types", "libraries"])) : t.value === "abos" ? (W(), oa(_u, {
+			}, null, 8, ["types", "libraries"])) : t.value === "abos" ? (W(), oa(yu, {
 				key: 2,
 				types: r.value,
 				libraries: i.value
-			}, null, 8, ["types", "libraries"])) : t.value === "downloads" ? (W(), oa(pc, { key: 3 })) : t.value === "settings" ? (W(), oa(Sl, {
+			}, null, 8, ["types", "libraries"])) : t.value === "downloads" ? (W(), oa(hc, { key: 3 })) : t.value === "settings" ? (W(), oa(wl, {
 				key: 4,
 				libraries: i.value,
 				onSaved: d
-			}, null, 8, ["libraries"])) : t.value === "logs" ? (W(), oa(jl, { key: 5 })) : (W(), oa(xu, { key: 6 })),
-			q(Ru, {
+			}, null, 8, ["libraries"])) : t.value === "logs" ? (W(), oa(Nl, { key: 5 })) : (W(), oa(Cu, { key: 6 })),
+			q(Bu, {
 				open: a.value,
 				config: n.value,
 				libraries: i.value,
@@ -4813,24 +4824,24 @@ var ss = { class: "row" }, cs = { class: "field" }, ls = { class: "field" }, us 
 			])
 		]));
 	}
-}, Wu = null;
-function Gu(e) {
-	Wu || (Wu = Yo(Uu), Wu.mount(e));
-}
-function Ku() {
-	Wu &&= (Wu.unmount(), null);
-}
+}, Ku = null;
 function qu(e) {
+	Ku || (Ku = Yo(Gu), Ku.mount(e));
+}
+function Ju() {
+	Ku &&= (Ku.unmount(), null);
+}
+function Yu(e) {
 	e && !e.__ytdAttached && (e.__ytdAttached = !0, e.addEventListener("pageshow", () => {
 		let t = e.querySelector("#ytdApp");
-		t && (Ku(), Gu(t));
-	}), e.addEventListener("pagehide", Ku));
+		t && (Ju(), qu(t));
+	}), e.addEventListener("pagehide", Ju));
 }
-function Ju(e) {
-	qu(e);
+function Xu(e) {
+	Yu(e);
 }
 if (!window.Dashboard) {
 	let e = document.getElementById("ytdApp");
-	e && Gu(e);
+	e && qu(e);
 }
-export { Ju as default };
+export { Xu as default };

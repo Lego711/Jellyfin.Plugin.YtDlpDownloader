@@ -191,14 +191,7 @@ public class DownloadService : BackgroundService
 
         try
         {
-            var target = string.IsNullOrWhiteSpace(job.TargetPath) ? cfg.DownloadPath : job.TargetPath;
-            var def = MediaTypes.Parse(cfg.MediaTypes).FirstOrDefault(t => t.Name == job.MediaType);
-            var template = def != null && def.Template.Length > 0 ? def.Template : cfg.OutputTemplate;
-            var outDir = target;
-            var typeFolder = MediaTypes.SafeRelative(def?.Folder);
-            if (typeFolder.Length > 0) outDir = Path.Combine(outDir, typeFolder);
-            var sub = MediaTypes.SafeRelative(job.SubFolder);
-            if (sub.Length > 0) outDir = Path.Combine(outDir, sub);
+            var outDir = ResolveOutput(cfg, job, out var template);
             job.OutputDir = outDir;
             EnsureWritable(outDir);
 
@@ -308,6 +301,31 @@ public class DownloadService : BackgroundService
             job.Error = ex.Message;
             _history.Add(new HistoryEntry(job.Id, title, job.Url, job.Mode, job.MediaType, job.OutputDir ?? string.Empty, "Failed", ex.Message, DateTime.UtcNow));
         }
+    }
+
+    /// <summary>
+    /// Ermittelt Ausgabeordner und Dateinamen-Template eines Auftrags.
+    /// Der Typ-Ordner (z. B. "Serien") wird nur unter dem Standard-Zielordner angelegt. Wählt der Benutzer
+    /// selbst einen Zielordner (Bibliothek oder eigener Pfad), landet die Datei direkt dort; der Medientyp
+    /// bestimmt dann nur noch das Template. Ein Unterordner wird immer angehängt.
+    /// </summary>
+    public static string ResolveOutput(Configuration.PluginConfiguration cfg, DownloadJob job, out string template)
+    {
+        var explicitTarget = !string.IsNullOrWhiteSpace(job.TargetPath);
+        var outDir = explicitTarget ? job.TargetPath!.Trim() : cfg.DownloadPath;
+
+        var def = MediaTypes.Parse(cfg.MediaTypes).FirstOrDefault(t => t.Name == job.MediaType);
+        template = def != null && def.Template.Length > 0 ? def.Template : cfg.OutputTemplate;
+
+        if (!explicitTarget)
+        {
+            var typeFolder = MediaTypes.SafeRelative(def?.Folder);
+            if (typeFolder.Length > 0) outDir = Path.Combine(outDir, typeFolder);
+        }
+
+        var sub = MediaTypes.SafeRelative(job.SubFolder);
+        if (sub.Length > 0) outDir = Path.Combine(outDir, sub);
+        return outDir;
     }
 
     private static void ParseProgress(DownloadJob job, string text)
