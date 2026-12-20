@@ -1,0 +1,11 @@
+{
+  "category": "General",
+  "guid": "b7a1f3c2-5d4e-4c8a-9e61-3f2a7d9c1e55",
+  "name": "yt-dlp Downloader",
+  "description": "Videos und Audio per URL mit yt-dlp und ffmpeg in Jellyfin-Bibliotheken herunterladen.",
+  "overview": "Download per URL",
+  "owner": "Micha",
+  "targetAbi": "12.4.0.0",
+  "version": "0.8.0.0",
+  "timestamp": "2026-12-13T00:00:00Z"
+}
