@@ -13,7 +13,10 @@ Jellyfin-Plugin, das Videos und Audio per Suche oder URL mit **yt-dlp** herunter
 - **Downloads:** Warteschlange mit Fortschritt, Geschwindigkeit, Restzeit, Abbrechen, parallelen Downloads und Verlauf (erneut laden, entfernen).
 - **Dateinamen:** Titel werden vor dem Speichern bereinigt: senkrechte Striche, Emojis und Füllphrasen wie "ganzer Film" oder "Full Movie" fliegen raus (Liste frei editierbar, mit Vorschau).
 - **Tools:** yt-dlp, deno und ffmpeg lassen sich im Plugin installieren und aktualisieren, yt-dlp und deno auch täglich automatisch (geplante Aufgabe).
-- **Einstellungen:** Qualität, Untertitel, Geschwindigkeitslimit, Playlists, Bibliotheksscan nach dem Download.
+- **Video:** Maximale Auflösung (bis "beste verfügbare"), Codec-Vorliebe (H.264 für beste Kompatibilität oder AV1/VP9 für beste Qualität) und Container (mkv oder mp4).
+- **Audio (mp3):** Qualität von 128 kbit/s bis beste VBR, das Thumbnail wird als Cover eingebettet, auf Wunsch mittig auf 1:1 zugeschnitten.
+- **Untertitel:** Sprachen frei wählbar, wahlweise eingebettet oder als separate .srt-Datei, auf Wunsch auch automatisch erzeugte.
+- **Weitere Einstellungen:** Geschwindigkeitslimit, parallele Downloads, Playlists, Bibliotheksscan nach dem Download.
 - **Logs:** Plugin-Meldungen direkt im Dashboard.
 - **About:** Versionsnummer, Herkunftshinweis und Projektlinks.
 - **Einrichtungs-Assistent:** führt beim ersten Start durch Tools, Zielordner und Medientypen.
