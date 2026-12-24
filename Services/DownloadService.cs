@@ -194,44 +194,25 @@ public class DownloadService : BackgroundService
             job.OutputDir = outDir;
             EnsureWritable(outDir);
 
-            var psi = NewStartInfo(_tools.ResolveYtDlp());
-            var a = psi.ArgumentList;
-            AddJsRuntime(a);
-            a.Add("--newline");
-            a.Add("--progress-template");
-            a.Add("download:PROG %(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s");
-            if (!cfg.AllowPlaylists) a.Add("--no-playlist");
-
-            var ffmpeg = _tools.ResolveFfmpeg();
-            if (!string.IsNullOrWhiteSpace(ffmpeg)) { a.Add("--ffmpeg-location"); a.Add(ffmpeg); }
-
-            if (cfg.LimitRateMBps > 0)
+            // Vorab prüfen: genug Speicher frei?
+            var free = DiskSpace.FreeBytes(outDir);
+            PluginLog.Info($"Zielordner: {outDir} (frei: {DiskSpace.Format(free)}), ffmpeg: {_tools.ResolveFfmpeg()}");
+            if (cfg.MinFreeSpaceMB > 0 && free is long f && f < cfg.MinFreeSpaceMB * 1024L * 1024L)
             {
-                a.Add("--limit-rate");
-                a.Add(string.Create(CultureInfo.InvariantCulture, $"{cfg.LimitRateMBps}M"));
+                throw new InvalidOperationException(
+                    $"Zu wenig freier Speicher im Zielordner ({DiskSpace.Format(free)} frei, mindestens {cfg.MinFreeSpaceMB} MB eingestellt).");
             }
 
-            FilenameCleaner.AddYtDlpArgs(a, cfg);
+            var (exitCode, err) = await RunYtDlpAsync(job, cfg, outDir, template, false, cts.Token).ConfigureAwait(false);
 
-            a.Add("-o");
-            a.Add(Path.Combine(outDir, template));
-            MediaArgs.Add(a, cfg, job.Mode);
-
-            a.Add("--");
-            a.Add(job.Url);
-
-            using var p = Process.Start(psi) ?? throw new InvalidOperationException("yt-dlp konnte nicht gestartet werden.");
-            using var reg = cts.Token.Register(() => { try { p.Kill(true); } catch { /* bereits beendet */ } });
-
-            var errTask = p.StandardError.ReadToEndAsync();
-            string? line;
-            while ((line = await p.StandardOutput.ReadLineAsync().ConfigureAwait(false)) != null)
+            if (!cts.IsCancellationRequested && exitCode != 0 && cfg.RetryWithoutPostprocessing && IsPostprocessingError(err))
             {
-                if (line.StartsWith("PROG ", StringComparison.Ordinal)) ParseProgress(job, line[5..]);
+                PluginLog.Warn($"Nachbearbeitung fehlgeschlagen, zweiter Versuch ohne Metadaten, Thumbnail und Untertitel: {title}");
+                LogTail(err);
+                job.Progress = 0;
+                (exitCode, err) = await RunYtDlpAsync(job, cfg, outDir, template, true, cts.Token).ConfigureAwait(false);
+                if (exitCode == 0) PluginLog.Warn($"Ohne Extras gespeichert: {title}");
             }
-
-            await p.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
-            var err = (await errTask.ConfigureAwait(false)).Trim();
 
             if (cts.IsCancellationRequested)
             {
@@ -240,11 +221,13 @@ public class DownloadService : BackgroundService
                 return;
             }
 
-            if (p.ExitCode != 0)
+            if (exitCode != 0)
             {
                 job.State = JobState.Failed;
-                job.Error = err.Length > 500 ? err[^500..] : err;
-                PluginLog.Error($"Fehlgeschlagen: {title}: {err}");
+                var summary = Summarize(err);
+                job.Error = $"{summary} (Freier Speicher im Zielordner: {DiskSpace.Format(DiskSpace.FreeBytes(outDir))}. Details im Reiter Logs.)";
+                PluginLog.Error($"Fehlgeschlagen: {title}: {summary}");
+                LogTail(err);
                 _history.Add(new HistoryEntry(job.Id, title, job.Url, job.Mode, job.MediaType, outDir, "Failed", job.Error, DateTime.UtcNow));
                 return;
             }
@@ -273,6 +256,81 @@ public class DownloadService : BackgroundService
             job.State = JobState.Failed;
             job.Error = ex.Message;
             _history.Add(new HistoryEntry(job.Id, title, job.Url, job.Mode, job.MediaType, job.OutputDir ?? string.Empty, "Failed", ex.Message, DateTime.UtcNow));
+        }
+    }
+
+    private async Task<(int ExitCode, string Stderr)> RunYtDlpAsync(
+        DownloadJob job, Configuration.PluginConfiguration cfg, string outDir, string template, bool minimal, CancellationToken ct)
+    {
+        var psi = NewStartInfo(_tools.ResolveYtDlp());
+        var a = psi.ArgumentList;
+        AddJsRuntime(a);
+        a.Add("--newline");
+        a.Add("--progress-template");
+        a.Add("download:PROG %(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s");
+        // Ohne --verbose zeigt yt-dlp von ffmpegs Fehlermeldung nur die letzte Zeile ("Conversion failed!").
+        a.Add("--verbose");
+        if (!cfg.AllowPlaylists) a.Add("--no-playlist");
+
+        var ffmpeg = _tools.ResolveFfmpeg();
+        if (!string.IsNullOrWhiteSpace(ffmpeg)) { a.Add("--ffmpeg-location"); a.Add(ffmpeg); }
+
+        if (cfg.LimitRateMBps > 0)
+        {
+            a.Add("--limit-rate");
+            a.Add(string.Create(CultureInfo.InvariantCulture, $"{cfg.LimitRateMBps}M"));
+        }
+
+        FilenameCleaner.AddYtDlpArgs(a, cfg);
+
+        a.Add("-o");
+        a.Add(Path.Combine(outDir, template));
+        if (minimal) MediaArgs.AddMinimal(a, cfg, job.Mode);
+        else MediaArgs.Add(a, cfg, job.Mode);
+
+        a.Add("--");
+        a.Add(job.Url);
+
+        using var p = Process.Start(psi) ?? throw new InvalidOperationException("yt-dlp konnte nicht gestartet werden.");
+        using var reg = ct.Register(() => { try { p.Kill(true); } catch { /* bereits beendet */ } });
+
+        var errTask = p.StandardError.ReadToEndAsync();
+        string? line;
+        while ((line = await p.StandardOutput.ReadLineAsync().ConfigureAwait(false)) != null)
+        {
+            if (line.StartsWith("PROG ", StringComparison.Ordinal)) ParseProgress(job, line[5..]);
+        }
+
+        await p.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
+        return (p.ExitCode, (await errTask.ConfigureAwait(false)).Trim());
+    }
+
+    /// <summary>Kurzfassung der Fehlerausgabe: die letzten "ERROR:"-Zeilen, sonst die letzten Zeilen.</summary>
+    public static string Summarize(string stderr)
+    {
+        var lines = stderr.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var errors = lines.Where(l => l.StartsWith("ERROR:", StringComparison.Ordinal)).TakeLast(2).ToList();
+        var text = string.Join(" ", errors.Count > 0 ? errors : lines.TakeLast(3).ToList());
+        return text.Length > 400 ? text[^400..] : text;
+    }
+
+    public static bool IsPostprocessingError(string stderr) =>
+        stderr.Contains("Postprocessing", StringComparison.OrdinalIgnoreCase)
+        || stderr.Contains("Conversion failed", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Schreibt die letzten Zeilen der yt-dlp-Fehlerausgabe ins Plugin-Log (bei --verbose auch die ffmpeg-Kommandozeilen).</summary>
+    private static void LogTail(string stderr)
+    {
+        var lines = stderr.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+        var tail = lines.TakeLast(30).ToList();
+        var commands = lines
+            .Where(l => l.Contains("ffmpeg command line", StringComparison.OrdinalIgnoreCase))
+            .TakeLast(5)
+            .Where(l => !tail.Contains(l));
+
+        foreach (var l in commands.Concat(tail))
+        {
+            PluginLog.Error("  " + (l.Length > 300 ? l[..300] : l));
         }
     }
 

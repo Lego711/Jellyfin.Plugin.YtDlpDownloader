@@ -41,6 +41,9 @@ async function load() {
       LimitRateMBps: c.LimitRateMBps || 0,
       MaxParallel: c.MaxParallel || 1,
       ScanAfterDownload: c.ScanAfterDownload !== false,
+      RetryWithoutPostprocessing: c.RetryWithoutPostprocessing !== false,
+      VerboseLog: !!c.VerboseLog,
+      MinFreeSpaceMB: c.MinFreeSpaceMB ?? 1024,
       CleanFilenames: c.CleanFilenames !== false,
       CleanEmojis: c.CleanEmojis !== false,
       CleanPipes: c.CleanPipes !== false,
@@ -79,6 +82,7 @@ async function save() {
       MaxHeight: Number.isFinite(Number(form.value.MaxHeight)) ? Number(form.value.MaxHeight) : 1080,
       LimitRateMBps: Math.max(0, Number(form.value.LimitRateMBps) || 0),
       MaxParallel: Math.min(5, Math.max(1, Number(form.value.MaxParallel) || 1)),
+      MinFreeSpaceMB: Math.max(0, Number(form.value.MinFreeSpaceMB) || 0),
       MediaTypes: serializeTypes(rows.value)
     })
     savedMsg.value = true
@@ -245,9 +249,18 @@ onMounted(load)
           <div class="row">
             <div class="field"><label>Parallele Downloads (1–5)</label><input v-model.number="form.MaxParallel" type="number" min="1" max="5" /></div>
             <div class="field"><label>Max. Geschwindigkeit in MB/s (0 = unbegrenzt)</label><input v-model.number="form.LimitRateMBps" type="number" min="0" /></div>
+            <div class="field"><label>Mindestens frei im Zielordner in MB (0 = nicht prüfen)</label><input v-model.number="form.MinFreeSpaceMB" type="number" min="0" data-testid="min-free" /></div>
           </div>
           <label class="chk"><input v-model="form.AllowPlaylists" type="checkbox" /><span>Playlists herunterladen<small>Sonst wird bei einer Playlist-URL nur das einzelne Video geladen.</small></span></label>
           <label class="chk"><input v-model="form.ScanAfterDownload" type="checkbox" /><span>Bibliothek nach dem Download scannen<small>Startet einen Jellyfin-Bibliotheksscan, sobald ein Download fertig ist.</small></span></label>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Fehlerbehandlung</summary>
+        <div class="inner">
+          <label class="chk"><input v-model="form.RetryWithoutPostprocessing" type="checkbox" data-testid="retry" /><span>Bei Fehler in der Nachbearbeitung noch einmal ohne Extras versuchen<small>Scheitert ffmpeg beim Einbetten von Metadaten, Thumbnail oder Untertiteln, wird das Video trotzdem gespeichert, nur ohne diese Extras.</small></span></label>
+          <label class="chk"><input v-model="form.VerboseLog" type="checkbox" data-testid="verbose" /><span>Ausführliche Protokollierung (yt-dlp -v)<small>Zeigt bei Fehlern im Reiter Logs die genauen ffmpeg-Meldungen. Nur zur Fehlersuche einschalten.</small></span></label>
         </div>
       </details>
 

@@ -35,6 +35,31 @@ public static class MediaArgs
         return $"bv*{filter}+ba/b{filter}/b";
     }
 
+    /// <summary>Nur das Nötigste (Download und Zusammenfügen), ohne Metadaten, Thumbnail, Cover, Untertitel und Remux.</summary>
+    public static void AddMinimal(IList<string> a, PluginConfiguration cfg, string mode)
+    {
+        if (mode == "audio")
+        {
+            a.Add("-x");
+            a.Add("--audio-format");
+            a.Add("mp3");
+            a.Add("--audio-quality");
+            a.Add(AudioQualityArg(cfg.AudioQuality));
+            return;
+        }
+
+        a.Add("-f");
+        a.Add(VideoFormat(cfg.MaxHeight));
+        if (!string.Equals(cfg.VideoCodec, "best", StringComparison.OrdinalIgnoreCase))
+        {
+            a.Add("-S");
+            a.Add("res,vcodec:h264,acodec:aac");
+        }
+
+        a.Add("--merge-output-format");
+        a.Add(Container(cfg));
+    }
+
     public static void Add(IList<string> a, PluginConfiguration cfg, string mode)
     {
         a.Add("--embed-metadata");

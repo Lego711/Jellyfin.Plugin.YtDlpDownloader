@@ -26,6 +26,8 @@ function installMocks({ wizardCompleted = true } = {}) {
     DownloadSubtitles: false,
     SubtitleMode: 'embed',
     MaxParallel: 1,
+    MinFreeSpaceMB: 1024,
+    RetryWithoutPostprocessing: true,
     LimitRateMBps: 0,
     ScanAfterDownload: true,
     CleanFilenames: true,
@@ -305,5 +307,24 @@ describe('yt-dlp Downloader UI', () => {
     expect(save.DownloadSubtitles).toBe(true)
     expect(save.SubtitleMode).toBe('file')
     expect(save.SubtitleAuto).toBe(true)
+  })
+
+  it('Einstellungen: Fehlerbehandlung und Mindest-Speicherplatz', async () => {
+    installMocks()
+    await mountApp()
+    await wrapper.get('[data-testid=tab-settings]').trigger('click')
+    await flushPromises()
+    expect(wrapper.get('[data-testid=min-free]').element.value).toBe('1024')
+    expect(wrapper.get('[data-testid=retry]').element.checked).toBe(true)
+    expect(wrapper.get('[data-testid=verbose]').element.checked).toBe(false)
+    await wrapper.get('[data-testid=min-free]').setValue('0')
+    await wrapper.get('[data-testid=retry]').setValue(false)
+    await wrapper.get('[data-testid=verbose]').setValue(true)
+    await wrapper.get('[data-testid=save-btn]').trigger('click')
+    await flushPromises()
+    const save = calls.find(c => c[0] === 'SAVE')[1]
+    expect(save.MinFreeSpaceMB).toBe(0)
+    expect(save.RetryWithoutPostprocessing).toBe(false)
+    expect(save.VerboseLog).toBe(true)
   })
 })

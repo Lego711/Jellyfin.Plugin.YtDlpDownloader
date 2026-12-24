@@ -72,6 +72,12 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Jellyfin-Bibliotheksscan nach jedem fertigen Download.</summary>
     public bool ScanAfterDownload { get; set; } = true;
 
+    /// <summary>Bei einem Fehler in der Nachbearbeitung (ffmpeg) einmal ohne Extras (Metadaten, Thumbnail, Untertitel) neu versuchen.</summary>
+    public bool RetryWithoutPostprocessing { get; set; } = true;
+
+    /// <summary>Downloads nur starten, wenn im Zielordner mindestens so viel Speicher frei ist (in MB, 0 = nicht prüfen).</summary>
+    public int MinFreeSpaceMB { get; set; } = 1024;
+
     /// <summary>Dateinamen bereinigen (Hauptschalter für alle Regeln unten).</summary>
     public bool CleanFilenames { get; set; } = true;
 
