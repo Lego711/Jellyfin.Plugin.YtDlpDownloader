@@ -28,23 +28,25 @@ jobs:
           ZIP="yt-dlp-downloader_${VERSION}.zip"
 
           mkdir pkg
-          cp publish/Jellyfin.Plugin.YtDlpDownloader.dll meta.json pkg/
+          cp publish/Jellyfin.Plugin.YtDlpDownloader.dll meta.json banner.png pkg/
           (cd pkg && zip -q "../$ZIP" ./*)
 
           MD5=$(md5sum "$ZIP" | cut -d' ' -f1)
           TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/${ZIP}"
+          IMAGE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/banner.png"
 
           gh release create "v${VERSION}" "$ZIP" --title "v${VERSION}" --notes "Build ${VERSION} für Jellyfin ${ABI}" \
             || gh release upload "v${VERSION}" "$ZIP" --clobber
 
-          jq -n --arg v "$VERSION" --arg abi "$ABI" --arg url "$URL" --arg md5 "$MD5" --arg ts "$TS" \
+          jq -n --arg v "$VERSION" --arg abi "$ABI" --arg url "$URL" --arg image "$IMAGE_URL" --arg md5 "$MD5" --arg ts "$TS" \
             --slurpfile m meta.json '[{
               guid: $m[0].guid,
               name: $m[0].name,
               description: $m[0].description,
               overview: $m[0].overview,
               owner: $m[0].owner,
+              imageUrl: $image,
               category: $m[0].category,
               versions: [{
                 version: $v,

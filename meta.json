@@ -6,6 +6,7 @@
   "overview": "Download per URL",
   "owner": "Micha",
   "targetAbi": "12.4.0.0",
-  "version": "0.8.1.0",
-  "timestamp": "2026-12-13T00:00:00Z"
+  "version": "0.8.2.0",
+  "timestamp": "2026-12-13T00:00:00Z",
+  "imagePath": "banner.png"
 }
