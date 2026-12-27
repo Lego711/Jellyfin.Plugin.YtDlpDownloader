@@ -1,29 +1,37 @@
-{
-  "name": "Lego711 Jellyfin Plugins",
-  "description": "Eigene Jellyfin Plugins",
-  "overview": "Sammlung eigener Jellyfin Plugins",
-  "owner": "Lego711",
-  "category": "General",
-  "versions": [
-    {
-      "guid": "d7a4c18e-3c72-4d15-9c2b-8a61e5f04b93",
-      "name": "Duplicate Finder",
-      "description": "Findet doppelte Filme und Serienepisoden",
-      "overview": "Duplicate Finder für Jellyfin",
-      "owner": "Lego711",
-      "category": "General",
-      "version": "1.0.10.0",
-      "targetAbi": "12.4.0.0",
-      "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.DuplicateFinder/releases/download/v1.0.10.0/Jellyfin.Plugin.DuplicateFinder_1.0.10.0.zip",
-      "checksum": "a58bc4eb1f181661d9766c892efda7dc"
-    },
-    {
-      "guid": "b7a1f3c2-5d4e-4c8a-9e61-3f2a7d9c1e55",
-      "name": "yt-dlp Downloader",
-      "version": "0.8.2.0",
-      "targetAbi": "12.4.0.0",
-      "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader/releases/download/v0.8.2.0/yt-dlp-downloader_0.8.2.0.zip",
-      "checksum": "78c6e1dfca79a4ad766ced4c6c7a7285"
-    }
-  ]
-}
+[
+  {
+    "guid": "d7a4c18e-3c72-4d15-9c2b-8a61e5f04b93",
+    "name": "Duplicate Finder",
+    "description": "Findet doppelte Filme und Serienepisoden in deiner Jellyfin-Bibliothek.",
+    "overview": "Doppelte Medien erkennen und vergleichen.",
+    "owner": "Lego711",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.0.10.0",
+        "changelog": "Duplicate Finder",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.DuplicateFinder/releases/download/v1.0.10.0/Jellyfin.Plugin.DuplicateFinder_1.0.10.0.zip",
+        "checksum": "a58bc4eb1f181661d9766c892efda7dc",
+        "timestamp": "2026-12-27T08:31:00Z"
+      }
+    ]
+  },
+  {
+    "guid": "b7a1f3c2-5d4e-4c8a-9e61-3f2a7d9c1e55",
+    "name": "yt-dlp Downloader",
+    "description": "YouTube- und andere Videoquellen mit yt-dlp herunterladen.",
+    "overview": "Downloader für Jellyfin",
+    "owner": "Lego711",
+    "category": "General",
+    "versions": [
+      {
+        "version": "0.8.2.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Lego711/Jellyfin.Plugin.YtDlpDownloader/releases/download/v0.8.2.0/yt-dlp-downloader_0.8.2.0.zip",
+        "checksum": "78c6e1dfca79a4ad766ced4c6c7a7285",
+        "timestamp": "2026-12-26T18:27:08Z"
+      }
+    ]
+  }
+]
